@@ -54,3 +54,7 @@ details p { max-width:70ch; }
 .directory a { text-decoration:none; }
 .directory a:hover,.directory a:focus-visible { text-decoration:underline; }
 .directory p { margin:.45rem 0 0; color:var(--quiet); max-width:70ch; }
+.result-links:not(:empty) { margin-top:.65rem; }
+.result-links a { display:inline-block; margin-right:1rem; }
+#cancel { margin-left:1rem; }
+details + details { margin-top:0; border-top:0; }
