@@ -4,44 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#152d42">
-  <meta name="description" content="Save public-domain videos from YouTube or X (Twitter) to a folder on your computer.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Save public-domain X videos and publisher-provided video files from your browser to your computer.">
   <title>Public-domain video downloader · Kirti Prakash</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="downloader.js"></script>
+  <link rel="stylesheet" href="style.css?v=browser-2">
+  <script defer src="downloader.js?v=browser-2"></script>
 </head>
 <body>
   <header><nav aria-label="Breadcrumb"><a href="https://kirtiprakash.github.io/">Kirti Prakash</a><span aria-hidden="true">/</span><a href="https://kirtiprakash.github.io/tools/">Tools</a></nav></header>
   <main>
     <h1>Public-domain video downloader</h1>
-    <p class="intro">Save a video from YouTube or X (Twitter) to a folder on your computer.</p>
+    <p class="intro">Save a video directly from your browser to your computer.</p>
     <div class="workspace">
       <form id="download-form">
         <label for="video">Video link</label>
-        <input id="video" name="video" type="url" placeholder="Paste a YouTube or X video link" autocomplete="off" spellcheck="false" required>
-        <div class="example"><button id="example" type="button" class="text">Try a NASA example</button><a id="credit" hidden href="https://science.nasa.gov/missions/landsat/landsat-looks-to-the-moon/" target="_blank" rel="noopener">Source and rights</a><a id="original" hidden href="https://svs.gsfc.nasa.gov/11606/" target="_blank" rel="noopener">NASA download options</a></div>
-        <p id="original-note" class="fine" hidden>If YouTube declines this example, the helper saves the same film from NASA’s archive.</p>
-        <label for="folder">Save to folder</label>
-        <div class="folder-row"><output id="folder">Downloads / Public-domain videos</output><button id="choose" type="button" class="outline">Choose folder…</button></div>
+        <input id="video" name="video" type="url" placeholder="Paste an X, YouTube or direct video link" autocomplete="off" spellcheck="false" required>
+        <div class="example"><button id="example" type="button" class="text">Try a NASA example</button><a id="credit" hidden href="https://science.nasa.gov/missions/landsat/landsat-looks-to-the-moon/" target="_blank" rel="noopener noreferrer">Source and rights</a></div>
+        <label for="folder">Save to</label>
+        <div class="folder-row"><output id="folder">Browser downloads</output><button id="choose" type="button" class="outline" hidden>Choose folder…</button></div>
+        <button id="reset-folder" type="button" class="text fine" hidden>Use browser downloads</button>
         <label class="confirm"><input id="rights" type="checkbox" required><span>I have checked that this video is in the public domain.</span></label>
         <button class="primary" id="save" type="submit">Save video</button>
+        <button id="cancel" type="button" class="text" hidden>Cancel</button>
         <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
-        <button id="reconnect" class="text" type="button" hidden>Check helper status</button>
-        <progress id="meter" max="100" hidden aria-label="Current download progress"></progress>
+        <progress id="meter" max="100" hidden aria-label="Video transfer"></progress>
+        <div id="actions" class="result-links"></div>
         <noscript>Enable JavaScript to use the downloader.</noscript>
       </form>
-      <aside aria-labelledby="setup-title" id="setup">
-        <h2 id="setup-title">Set up the local helper</h2>
-        <p id="setup-intro">The helper connects to the video platform and writes the file to your chosen folder.</p>
-        <ol>
-          <li>Install <a href="https://www.python.org/downloads/">Python 3.11 or later</a> on your computer.</li>
-          <li><a href="https://kirtiprakash.github.io/tools/video-downloader/video-helper.zip" id="package" download>Download the helper ZIP</a> and extract it.</li>
-          <li>On Windows, double-click <code>Start Windows.cmd</code>. On macOS or Linux, open a terminal in the extracted folder and run <code>python3 start.py</code>.</li>
-        </ol>
-        <p class="fine">First launch installs yt-dlp, Deno and FFmpeg in the extracted folder. Keep the helper window open while saving.</p>
-        <p id="fallback">Already running? <a id="local-link" href="http://127.0.0.1:18764/" target="_blank" rel="noopener noreferrer">Open the local downloader</a>.</p>
+      <aside aria-labelledby="links-title">
+        <h2 id="links-title">Supported links</h2>
+        <p><strong>X / Twitter.</strong> Paste a public post that contains a video. For a particular clip in a post, paste its numbered video link.</p>
+        <p><strong>YouTube.</strong> The tool looks for a downloadable archive copy. You can also paste a direct video file link from the publisher.</p>
+        <p><strong>Video files.</strong> Paste a direct MP4, WebM, MOV or Ogg video link.</p>
       </aside>
     </div>
-    <details><summary>Which videos can I save?</summary><p>Check the rights statement for the specific recording, including its soundtrack. A CC0 dedication or an explicit public-domain statement from the publisher is a good place to start. A public post alone does not establish those rights.</p><p>Paste a link to an individual video, Short or X post. Sign-in-only videos and ongoing livestreams are unsupported. The tool saves one video per download.</p></details>
+    <details><summary>Where do my links and files go?</summary><p>For X, your browser sends the post ID to FxEmbed to find the MP4, then downloads the file directly from X. For YouTube, it checks the Internet Archive for an item matching the video ID. The NASA example comes directly from NASA. Direct file links go to the host you enter.</p><p>The page keeps your selected folder in this tab. In browsers without a folder picker, the browser’s download settings determine where the file goes.</p></details>
+    <details><summary>How do I check public-domain status?</summary><p>Look for a CC0 dedication or a public-domain statement from the publisher covering the recording and its soundtrack. Public visibility alone does not establish those rights.</p></details>
+    <p class="fine" id="local-copy"><a href="video-downloader.zip" download>Download a local copy of this tool</a>. Extract the ZIP and open <code>index.html</code> in your browser. An internet connection is needed to fetch videos.</p>
   </main>
 </body>
 </html>
