@@ -137,3 +137,95 @@ document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.nav===(selected==="
 routes[selected]();
 if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target&&target.tagName!=="DETAILS")setTimeout(()=>target.scrollIntoView(),80)}
 })(window.MG);
+
+/* Shared learning workspace, adapted from the MLTools navigation pattern. */
+(function(MG){
+"use strict";
+const {curriculum,labs,themes,library,sim}=MG, body=document.body,main=document.getElementById("main"),app=document.getElementById("app"),header=document.querySelector(".mast"),mast=header.querySelector(".mast-inner"),params=new URLSearchParams(location.search),view=params.get("view")||"home",current=view==="lab"?labs.find(l=>l.id===Number(params.get("id"))):null,isHome=view==="home";
+const e=sim.escape, labURL=id=>"index.html?view=lab&id="+id, pageURL=v=>"index.html?view="+v, color=k=>(themes.find(t=>t[0]===k)||themes[0])[2];
+const create=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
+const anchor=(title,url,cls)=>{const a=create("a",cls,title);a.href=url;return a};
+const icons={sidebar:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',focus:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',contents:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/>'};
+function iconButton(icon,label,cls="mg-tool"){const b=create("button",cls);b.type="button";b.setAttribute("aria-label",label);b.title=label;b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[icon]+'</svg><span>'+e(label)+'</span>';return b}
+body.classList.add("mg-workspace");body.dataset.view=view;if(current)body.style.setProperty("--accent",color(current.theme));
+const top=create("div","mg-topline"),nav=document.getElementById("nav"),brand=mast.querySelector(".brand"),toggle=iconButton("sidebar","Course navigation","mg-toggle"),tools=create("div","mg-tools");
+top.append(toggle,brand,tools);mast.insertBefore(top,nav);
+const searchButton=iconButton("search","Search"),focusButton=iconButton("focus","Focus");tools.append(searchButton,focusButton);
+const mastTitle=create("div","mg-mast-title");
+if(isHome){mastTitle.innerHTML='<div class="eyebrow">OPEN TEACHING LABORATORY</div><h1>Microscopy, explained by doing.</h1><p>Explore. Build. Align. Image. Analyse. Discover.</p><p>From photons to knowledge: the physical, biological and computational foundations of microscopy.</p>';}
+else if(current){mastTitle.innerHTML='<div class="eyebrow">LABORATORY '+String(current.id).padStart(2,"0")+' · '+e(themes.find(t=>t[0]===current.theme)[1])+'</div><h1>'+e(current.title)+'</h1><p>'+e(current.question)+'</p>';mastTitle.style.setProperty("--accent",color(current.theme));mastTitle.classList.add("mg-lab-mast");}
+else{const page=app.querySelector(".page-head");if(page){mastTitle.innerHTML=page.innerHTML;page.remove();}}
+if(mastTitle.childNodes.length){mast.append(mastTitle);const title=mastTitle.querySelector("h1"),subtitle=mastTitle.querySelector("p");const focusHeading=create("div","mg-focus-heading");if(title)focusHeading.append(create("h1","",title.textContent));if(subtitle)focusHeading.append(create("p","muted",subtitle.textContent));app.prepend(focusHeading);}
+const sidebar=create("aside","mg-sidebar");sidebar.id="mg-sidebar";sidebar.setAttribute("aria-label","Course navigation");const sidehead=create("div","mg-sidehead");sidehead.append(create("strong","","Course navigation"));const close=iconButton("sidebar","Close sidebar","mg-side-close");close.querySelector("span").hidden=true;sidehead.append(close);sidebar.append(sidehead);
+const sidecontent=create("div","mg-sidecontent");sidecontent.append(create("div","mg-side-label","Curriculum"));const sideParts=[];
+for(const p of curriculum){
+const d=create("details","mg-side-part");d.dataset.part=p.id;d.style.setProperty("--part-color",color(p.theme));
+const s=create("summary");s.append(create("span","mg-side-num",p.roman),create("span","",p.title));d.append(s);
+const links=create("div","mg-side-labs");const overview=anchor("Part overview","index.html#part-"+p.id,"mg-overview");links.append(overview);
+for(const l of p.labs){const a=anchor(String(l.id).padStart(2,"0")+". "+l.title,labURL(l.id));if(current&&current.id===l.id)a.setAttribute("aria-current","page");links.append(a)}
+d.append(links);d.open=Boolean(current&&current.part+1===p.id)||isHome&&location.hash==="#part-"+p.id;if(d.open)d.classList.add("is-current");sidecontent.append(d);sideParts.push(d)
+}
+const sideExplore=create("div","mg-side-explore");sideExplore.append(create("div","mg-side-label","Explore"));
+const pages=[["Learning Atlas","atlas","history timeline techniques scale physical principles"],["Virtual laboratories","simulators","optical bench confocal tracking simulation"],["Protocol library","protocols","wet lab specimen fixation immunofluorescence staining"],["Research capstones","capstones","chromatin nuclear pore projects"],["Learning resources","resources","datasets mathematics Python references software"],["About Micrographia","about","contribution feedback project"]];
+for(const [name,v] of pages){const a=anchor(name,pageURL(v));if(view===v)a.setAttribute("aria-current","page");sideExplore.append(a)}sideExplore.append(anchor("MLTools","https://kirtiprakash.github.io/MLTools/"));sidecontent.append(sideExplore);sidebar.append(sidecontent);
+const backdrop=create("button","mg-backdrop");backdrop.type="button";backdrop.setAttribute("aria-label","Close course navigation");backdrop.tabIndex=-1;body.insertBefore(backdrop,header);body.insertBefore(sidebar,header);
+const mq=matchMedia("(min-width:1100px)"),key="micrographia.sidebar.collapsed";let desktopClosed=false,mobileOpen=false,focused=false;
+try{desktopClosed=localStorage.getItem(key)==="1"}catch(_){}
+toggle.setAttribute("aria-controls",sidebar.id);
+function layout(){
+const open=!focused&&(mq.matches?!desktopClosed:mobileOpen);
+sidebar.hidden=!open;backdrop.hidden=!(open&&!mq.matches);
+body.classList.toggle("mg-sidebar-open",open&&mq.matches);body.classList.toggle("mg-drawer-open",open&&!mq.matches);
+toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close course sidebar":"Open course sidebar");toggle.title=open?"Close sidebar":"Open sidebar";
+}
+function setSidebar(open,returnFocus=false){if(mq.matches){desktopClosed=!open;try{localStorage.setItem(key,desktopClosed?"1":"0")}catch(_){}}else mobileOpen=open;layout();if(returnFocus)toggle.focus({preventScroll:true})}
+toggle.onclick=()=>setSidebar(toggle.getAttribute("aria-expanded")!=="true");close.onclick=()=>setSidebar(false,true);backdrop.onclick=()=>setSidebar(false,true);
+const resize=()=>{mobileOpen=false;layout()};if(mq.addEventListener)mq.addEventListener("change",resize);else mq.addListener(resize);
+function revealPart(){if(!isHome)return;const id=location.hash.slice(1);if(!/^part-\d+$/.test(id))return;const p=document.getElementById(id);if(!p)return;if(p.hidden){document.getElementById("clear")?.click()}p.open=true;sideParts.forEach(d=>{const match="part-"+d.dataset.part===id;d.classList.toggle("is-current",match);if(match)d.open=true});requestAnimationFrame(()=>p.scrollIntoView({block:"start"}));}
+window.addEventListener("hashchange",revealPart);
+sidebar.addEventListener("click",ev=>{const a=ev.target.closest("a");if(!a)return;if(isHome&&a.classList.contains("mg-overview")){const id=a.getAttribute("href").split("#")[1];if(location.hash==="#"+id){ev.preventDefault();revealPart()}}if(!mq.matches)setSidebar(false)});
+layout();
+if(current){const active=sidebar.querySelector('a[aria-current="page"]');if(active&&mq.matches&&!sidebar.hidden)requestAnimationFrame(()=>{const r=active.getBoundingClientRect();if(r.bottom>sidebar.clientHeight||r.top<sidehead.offsetHeight)active.scrollIntoView({block:"nearest"})})}
+/* Global searchable curriculum, resources and historical aliases. */
+const aliases={4:"diffraction Rayleigh Abbe Airy PSF resolution",6:"Jablonski fluorescence blinking quantum yield photobleaching",15:"ray trace beam expander telescope 4f focal length",16:"iris collimation alignment pointing laser",22:"photon Poisson shot noise SNR exposure",31:"confocal pinhole airy units optical sectioning",32:"spinning disk Airyscan ISM",40:"4Pi I5M standing wave interferometry",41:"SIM moire structured illumination",42:"STED RESOLFT depletion",43:"PALM FPALM STORM dSTORM SMLM localization localisation",44:"astigmatism biplane double helix 3D PSF",45:"DNA PAINT Exchange PAINT qPAINT multiplexing",46:"SOFI RIM fluctuation",47:"ExM hydrogel expansion",48:"MINFLUX SIMFLUX ROSE ModLoc SIMPLE patterned localisation",50:"Richardson Lucy Wiener deconvolution",57:"threshold watershed segmentation mask IoU",61:"particle linking tracking Hungarian nearest neighbour",62:"Brownian MSD diffusion",63:"HMM Kalman state space",65:"FRAP FCS recovery",67:"precision accuracy CRLB FRC uncertainty",69:"Ripley K pair correlation spatial clustering",73:"feedback autofocus Micro Manager",74:"Bayesian optimisation active learning",75:"RL reinforcement reward policy",76:"agentic AI autonomous"};
+const catalog=[...labs.map(l=>({title:l.title,url:labURL(l.id),group:"Part "+curriculum[l.part].roman+" · "+curriculum[l.part].title,keywords:[l.question,l.explanation,l.x.label,l.z.label,l.output,aliases[l.id]||""].join(" "),accent:color(l.theme)})),...pages.map(([title,v,keywords])=>({title,url:pageURL(v),group:"Site pages",keywords,accent:"#52796F"})),...library.resources.map(r=>({title:r[1],url:r[3],group:r[0]+" · external resource",keywords:r[2],accent:"#697A91",external:true})),...library.events.map(r=>({title:r[1]+" ("+r[0]+")",url:labURL(r[5]),group:"Historical milestone · "+r[2],keywords:r[3],accent:color(r[4])}))];
+const dialog=create("dialog","mg-search-dialog");dialog.setAttribute("aria-label","Search Micrographia");const searchTop=create("div","mg-search-top"),field=create("input","mg-search-field");field.type="search";field.placeholder="Search techniques, concepts or resources";field.setAttribute("aria-label","Search Micrographia");const dismiss=create("button","mg-dismiss","×");dismiss.type="button";dismiss.setAttribute("aria-label","Close search");searchTop.append(field,dismiss);const results=create("div","mg-search-results");results.id="mg-search-results";results.setAttribute("aria-label","Search results");const hint=create("p","mg-search-hint","↑ ↓ to navigate · Enter to open · Esc to close · Ctrl / ⌘ K to search");dialog.append(searchTop,results,hint);body.append(dialog);
+let matches=[],active=0,searchReturn=null;
+function mark(){[...results.querySelectorAll("a")].forEach((a,i)=>{a.classList.toggle("is-active",i===active);if(i===active)a.setAttribute("data-active","true");else a.removeAttribute("data-active")})}
+function renderSearch(){const q=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const rank=x=>q.reduce((n,t)=>n+(x.title.toLowerCase().includes(t)?5:0)+(x.group.toLowerCase().includes(t)?1:0),0);matches=catalog.filter(x=>q.every(t=>(x.title+" "+x.group+" "+x.keywords).toLowerCase().includes(t))).sort((a,b)=>rank(b)-rank(a)).slice(0,15);active=0;results.replaceChildren();for(const x of matches){const a=anchor("",x.url,"mg-search-result");a.style.setProperty("--result-color",x.accent);a.append(create("strong","",x.title),create("small","",x.group));if(x.external){a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>dialog.close())}results.append(a)}if(!matches.length)results.append(create("p","mg-search-empty","No matching topics. Try a different keyword."));mark()}
+function openSearch(){if(dialog.open)return;searchReturn=document.activeElement;dialog.showModal();field.value="";renderSearch();field.focus()}
+searchButton.onclick=openSearch;dismiss.onclick=()=>dialog.close();dialog.addEventListener("click",ev=>{if(ev.target===dialog)dialog.close()});field.addEventListener("input",renderSearch);field.addEventListener("keydown",ev=>{if(!matches.length)return;if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();active=(active+(ev.key==="ArrowDown"?1:-1)+matches.length)%matches.length;mark();results.children[active]?.scrollIntoView({block:"nearest"})}else if(ev.key==="Enter"){ev.preventDefault();results.children[active]?.click()}});
+dialog.addEventListener("close",()=>{if(searchReturn&&searchReturn.isConnected)searchReturn.focus({preventScroll:true})});
+/* Contents drawer and focus mode. */
+const sectionLinks=[...app.querySelectorAll("section[id]")].map(s=>({id:s.id,title:s.querySelector("h2")?.textContent.trim()})).filter(s=>s.title);
+let contentsButton=null,contentsPanel=null;
+function setContents(open,restore=true){if(!contentsPanel)return;contentsPanel.hidden=!open;contentsButton.setAttribute("aria-expanded",String(open));if(open)contentsPanel.querySelector("button").focus();else if(restore&&!focused)contentsButton.focus({preventScroll:true})}
+if(sectionLinks.length>=3&&!isHome){contentsButton=iconButton("contents","Contents");tools.append(contentsButton);contentsPanel=create("aside","mg-contents");contentsPanel.id="mg-contents";contentsPanel.hidden=true;contentsPanel.setAttribute("aria-label","On this page");const h=create("div","mg-contents-head");h.append(create("strong","","On this page"));const x=create("button","mg-dismiss","×");x.type="button";x.setAttribute("aria-label","Close contents");x.onclick=()=>setContents(false);h.append(x);contentsPanel.append(h);for(const s of sectionLinks){const a=anchor(s.title,"#"+s.id);a.addEventListener("click",()=>setContents(false));contentsPanel.append(a)}body.append(contentsPanel);contentsButton.setAttribute("aria-controls",contentsPanel.id);contentsButton.setAttribute("aria-expanded","false");contentsButton.onclick=()=>setContents(contentsPanel.hidden)}
+const exit=create("button","mg-focus-exit","Exit focus mode");exit.type="button";exit.hidden=true;body.append(exit);focusButton.setAttribute("aria-pressed","false");
+function setFocus(on){focused=on;if(on){mobileOpen=false;setContents(false,false)}body.classList.toggle("mg-focus",on);focusButton.setAttribute("aria-pressed",String(on));exit.hidden=!on;layout();if(on)exit.focus({preventScroll:true});else focusButton.focus({preventScroll:true})}
+focusButton.onclick=()=>setFocus(!focused);exit.onclick=()=>setFocus(false);
+document.addEventListener("keydown",ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="k"){ev.preventDefault();openSearch();return}if(ev.key!=="Escape"||dialog.open)return;if(focused){setFocus(false);return}if(contentsPanel&&!contentsPanel.hidden){setContents(false);return}if(!sidebar.hidden&&(!mq.matches||sidebar.contains(document.activeElement)))setSidebar(false,true)});
+/* Compact curriculum-first homepage and synced learning pathways. */
+if(isHome){
+const hero=app.querySelector(".hero");if(hero)hero.remove();
+const curriculumSection=document.getElementById("curriculum"),disciplines=document.getElementById("disciplines"),scales=document.getElementById("scales"),beyond=document.getElementById("beyond"),path=document.getElementById("pathway"),selectWrap=path?.parentElement,clear=document.getElementById("clear"),search=document.getElementById("search");
+const routes={all:[1,2,3,4,5,6,7,8,9,10,11,12],foundations:[1,4,5],biology:[2,4,5,6,7,9,11],engineering:[1,3,4,5,6,7],advanced:[1,4,5,6,7,11],analysis:[1,4,8,9,10,11],intelligence:[4,8,9,10,11,12]};
+const start=create("section","mg-course-start");start.innerHTML='<h2>Your learning journey</h2><p>Choose a pathway, or explore every topic using the course navigation.</p>';const chips=create("div","mg-route-tabs");chips.setAttribute("role","group");chips.setAttribute("aria-label","Learning pathway");
+const chipList=[];for(const opt of [...path.options]){const b=create("button","",opt.textContent);b.type="button";b.dataset.route=opt.value;b.setAttribute("aria-pressed",String(opt.value===path.value));b.onclick=()=>{path.value=opt.value;path.dispatchEvent(new Event("change",{bubbles:true}));if(opt.value==="all"&&!search.value&&!app.querySelector('[data-theme][aria-pressed="true"]')){[...app.querySelectorAll(".part")].forEach((d,i)=>d.open=i===0)}};chips.append(b);chipList.push(b)}
+start.append(chips);const quick=create("div","mg-quick-links");quick.append(anchor("Learning Atlas ↗",pageURL("atlas")),anchor("Virtual laboratories ↗",pageURL("simulators")),anchor("Protocol library ↗",pageURL("protocols")));start.append(quick);
+app.insertBefore(start,curriculumSection);app.insertBefore(curriculumSection,disciplines);if(selectWrap)selectWrap.hidden=true;
+const syncRoute=()=>{const v=path.value;chipList.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.route===v)));sideParts.forEach(d=>d.classList.toggle("is-route",v!=="all"&&(routes[v]||[]).includes(Number(d.dataset.part))))};
+path.addEventListener("change",syncRoute);clear?.addEventListener("click",syncRoute);syncRoute();
+if(disciplines){const filter=document.getElementById("theme-filter");const details=create("details","mg-theme-fold");details.append(create("summary","","Filter by subject · eight colour themes"));details.append(filter);disciplines.replaceChildren(details);disciplines.classList.add("mg-disciplines");if(params.get("theme"))details.open=true;const toolbar=curriculumSection.querySelector(".toolbar");toolbar.before(disciplines)}
+if(scales&&beyond)app.insertBefore(beyond,scales);
+const stats=app.querySelector(".stats");if(stats)app.insertBefore(start,stats);
+revealPart();
+}
+/* Keep the scientific experiment close to the opening question. */
+if(current){
+const page=app.querySelector(".page-head"),crumb=page?.querySelector(".breadcrumb");if(crumb)app.insertBefore(crumb,page);if(page)page.remove();
+const toc=app.querySelector(".toc");if(toc)toc.remove();
+const lesson=app.querySelector(".lesson"),intro=document.getElementById("intuition"),experiment=document.getElementById("experiment");if(intro&&experiment){intro.classList.add("mg-visual-opening");const action=anchor("Explore the interactive experiment ↓","#experiment","mg-opening-link");intro.append(action)}
+const navLinks=app.querySelectorAll(".lab-nav a");if(navLinks.length){if(current.id>1)navLinks[0].rel="prev";if(current.id<labs.length)navLinks[navLinks.length-1].rel="next"}
+}
+})(window.MG);
