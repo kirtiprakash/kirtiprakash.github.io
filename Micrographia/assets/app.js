@@ -155,7 +155,7 @@ const mastTitle=create("div","mg-mast-title");
 if(isHome){mastTitle.innerHTML='<div class="eyebrow">OPEN TEACHING LABORATORY</div><h1>Microscopy, explained by doing.</h1><p>Explore. Build. Align. Image. Analyse. Discover.</p><p>From photons to knowledge: the physical, biological and computational foundations of microscopy.</p>';}
 else if(current){mastTitle.innerHTML='<div class="eyebrow">LABORATORY '+String(current.id).padStart(2,"0")+' · '+e(themes.find(t=>t[0]===current.theme)[1])+'</div><h1>'+e(current.title)+'</h1><p>'+e(current.question)+'</p>';mastTitle.style.setProperty("--accent",color(current.theme));mastTitle.classList.add("mg-lab-mast");}
 else{const page=app.querySelector(".page-head");if(page){mastTitle.innerHTML=page.innerHTML;page.remove();}}
-if(mastTitle.childNodes.length)mast.append(mastTitle);
+if(mastTitle.childNodes.length){mast.append(mastTitle);const title=mastTitle.querySelector("h1"),subtitle=mastTitle.querySelector("p");const focusHeading=create("div","mg-focus-heading");if(title)focusHeading.append(create("h1","",title.textContent));if(subtitle)focusHeading.append(create("p","muted",subtitle.textContent));app.prepend(focusHeading);}
 const sidebar=create("aside","mg-sidebar");sidebar.id="mg-sidebar";sidebar.setAttribute("aria-label","Course navigation");const sidehead=create("div","mg-sidehead");sidehead.append(create("strong","","Course navigation"));const close=iconButton("sidebar","Close sidebar","mg-side-close");close.querySelector("span").hidden=true;sidehead.append(close);sidebar.append(sidehead);
 const sidecontent=create("div","mg-sidecontent");sidecontent.append(create("div","mg-side-label","Curriculum"));const sideParts=[];
 for(const p of curriculum){
@@ -226,6 +226,6 @@ if(current){
 const page=app.querySelector(".page-head"),crumb=page?.querySelector(".breadcrumb");if(crumb)app.insertBefore(crumb,page);if(page)page.remove();
 const toc=app.querySelector(".toc");if(toc)toc.remove();
 const lesson=app.querySelector(".lesson"),intro=document.getElementById("intuition"),experiment=document.getElementById("experiment");if(intro&&experiment){intro.classList.add("mg-visual-opening");const action=anchor("Explore the interactive experiment ↓","#experiment","mg-opening-link");intro.append(action)}
-const navLinks=app.querySelectorAll(".lab-nav a");if(navLinks.length){navLinks[0].rel="prev";navLinks[navLinks.length-1].rel="next"}
+const navLinks=app.querySelectorAll(".lab-nav a");if(navLinks.length){if(current.id>1)navLinks[0].rel="prev";if(current.id<labs.length)navLinks[navLinks.length-1].rel="next"}
 }
 })(window.MG);
