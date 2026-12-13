@@ -72,6 +72,13 @@ body .hero-actions a span {
   }
 }
 
+body:not(.site-home) .home-hero .hero-eyebrow {
+  color: #76501e !important;
+}
+html[data-theme="dark"] body:not(.site-home) .home-hero .hero-eyebrow {
+  color: #eed094 !important;
+}
+
 /* Academic homepage */
 body.site-home [role="main"].container {
   width: min(100% - 4rem, 1160px);
