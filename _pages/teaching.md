@@ -19,11 +19,18 @@ nav_order: 3
       </p>
 
       <div class="hero-actions">
-        <a class="button button-primary" href="{{ '/projects/' | relative_url }}">Research <span aria-hidden="true">→</span></a>
+        <a class="button button-primary" href="{{ '/' | relative_url }}#laboratories">Interactive laboratories <span aria-hidden="true">→</span></a>
         <a class="button button-secondary" href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
         <a class="button button-secondary" href="{{ '/assets/pdf/kirti_prakash_cv.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+
+  </section>
+
+  <section class="profile-section" aria-labelledby="teaching-labs">
+    <h2 id="teaching-labs">Learn by experimenting</h2>
+    <p>Start with a question and change one setting at a time. Explore how a model makes a decision in <a href="{{ '/MLTools/' | relative_url }}">MLTools</a>, or see how optics shape an image in <a href="{{ '/Micrographia/' | relative_url }}">Micrographia</a>.</p>
+    <a class="text-link" href="{{ '/aru-cjlu-ai-2026/' | relative_url }}">ARU–CJLU course materials →</a>
   </section>
 
   <section class="profile-section" aria-labelledby="teaching-areas-heading">
@@ -54,6 +61,7 @@ nav_order: 3
         <p>Probability, statistics, dynamical systems and causal reasoning for complex scientific systems.</p>
       </div>
     </div>
+
   </section>
 
   <section class="profile-section" aria-labelledby="teaching-philosophy-heading">
@@ -72,6 +80,7 @@ nav_order: 3
         research papers and case studies that help students connect theory to scientific practice.
       </p>
     </div>
+
   </section>
 
   <section class="profile-section" aria-labelledby="selected-teaching-heading">
@@ -81,6 +90,7 @@ nav_order: 3
     </div>
 
     <ul class="clean-list compact-list">
+      <li><strong>2026</strong> · <a href="{{ '/aru-cjlu-ai-2026/' | relative_url }}">Anglia Ruskin University and China Jiliang University</a>, Hangzhou. Semantic Data Technologies, Advanced Machine Learning and Deep Learning.</li>
       <li><strong>2024:</strong> ESRIC Summer School, invited lecture and hands-on practical workshop.</li>
       <li><strong>2024:</strong> Hands-on Super-resolution Workshop, University of Leicester.</li>
       <li><strong>2023:</strong> Transforming Health Services with AI, Coventry University London.</li>
@@ -88,6 +98,7 @@ nav_order: 3
       <li><strong>2015:</strong> Advanced Seminar: Biophysics of Genome Structure, Johannes Gutenberg University Mainz.</li>
       <li><strong>2014-2015:</strong> Biomedical Optics and Medical Physics, Mainz and Heidelberg.</li>
     </ul>
+
   </section>
 
   <section class="profile-section split-section" aria-labelledby="mentoring-heading">
@@ -112,5 +123,6 @@ nav_order: 3
         to 60 schools in five days, reaching approximately 4,500 pupils.
       </p>
     </div>
+
   </section>
 </div>

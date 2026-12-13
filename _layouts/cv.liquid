@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-
 <style>
   .cv-page .cv-hero {
     margin-bottom: 1rem;
@@ -56,7 +55,13 @@ layout: default
   .cv-simple-title {
     margin: 0;
     color: var(--kp-ink);
-    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:
+      Inter,
+      ui-sans-serif,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
     font-size: 1rem;
     font-weight: 450;
     letter-spacing: -0.01em;
@@ -121,6 +126,10 @@ layout: default
     <div class="hero-copy">
       <p class="hero-eyebrow">Academic CV</p>
       <h1 id="cv-title">Curriculum Vitae</h1>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ '/assets/pdf/kirti_prakash_cv.pdf' | relative_url }}" download>Download CV (PDF) ↓</a>
+        <a class="button button-secondary" href="{{ '/publications/' | relative_url }}">Publications →</a>
+      </div>
     </div>
   </section>
 

@@ -1,0 +1,23 @@
+- tag: Quantitative microscopy
+  question: How accurately can we measure a nuclear pore?
+  description: Alistair Curd and I reanalysed molecular positions to test how reliably 3D MINFLUX captures the structure of nuclear pores.
+  venue: Nature Methods
+  year: 2023
+  doi: 10.1038/s41592-022-01694-x
+  image: pore
+
+- tag: AI in pathology
+  question: Can AI identify immune cells in a tumour?
+  description: Our CLEAR-IT model learns to recognise cell types in tissue images without needing a precise outline of each cell.
+  venue: Communications Biology
+  year: 2026
+  doi: 10.1038/s42003-026-09984-2
+  image: cells
+
+- tag: AI & society
+  question: How should we govern frontier AI?
+  description: Ian van der Linde and I developed the Four As framework to examine who controls AI and how its benefits and risks are shared.
+  venue: AI and Ethics
+  year: 2026
+  doi: 10.1007/s43681-026-01449-w
+  image: governance

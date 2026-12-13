@@ -1,0 +1,33 @@
+- date: "2026-12"
+  month: December 2026
+  title: Explore machine learning through interactive experiments in MLTools
+  url: /MLTools/
+  text: I developed these laboratories for students starting out in machine learning. Try a visual experiment, then explore the mathematics and Python behind it.
+
+- date: "2026-10-29"
+  month: October 2026
+  title: ARU features our Four As framework for governing frontier AI
+  url: https://www.aru.ac.uk/news/new-four-as-framework-for-the-governance-of-ai
+  text: Ian van der Linde and I propose a framework for thinking about action, access, authority and allocation in AI governance.
+
+- date: "2026-10"
+  month: October 2026
+  title: Teaching AI with China Jiliang University in Hangzhou
+  url: /aru-cjlu-ai-2026/
+  text: Our shared teaching portal brings together three modules on semantic data, advanced machine learning and deep learning.
+
+- date: "2026-09-23"
+  month: September 2026
+  title: Measuring motion blur in fluorescence microscopy
+  url: https://doi.org/10.1016/j.bpr.2026.100290
+  text: Our study in Biophysical Reports examines how specimen motion affects the detail we can recover from an image.
+  image: motion-blur-biophysical-reports.png
+  alt: Motion blur simulations from the Biophysical Reports study
+
+- date: "2026-09"
+  month: September 2026
+  title: Responsible AI in microscopy in the Royal Microscopical Society’s InFocus
+  url: https://www.rms.org.uk/resource/infocus-magazine-issue-83-september-2026.html
+  text: I introduced a feature on the responsible use of AI in microscopy for issue 83 of InFocus.
+  image: rms-infocus-issue-83.png
+  alt: Introduction to the responsible AI feature in InFocus

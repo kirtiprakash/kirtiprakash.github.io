@@ -1,0 +1,41 @@
+- id: nanoscale-bioimaging
+  name: Computational microscopy
+  image: pore
+  question: How precisely can we measure structures inside a cell?
+  description: I study what we can reliably measure in a super-resolution image. One approach is to compare the positions of individual molecules with the known geometry of a nuclear pore. I also develop ways to make high-resolution microscopy more accessible, including imaging with a conventional lamp.
+  links:
+    - [3D MINFLUX analysis, "https://doi.org/10.1038/s41592-022-01694-x"]
+    - [Localisation data, "https://doi.org/10.5281/zenodo.5214631"]
+    - [Laser-free microscopy, "https://doi.org/10.1098/rsta.2020.0144"]
+    - [Motion blur, "https://doi.org/10.1016/j.bpr.2026.100290"]
+
+- id: chromatin-architecture
+  name: Genome & chromatin architecture
+  image: chromatin
+  question: How does DNA fold into the nucleus, and why does that matter?
+  description: I use single-molecule imaging and mathematical models to study how DNA and its associated proteins are organised. My work on meiotic chromosomes revealed repeating patterns of chromatin. I also study how cellular stress changes the way chromatin is packed.
+  links:
+    - [Chromosome structure, "https://doi.org/10.1073/pnas.1516928112"]
+    - [Chromatin under stress, "https://doi.org/10.1186/s13059-015-0802-2"]
+    - [The histone code, "https://doi.org/10.1016/j.biosystems.2017.11.005"]
+    - [Chromatin Architecture, "https://doi.org/10.1007/978-3-319-52183-1"]
+
+- id: ai-modelling
+  name: AI & mathematical modelling
+  image: cells
+  question: What can a model tell us about the cells in a tumour?
+  description: I develop interpretable models for biomedical images and data. In digital pathology, my collaborators and I use contrastive learning to identify immune cells in tumour tissue. In medicine safety, I use causal inference to examine the assumptions behind estimates of treatment risk.
+  links:
+    - [CLEAR-IT paper, "https://doi.org/10.1038/s42003-026-09984-2"]
+    - [Source code, "https://github.com/qnano/CLEAR-IT"]
+    - [Tissue image dataset, "https://doi.org/10.4121/126d8103-6de5-4493-a48e-5d529fef471e"]
+
+- id: agency-education
+  name: Intelligence, agency & society
+  image: governance
+  question: Which decisions should we entrust to AI, and who gets to decide?
+  description: I study how AI changes human decision-making and education. With Ian van der Linde, I developed the Four As framework for frontier AI governance. It asks what a system can do, who can use it, who gives it authority and how its benefits and risks are shared.
+  links:
+    - [The Four As, "https://doi.org/10.1007/s43681-026-01449-w"]
+    - [ARU coverage, "https://www.aru.ac.uk/news/new-four-as-framework-for-the-governance-of-ai"]
+    - [Data ethics laboratory, /MLTools/data-ethics-privacy.html]

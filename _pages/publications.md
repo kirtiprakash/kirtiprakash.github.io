@@ -4,7 +4,7 @@ permalink: /publications/
 title: publications
 description: Publications by theme and year.
 nav: true
-nav_order: 1
+nav_order: 2
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/publication-metrics.css' | relative_url }}">
@@ -26,6 +26,7 @@ nav_order: 1
         <a class="button button-secondary" href="{{ '/assets/pdf/kirti_prakash_cv.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+
   </section>
 
   <section class="profile-section publication-list-section" aria-labelledby="publication-list-heading">
@@ -42,6 +43,7 @@ nav_order: 1
       {% bibliography %}
     </div>
     <p class="publication-metrics-note">Live figures from <a href="https://www.altmetric.com/" target="_blank" rel="noopener noreferrer">Altmetric</a> and <a href="https://www.dimensions.ai/" target="_blank" rel="noopener noreferrer">Dimensions</a>. Select a badge for attention sources, available percentile rankings and citation details. A dash means no figure is reported, not zero. Publisher views and downloads are not consistently public; use HTML/PDF above for access.</p>
+
   </section>
 </div>
 

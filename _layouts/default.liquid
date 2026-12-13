@@ -176,6 +176,8 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url | bust_file_cache }}">
+    <script defer src="{{ '/assets/js/academic.js' | relative_url | bust_file_cache }}"></script>
   </head>
 
   <!-- Body -->
@@ -184,7 +186,7 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="container mt-5" role="main" id="main-content" tabindex="-1">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">

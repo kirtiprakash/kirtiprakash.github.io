@@ -1,9 +1,44 @@
+- title: Academic and professional appointments
+  type: time_table
+  contents:
+    - title: Senior Lecturer in Artificial Intelligence and Applications
+      institution: Anglia Ruskin University, Cambridge, UK
+      year: 2026 – present
+
+    - title: Data Scientist
+      institution: Medicines and Healthcare products Regulatory Agency (MHRA), UK
+      year: 2025 – 2026
+
+    - title: Senior Research Fellow, TU Delft and University of Edinburgh, Netherlands and UK
+      year: 2024 – 2025
+
+    - title: AI/ML Team Lead, Institute of Cancer Research and Royal Marsden Hospital, UK
+      year: 2022 – 2024
+
+    - title: Higher Research Scientist, National Physical Laboratory, UK
+      year: 2020 – 2022
+
+    - title: Research Associate, University of Cambridge and Cambridge Stem Cell Institute, UK
+      year: 2018 – 2020
+
+    - title: Visiting Scientist, University of Oxford and Oxford Nanoimaging, UK
+      year: 2017 – 2018
+
+    - title: Research Associate, Carnegie Institution and Institut Curie
+      year: 2016 – 2017
+
+    - title: Research Assistant, IMB and Max Planck Institute for Polymer Research, Germany
+      year: 2013 – 2016
+
+    - title: Research Assistant, Aalto University, Tampere University and University of Helsinki, Finland
+      year: 2009 – 2012
+
 - title: Education
   type: time_table
   contents:
     - title: PhD in Biology
       institution: Ruprecht-Karls-Universität Heidelberg, Heidelberg, Germany
-      year: 2013 - 2016
+      year: 2013 – 2016
       description:
         - Doctoral dissertation nominated as an outstanding PhD thesis.
         - Awarded Springer Best PhD Theses Prize.
@@ -11,39 +46,12 @@
 
     - title: Master of Science (Tech.) in Computer Science
       institution: Aalto University with University of Helsinki, Finland
-      year: 2009 - 2012
+      year: 2009 – 2012
       description:
         - Graduated with Distinction.
         - Master's research explored the histone code using Boolean models.
 
-- title: Research and Industrial Experience
-  type: time_table
-  contents:
-    - title: Senior Research Fellow, TU Delft and University of Edinburgh, Netherlands and UK
-      year: 2024 - 2025
-
-    - title: AI/ML Team Lead, Institute of Cancer Research and Royal Marsden Hospital, UK
-      year: 2022 - 2024
-
-    - title: Higher Research Scientist, National Physical Laboratory, UK
-      year: 2020 - 2022
-
-    - title: Research Associate, University of Cambridge and Cambridge Stem Cell Institute, UK
-      year: 2018 - 2020
-
-    - title: Visiting Scientist, University of Oxford and Oxford Nanoimaging, UK
-      year: 2017 - 2018
-
-    - title: Research Associate, Carnegie Institution and Institut Curie
-      year: 2016 - 2017
-
-    - title: Research Assistant, IMB and Max Planck Institute for Polymer Research, Germany
-      year: 2013 - 2016
-
-    - title: Research Assistant, Aalto University, Tampere University and University of Helsinki, Finland
-      year: 2009 - 2012
-
-- title: Honors and Awards
+- title: Honours and awards
   type: time_table
   contents:
     - year: 2022
@@ -58,3 +66,32 @@
     - year: 2010
       items:
         - Honour Student at Aalto University
+
+- title: Editorial and professional service
+  type: time_table
+  contents:
+    - year: 2025
+      title: Expert panel member, FWO Molecular and Cellular Biology
+    - year: Editing
+      items:
+        - Journal of Microscopy, Microscopy at a Glance poster article series
+        - Applied Physics Letters, Advances in Optical Microscopy for Bioimaging
+        - Philosophical Transactions of the Royal Society A, two special issues
+
+- title: Teaching and outreach
+  type: time_table
+  contents:
+    - year: 2026
+      title: Anglia Ruskin University and China Jiliang University
+      description:
+        - Semantic Data Technologies, Advanced Machine Learning and Deep Learning
+    - year: Invited talks
+      items:
+        - University of Essex, Isaac Newton Institute, Durham University and University of Southampton
+    - year: Workshops
+      items:
+        - Super-resolution microscopy in Edinburgh and Leicester
+    - year: Outreach
+      items:
+        - Microscopy Wonderland at the National Physical Laboratory, reaching approximately 4,500 pupils across 60 schools
+        - Commentary in Nature and New Scientist

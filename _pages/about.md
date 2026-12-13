@@ -2,169 +2,119 @@
 layout: about
 title: home
 permalink: /
-hero_eyebrow: AI for Science & Society
-hero_role: Senior Lecturer in Artificial Intelligence & Applications at Anglia Ruskin University, Cambridge, UK.
-hero_intro: I develop interpretable AI, mathematical modelling and quantitative imaging methods for biomedical science, genome biology and education systems.
-hero_meta:
-  - Artificial Intelligence
-  - Microscopy
-  - Genome Architecture
-
-news: false
-selected_papers: false
-social: true
+eyebrow: AI for Science & Society
+description: Kirti Prakash, Senior Lecturer at Anglia Ruskin University in Cambridge. Research in microscopy, genome biology and AI, with interactive laboratories for students.
+introduction: I use microscopy and AI to study how DNA folds inside cells and how immune cells are distributed in tumours. I also build interactive teaching laboratories and research AI governance.
 ---
 
-<section class="profile-section intro-section" aria-labelledby="intro-heading">
-  <div class="section-header">
-    <p class="section-kicker">Introduction</p>
+<section class="kp-section" aria-labelledby="featured">
+  <div class="kp-heading">
+    <h2 id="featured">Featured work</h2>
+    <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
   </div>
-  <p class="lead-text">
-    Dr Kirti Prakash is an interdisciplinary scientist working at the interface of microscopy,
-    artificial intelligence and biology. His work develops data-driven methods for microscopy,
-    digital pathology, spatial genomics and translational science.
-  </p>
+  <div class="kp-features">
+    {% for work in site.data.highlights %}
+      <a class="kp-feature" href="https://doi.org/{{ work.doi }}">
+        <img src="{{ work.image | prepend: '/assets/img/home/' | append: '.svg' | relative_url }}" width="420" height="170" alt="">
+        <div class="kp-feature-body">
+          <p class="kp-overline">{{ work.tag | escape }}</p>
+          <h3>{{ work.question }}</h3>
+          <p>{{ work.description }}</p>
+          <div class="kp-source"><span><em>{{ work.venue }}</em> · {{ work.year }}</span><span class="kp-out" aria-hidden="true">→</span></div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
 </section>
 
-
-
-<section class="profile-section" aria-labelledby="research-heading">
-  <div class="section-header section-row">
-    <div>
-      <p class="section-kicker">Research interests</p>
-      <h2 id="research-heading">Four connected directions.</h2>
-    </div>
-    <a class="text-link" href="{{ '/projects/' | relative_url }}">View research →</a>
+<section class="kp-section" aria-labelledby="research">
+  <div class="kp-heading">
+    <h2 id="research">Research directions</h2>
+    <a href="{{ '/projects/' | relative_url }}">All research <span aria-hidden="true">→</span></a>
   </div>
+  <div class="kp-topics">
+    {% for area in site.data.research %}
+      <a class="kp-topic" href="{{ '/projects/' | relative_url }}#{{ area.id }}">
+        <span aria-hidden="true">0{{ forloop.index }}</span>
+        <div><h3>{{ area.name | escape }}</h3><p>{{ area.question }}</p></div>
+        <span aria-hidden="true">→</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
 
-  <div class="research-grid">
-    <a class="research-card" href="{{ '/projects/' | relative_url }}">
-      <span class="card-number">01</span>
-      <h3>Nanoscale Bioimaging</h3>
-      <p>Super-resolution microscopy for cellular architecture, structural biomarkers, cancer biology and neurodegeneration.</p>
+<section class="kp-section" id="laboratories" aria-labelledby="labs-title">
+  <div class="kp-heading">
+    <h2 id="labs-title">Interactive laboratories</h2>
+    <a href="{{ '/tools/' | relative_url }}">Other tools <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="kp-labs">
+    <a class="kp-lab" href="{{ '/MLTools/' | relative_url }}">
+      <div><h3>MLTools <span class="kp-out" aria-hidden="true">→</span></h3><p>Change a model, test a prediction and explore the maths and Python behind it.</p></div>
+      <img src="{{ '/assets/img/home/MLTools.jpg' | relative_url }}" width="840" height="496" alt="" loading="lazy">
     </a>
-    <a class="research-card" href="{{ '/projects/' | relative_url }}">
-      <span class="card-number">02</span>
-      <h3>AI-Driven Mathematical Modelling</h3>
-      <p>Interpretable AI, causal inference and mathematical models for biological, biomedical and regulatory systems.</p>
-    </a>
-    <a class="research-card" href="{{ '/projects/' | relative_url }}">
-      <span class="card-number">03</span>
-      <h3>Agency & Education Systems</h3>
-      <p>Human agency, free will, university rankings and mathematics education improvement.</p>
-    </a>
-    <a class="research-card" href="{{ '/projects/' | relative_url }}">
-      <span class="card-number">04</span>
-      <h3>DNA & Chromatin Architecture</h3>
-      <p>Genome folding, epigenetics, chromatin structure, ageing, cancer and neurodegenerative disease.</p>
+    <a class="kp-lab" href="{{ '/Micrographia/' | relative_url }}">
+      <div><h3>Micrographia <span class="kp-out" aria-hidden="true">→</span></h3><p>Explore how a microscope forms an image and what limits the detail you can see.</p></div>
+      <img src="{{ '/assets/img/home/Micrographia.jpg' | relative_url }}" width="840" height="496" alt="" loading="lazy">
     </a>
   </div>
 </section>
 
-<section class="profile-section" aria-labelledby="background-heading">
-  <div class="section-header">
-    <p class="section-kicker">Background</p>
-  </div>
-  <div class="two-column-copy">
-    <p>
-      Kirti trained across computer science and biology, with an MSc from Aalto University and a PhD from
-      Heidelberg University. His doctoral research on DNA and chromatin architecture was nominated as an
-      outstanding PhD thesis and later published by Springer Nature as <em>Chromatin Architecture</em>.
-    </p>
-    <p>
-      His research develops AI, machine learning and computational modelling approaches for high-dimensional
-      scientific datasets, including large-scale imaging, digital pathology, spatial transcriptomics and
-      super-resolution microscopy. He is an elected Fellow of the Royal Microscopical Society.
-    </p>
-  </div>
+<section class="kp-section kp-split" aria-labelledby="updates">
+  <div class="kp-heading"><h2 id="updates">Latest news</h2><a href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a></div>
+  <ul class="kp-list">
+    {% for update in site.data.updates limit: 3 %}
+      <li><a href="{{ update.url | relative_url }}"><time datetime="{{ update.date }}">{{ update.month }}</time><span>{{ update.title | escape }}</span><span class="kp-out" aria-hidden="true">→</span></a></li>
+    {% endfor %}
+  </ul>
 </section>
 
-<section class="profile-section split-section" aria-labelledby="teaching-heading">
+<section class="kp-section kp-split" aria-labelledby="selected">
+  <div class="kp-heading"><h2 id="selected">Selected publications</h2><a href="{{ '/publications/' | relative_url }}">Full bibliography <span aria-hidden="true">→</span></a></div>
+  <ul class="kp-list kp-papers">
+    {% for paper in site.data.selected_works %}
+      <li><a href="https://doi.org/{{ paper.doi }}"><time datetime="{{ paper.year }}">{{ paper.year }}</time><span>{{ paper.title }}<em>{{ paper.journal }}</em></span><span class="kp-out" aria-hidden="true">→</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="kp-campus" aria-labelledby="campus">
   <div>
-    <div class="section-header compact-header">
-      <p class="section-kicker">Teaching</p>
-    </div>
-    <div class="pill-list">
-      <span>Artificial Intelligence</span>
-      <span>Machine Learning</span>
-      <span>Semantic Technologies</span>
-      <span>Python, R and MATLAB</span>
-      <span>Biomedical Image Analysis</span>
-      <span>Advanced Microscopy</span>
-    </div>
-  </div>
-
-  <div>
-    <div class="section-header compact-header">
-      <p class="section-kicker">Qualifications</p>
-    </div>
-    <ul class="clean-list compact-list">
-      <li><strong>PhD in Biology</strong>, Ruprecht-Karls-Universität Heidelberg, Germany, 2016</li>
-      <li><strong>MSc in Computer Science</strong>, Aalto University with University of Helsinki, Finland, 2012</li>
-    </ul>
+    <p class="kp-overline">Teaching in Cambridge &amp; Hangzhou</p>
+    <h2 id="campus">Anglia Ruskin University × China Jiliang University</h2>
+    <p>I teach students how to represent knowledge, train models and build neural networks through a sequence of three modules in semantic data technologies, advanced machine learning and deep learning.</p>
+    <a href="{{ '/aru-cjlu-ai-2026/' | relative_url }}">Explore the ARU–CJLU portal <span class="kp-out" aria-hidden="true">→</span></a>
+    <a href="{{ '/teaching/' | relative_url }}">Teaching &amp; supervision <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<section class="profile-section home-cross-campus" aria-labelledby="campus-heading">
-  <div class="home-cross-campus-copy">
-    <p class="section-kicker">Teaching across borders</p>
-    <h2 id="campus-heading">Learning without borders.</h2>
-    <p>Explore the shared ARU–China Jiliang University learning space for semantic data technologies, advanced machine learning and deep learning, with course materials, student projects and community stories.</p>
-  </div>
-  <a class="button home-cross-campus-link" href="https://kirtiprakash.github.io/aru-cjlu-ai-2026/">Explore the ARU–CJLU portal <span aria-hidden="true">↗</span></a>
-</section>
-
-<section class="profile-section" aria-labelledby="publications-heading">
-  <div class="section-header section-row">
-    <div>
-      <p class="section-kicker">Selected publications</p>
-    </div>
-    <a class="text-link" href="{{ '/publications/' | relative_url }}">All publications →</a>
-  </div>
-  <ol class="publication-list">
-    <li><strong>Spengler et al.</strong> 2026. CLEAR-IT, a framework for contrastive learning to capture the immune composition of tumor microenvironments. <em>Communications Biology</em>.</li>
-    <li><strong>Prakash et al.</strong> 2024. Resolution in super-resolution microscopy: definition, trade-offs and perspectives. <em>Nature Reviews Molecular Cell Biology</em>.</li>
-    <li><strong>Prakash and Curd.</strong> 2023. Assessment of 3D MINFLUX data for quantitative structural biology in cells. <em>Nature Methods</em>.</li>
-    <li><strong>Hohlbein et al.</strong> 2022. Open microscopy in the life sciences: quo Vadis? <em>Nature Methods</em>.</li>
-  </ol>
-</section>
-
-<section class="profile-section split-section" aria-labelledby="service-heading">
-  <div>
-    <div class="section-header compact-header">
-      <p class="section-kicker">Professional service</p>
-    </div>
-    <ul class="clean-list compact-list">
-      <li><strong>Fellow of the Royal Microscopical Society</strong>, elected 2022</li>
-      <li>Scientific Editor, <em>Journal of Microscopy</em>, Microscopy at a Glance poster article series</li>
-      <li>Scientific Editor, <em>Applied Physics Letters</em>, Advances in Optical Microscopy for Bioimaging</li>
-      <li>Scientific Editor, <em>Philosophical Transactions of the Royal Society A</em>, two special issues</li>
-      <li>Expert panel member, FWO Molecular and Cellular Biology, 2025</li>
-    </ul>
-  </div>
-
-  <div>
-    <div class="section-header compact-header">
-      <p class="section-kicker">Talks and outreach</p>
-    </div>
-    <ul class="clean-list compact-list">
-      <li>Invited talks at Essex, Isaac Newton Institute, Durham and Southampton.</li>
-      <li>Workshops and lectures in super-resolution microscopy at Edinburgh and Leicester.</li>
-      <li>Commentary quoted in <em>Nature</em> and <em>New Scientist</em>.</li>
-    </ul>
+<section class="kp-section kp-split" aria-labelledby="about">
+  <div class="kp-heading"><h2 id="about">About me</h2><a href="{{ '/cv/' | relative_url }}">Academic CV <span aria-hidden="true">→</span></a></div>
+  <div class="kp-bio">
+    <p>I trained in computer science at Aalto University and in biology at Heidelberg University. I began by modelling the histone code during my master’s degree. For my PhD, I turned to microscopy to see how DNA folds inside cells.</p>
+    <p>My doctoral research received the Springer Best PhD Thesis Prize and became the book <a href="https://doi.org/10.1007/978-3-319-52183-1"><em>Chromatin Architecture</em></a>. I was elected a Fellow of the Royal Microscopical Society in 2022.</p>
   </div>
 </section>
 
-<section class="profile-section links-section" aria-labelledby="links-heading">
-  <div class="section-header">
-    <p class="section-kicker">Links</p>
+<section class="kp-section" id="contact" aria-labelledby="work-with-me">
+  <div class="kp-heading">
+    <h2 id="work-with-me">Work with me</h2>
+    <a href="mailto:{{ site.email }}">{{ site.email }} <span class="kp-out" aria-hidden="true">→</span></a>
   </div>
-  <div class="link-grid">
-    <a href="https://www.aru.ac.uk/people/kirti-prakash">Official ARU profile</a>
-    <a href="https://orcid.org/0000-0002-0325-9988">ORCID</a>
-    <a href="https://scholar.google.de/citations?user=rHTbFIoAAAAJ&hl=en">Google Scholar</a>
+  <div class="kp-paths">
+    <div><h3>Prospective PhD students</h3><p>Tell me which research question interests you and how you would approach it.</p><a href="mailto:{{ site.email }}?subject=PhD%20enquiry">Discuss a PhD <span aria-hidden="true">→</span></a></div>
+    <div><h3>Postdoctoral researchers</h3><p>If you are considering a fellowship, share your project idea and the scheme you have in mind.</p><a href="mailto:{{ site.email }}?subject=Postdoctoral%20fellowship">Discuss a fellowship <span aria-hidden="true">→</span></a></div>
+    <div><h3>Collaborators</h3><p>I welcome joint projects in microscopy, AI, genome biology and science education.</p><a href="mailto:{{ site.email }}?subject=Research%20collaboration">Propose a project <span aria-hidden="true">→</span></a></div>
+  </div>
+  <nav class="kp-profiles" aria-label="Academic and social profiles">
+    <a href="https://www.aru.ac.uk/people/kirti-prakash">ARU profile</a>
+    <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>
+    <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&amp;hl=en">Google Scholar</a>
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
     <a href="https://www.researchgate.net/profile/Kirti_Prakash2">ResearchGate</a>
-    <a href="https://www.linkedin.com/in/kirtiprakash7">LinkedIn</a>
-    <a href="{{ '/assets/pdf/kirti_prakash_cv.pdf' | relative_url }}">CV PDF</a>
-  </div>
+    <a href="https://www.scopus.com/authid/detail.uri?authorId={{ site.scopus_id }}">Scopus</a>
+    <a href="https://bsky.app/profile/{{ site.bluesky_url }}">Bluesky</a>
+    <a href="https://x.com/{{ site.x_username }}">X</a>
+  </nav>
 </section>

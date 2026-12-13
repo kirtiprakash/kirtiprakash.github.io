@@ -1,46 +1,74 @@
 ---
 layout: default
 ---
-
-<div class="home-page">
-  <section class="home-hero no-portrait" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="hero-eyebrow">{{ page.hero_eyebrow }}</p>
-      <h1 id="hero-title"><span class="hero-first-name">{{ site.first_name }}</span><span class="hero-last-name">{{ site.last_name }}<span class="hero-dot">.</span></span></h1>
-      <p class="hero-role">{{ page.hero_role }}</p>
-      <p class="hero-intro">{{ page.hero_intro }}</p>
-
-      {% if page.hero_meta %}
-        <div class="hero-meta" aria-label="Profile details">
-          {% for item in page.hero_meta %}
-            <span>{{ item }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <div class="hero-actions">
-        <a class="button button-primary" href="{{ '/projects/' | relative_url }}">Explore research <span aria-hidden="true">→</span></a>
-        <a class="button button-secondary" href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
-        <a class="button button-secondary" href="{{ '/assets/pdf/kirti_prakash_cv.pdf' | relative_url }}">Download CV <span aria-hidden="true">↓</span></a>
+<div class="kp-home">
+  <section class="kp-intro" aria-labelledby="hero-title">
+    <div class="kp-intro-copy">
+      <p class="kp-overline">{{ page.eyebrow | escape }}</p>
+      <h1 id="hero-title">
+        {{ site.first_name }}
+        {{ site.last_name -}}
+        <span>.</span>
+      </h1>
+      <p class="kp-post">
+        Senior Lecturer in Artificial Intelligence &amp; Applications<br>
+        Anglia Ruskin University, Cambridge, UK
+      </p>
+      <p class="kp-statement">{{ page.introduction }}</p>
+      <div class="kp-actions">
+        <a href="{{ '/projects/' | relative_url }}">Explore research <span aria-hidden="true">→</span></a>
+        <a href="{{ '/publications/' | relative_url }}">Publications</a>
+        <a href="#laboratories">Laboratories</a>
+        <a href="{{ '/assets/pdf/kirti_prakash_cv.pdf' | relative_url }}" download aria-label="Download academic CV (PDF)"
+          >CV <span aria-hidden="true">↓</span></a
+        >
       </div>
     </div>
+    <figure class="kp-specimen">
+      <a
+        href="{{ '/assets/pdf/Prakash2021Superres.pdf' | relative_url }}#page=3"
+        class="kp-view"
+        data-comparison
+        aria-label="Compare images of chromatin in a cell nucleus"
+      >
+        <span class="kp-field"
+          ><img
+            src="{{ '/assets/img/home/chromatin-sim.jpg' | relative_url }}"
+            alt="A cell nucleus imaged with 3D structured illumination microscopy. Newly synthesised DNA appears red against DNA in cyan."
+            width="948"
+            height="447"
+            fetchpriority="high"
+            loading="eager"
+        ></span>
+        <span class="kp-caption">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/>
+          </svg>
+          Chromatin in 3D-SIM <span aria-hidden="true">·</span> Compare images</span
+        >
+      </a>
+    </figure>
   </section>
 
-  <article class="home-content">
-    {{ content }}
+  <dialog class="kp-compare" aria-labelledby="comparison-title">
+    <form method="dialog"><button type="submit" autofocus aria-label="Close image comparison">×</button></form>
+    <h2 id="comparison-title">One nucleus, three views</h2>
+    <p>
+      Compare the same slice of a mouse cell nucleus under wide-field illumination (top left), structured illumination (bottom left) and after 3D-SIM
+      reconstruction (right).
+    </p>
+    <img
+      src="{{ '/assets/img/home/chromatin-sim.jpg' | relative_url }}"
+      width="948"
+      height="447"
+      alt="The reconstructed image separates small regions of DNA that appear blurred together in the wide-field image."
+    >
+    <p>DNA appears in cyan. Red marks newly synthesised DNA. The scale bars represent 5 µm in the main view and 1 µm in the inset.</p>
+    <small
+      >Prakash et al. (2021), <a href="https://doi.org/10.1098/rsta.2020.0143">Figure 1a, Philosophical Transactions A</a> ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The homepage shows a detail of the right panel.</small
+    >
+  </dialog>
 
-    {% if page.social %}
-      <section class="profile-section contact-section" aria-labelledby="contact-heading">
-        <div class="section-header">
-          <p class="section-kicker">Contact</p>
-        </div>
-        <p>
-          I welcome conversations with students, researchers, prospective PhD students,
-          and postdoctoral researchers interested in fellowship routes.
-        </p>
-        <div class="contact-icons">{% include social.liquid %}</div>
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </section>
-    {% endif %}
-  </article>
+  {{ content }}
 </div>

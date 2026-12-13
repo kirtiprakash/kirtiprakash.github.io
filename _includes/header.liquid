@@ -1,5 +1,5 @@
 <header>
-  <!-- Nav Bar -->
+  <a class="kp-skip" href="#main-content">Skip to content</a>
   <nav id="navbar" class="navbar navbar-light navbar-expand-lg {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       <a class="navbar-brand title site-logo-brand" href="{{ '/' | relative_url }}" aria-label="Kirti Prakash — home">
@@ -47,7 +47,7 @@
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
-            {% if p.nav and p.autogen == null %}
+            {% if p.nav and p.autogen == null and p.permalink != '/tools/' %}
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
@@ -95,11 +95,19 @@
                 </li>
               {% endif %}
             {% endif %}
+            {% if p.permalink == '/publications/' and p.nav %}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ '/' | relative_url }}#laboratories">Laboratories</a>
+              </li>
+            {% endif %}
           {% endfor %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ '/' | relative_url }}#contact">Contact</a>
+          </li>
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
+              <button id="search-toggle" aria-label="Search" title="Search" onclick="openSearchModal()">
                 <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
               </button>
             </li>
@@ -107,7 +115,7 @@
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
+              <button id="light-toggle" aria-label="Change theme" title="Change theme">
                 <i class="ti ti-sun-moon" id="light-toggle-system"></i>
                 <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
                 <i class="ti ti-sun-filled" id="light-toggle-light"></i>
@@ -120,7 +128,7 @@
   </nav>
   {% if site.enable_progressbar %}
     <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
+    <progress aria-label="Reading progress" id="progress" value="0">
       <div class="progress-container">
         <span class="progress-bar"></span>
       </div>

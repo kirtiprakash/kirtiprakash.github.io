@@ -37,6 +37,10 @@
           window.location.href = "{{ '/' | relative_url }}";
         },
       },
+      { id: "nav-laboratories", title: "Interactive laboratories", section: "Navigation", handler: () => { window.location.href = "{{ '/' | relative_url }}#laboratories"; } },
+      { id: "nav-mltools", title: "MLTools", section: "Laboratories", handler: () => { window.location.href = "{{ '/MLTools/' | relative_url }}"; } },
+      { id: "nav-micrographia", title: "Micrographia", section: "Laboratories", handler: () => { window.location.href = "{{ '/Micrographia/' | relative_url }}"; } },
+      { id: "nav-contact", title: "Contact", section: "Navigation", handler: () => { window.location.href = "{{ '/' | relative_url }}#contact"; } },
       {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
       {%- for p in sorted_pages -%}
         {%- if p.nav and p.autogen == null -%}
