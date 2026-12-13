@@ -1,6 +1,6 @@
 (() => {
-  const link = document.querySelector("[data-comparison]");
-  const figure = document.querySelector(".kp-compare");
+  const link = document.querySelector("[data-micrograph]");
+  const figure = document.getElementById("micrograph-dialog");
   if (link && figure && typeof figure.showModal === "function") {
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
