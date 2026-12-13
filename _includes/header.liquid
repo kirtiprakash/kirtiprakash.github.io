@@ -107,8 +107,8 @@
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" aria-label="Search" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+              <button id="search-toggle" aria-keyshortcuts="Control+k Meta+k" title="Search" onclick="openSearchModal()">
+                <span class="sr-only">Search </span><span class="nav-link">Ctrl K <i class="ti ti-search" aria-hidden="true"></i></span>
               </button>
             </li>
           {% endif %}
