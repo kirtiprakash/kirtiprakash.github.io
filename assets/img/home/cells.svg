@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 170">
+  <title>Diagram of cell types in a tissue neighbourhood</title>
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M1 0V5" stroke="#426962" stroke-width=".55" opacity=".42"/></pattern>
+    <g id="tissue" fill="currentColor">
+      <path id="cell" d="M-15-25Q10-34 23-16T21 20Q7 34-17 25T-29-5Q-26-20-15-25" stroke="#487968" stroke-width="1.3"/>
+      <use xlink:href="#cell" fill="url(#dots)" opacity=".5" transform="scale(.84)" stroke="none"/>
+      <ellipse rx="14" ry="10" transform="rotate(-42)" fill="#427d77" stroke="#205452"/>
+      <circle cx="-3" cy="4" r="4" fill="#1d5354"/>
+      <path d="M-12-2Q-5-15 10-12" fill="none" stroke="#f3edce" stroke-width="1.5"/>
+    </g>
+    <pattern id="sheet" width="121" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <use xlink:href="#tissue" transform="translate(30,25) rotate(28)" color="#aed3c1"/>
+      <use xlink:href="#tissue" transform="translate(90,29) rotate(-55) scale(.93)" color="#deebd8"/>
+      <use xlink:href="#tissue" transform="translate(60,77) rotate(-92)" color="#c3dfcf"/>
+      <use xlink:href="#tissue" transform="translate(0,74) scale(.89)" color="#d0e3ce"/>
+      <use xlink:href="#tissue" transform="translate(121,74) scale(.89)" color="#d0e3ce"/>
+    </pattern>
+    <g id="immune">
+      <circle r="16" fill="#f4cf83" stroke="#93662d" stroke-width="1.3"/>
+      <circle r="12.5" fill="url(#dots)"/>
+      <path d="M-8-4C-6-14 12-9 8-2S12 8 1 9-10 2-8-4" fill="#b36435"/>
+      <circle cx="-3" cy="-3" r="2.8" fill="#faf1d6"/>
+    </g>
+    <radialGradient id="fade"><stop offset=".52" stop-color="#e6eee1" stop-opacity="0"/><stop offset="1" stop-color="#e6eee1" stop-opacity=".88"/></radialGradient>
+  </defs>
+  <rect width="420" height="170" fill="#e6eee1"/>
+  <rect width="420" height="170" fill="url(#sheet)"/>
+  <g stroke="#103f43" stroke-width="1.3" stroke-dasharray="4 4" fill="none">
+    <path d="M42 39 118 137 175 58 247 111 314 29 361 88 247 111 286 156M175 58 219 14 314 29"/>
+  </g>
+  <use xlink:href="#immune" x="42" y="39"/><use xlink:href="#immune" x="118" y="137"/><use xlink:href="#immune" x="175" y="58"/><use xlink:href="#immune" x="247" y="111"/><use xlink:href="#immune" x="314" y="29"/><use xlink:href="#immune" x="361" y="88"/>
+  <rect width="420" height="170" fill="url(#fade)"/>
+</svg>

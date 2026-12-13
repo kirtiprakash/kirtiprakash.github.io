@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 170">
+  <title>Schematic of DNA wrapped around histones</title>
+  <defs>
+    <g id="spool">
+      <ellipse rx="31" ry="33" fill="#a5aaca" stroke="#47496b" stroke-width="1.5"/>
+      <g fill="#5e628c" stroke="#47496b"><ellipse cx="-11" cy="-12" rx="13" ry="16"/><ellipse cx="11" cy="-12" rx="13" ry="16"/><ellipse cx="-11" cy="12" rx="13" ry="16"/><ellipse cx="11" cy="12" rx="13" ry="16"/></g>
+      <g fill="none" stroke="#e9b35c" stroke-width="6"><path d="M-33-12Q3 13 33-20M-31 12Q0 39 31 4"/></g>
+    </g>
+  </defs>
+  <rect width="420" height="170" fill="#ecebf4"/>
+  <path d="M-10 110Q0 7 54 87T160 72 266 83 370 76 440 71" fill="none" stroke="#ac722f" stroke-width="5"/>
+  <use xlink:href="#spool" transform="translate(55 81) rotate(35)"/><use xlink:href="#spool" transform="translate(158 72) rotate(-40)"/>
+  <use xlink:href="#spool" transform="translate(264 86) rotate(42)"/><use xlink:href="#spool" transform="translate(366 78) rotate(-43)"/>
+</svg>

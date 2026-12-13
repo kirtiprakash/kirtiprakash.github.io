@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 170">
+  <title>Four As framework for AI governance</title>
+  <defs>
+    <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#986522" opacity=".3"/></pattern>
+    <g id="petal" fill="none" stroke="currentColor" stroke-width="1.15">
+      <ellipse cy="-31" rx="38" ry="43" fill="currentColor" fill-opacity=".085"/>
+      <ellipse cy="-31" rx="34" ry="39"/><ellipse cy="-31" rx="30" ry="35"/><ellipse cy="-31" rx="26" ry="31"/>
+      <ellipse cy="-31" rx="22" ry="27"/><ellipse cy="-31" rx="18" ry="23"/>
+    </g>
+  </defs>
+  <rect width="420" height="170" fill="#f5ead3"/>
+  <rect width="420" height="170" fill="url(#grid)"/>
+  <g transform="translate(210 85)">
+    <circle r="78" fill="none" stroke="#ab7c38" stroke-dasharray="2 3"/>
+    <use xlink:href="#petal" transform="rotate(-45)" color="#143a50"/>
+    <use xlink:href="#petal" transform="rotate(45)" color="#ad752d"/>
+    <use xlink:href="#petal" transform="rotate(135)" color="#143a50"/>
+    <use xlink:href="#petal" transform="rotate(225)" color="#ad752d"/>
+    <g stroke="#957238" stroke-width="1" fill="#957238"><path d="M-111-36h42m138 0h42m-222 72h42m138 0h42"/><circle cx="-69" cy="-36" r="2.6"/><circle cx="69" cy="-36" r="2.6"/><circle cx="-69" cy="36" r="2.6"/><circle cx="69" cy="36" r="2.6"/></g>
+    <circle r="22" fill="#17394f" stroke="#f5ead3" stroke-width="2"/>
+    <g font-family="Georgia,serif" font-size="17" fill="#18364b">
+      <text x="-118" y="-31" text-anchor="end">Action</text><text x="118" y="-31">Access</text>
+      <text x="-118" y="42" text-anchor="end">Authority</text><text x="118" y="42">Allocation</text>
+      <text text-anchor="middle" y="6" fill="#f6dda9" font-size="19">4As</text>
+    </g>
+  </g>
+</svg>

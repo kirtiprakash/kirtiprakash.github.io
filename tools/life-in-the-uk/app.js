@@ -59,7 +59,9 @@
     const [x, x2] = cols[n % 4],
       [y, y2] = rows[Math.floor(n / 4)],
       size = Math.max(x2 - x, y2 - y);
-    return `<span aria-hidden="true" class="art ${cls}" style="background-image:url(${isTopic ? "topics" : "history"}.webp);background-size:${125400 / size}%;background-position:${(50 * (x + x2 - size)) / (1254 - size)}% ${(50 * (y + y2 - size)) / (1254 - size)}%"></span>`;
+    return `<span aria-hidden="true" class="art ${cls}" style="background-image:url(${isTopic ? "topics" : "history"}.webp);background-size:${
+      125400 / size
+    }%;background-position:${(50 * (x + x2 - size)) / (1254 - size)}% ${(50 * (y + y2 - size)) / (1254 - size)}%"></span>`;
   };
   const pad = (x) => String(x).padStart(2, "0");
   const link = (dest, txt, cls = "btn") => `<a class="${cls}" href="#${dest}">${txt}</a>`;
@@ -67,7 +69,9 @@
   const back = (dest, name) => link(dest, icon("back", 16) + name, "back");
   const heading = (text, more = "") => `<div class="between heading"><h2>${text}</h2>${more}</div>`;
   const intro = (label, title, sub = "", id) =>
-    `<div class="pageintro introArt"><div><div class="eyebrow">${label}</div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${id != null ? art(id, "topart") : ""}</div>`;
+    `<div class="pageintro introArt"><div><div class="eyebrow">${label}</div><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div>${
+      id != null ? art(id, "topart") : ""
+    }</div>`;
   const panel = (s, cls = "") => `<div class="panel ${cls}">${s}</div>`;
   const wrap = (s, cls = "") => `<div class="wrap pad ${cls}">${s}</div>`;
   const note = (title, s, cls = "") => `<div class="note ${cls}"><div class="label">${title}</div>${s}</div>`;
@@ -240,15 +244,31 @@
  <div class="eyebrow">Independent study guide</div>
  <h1>Life in the UK Test</h1>
  <p>Explore British history, culture and government with 15 illustrated lessons and 300 practice questions.</p>
- <div class="actions">${link(state.learned.length === 15 ? "lessons" : "lesson/" + (!lessonDone(state.last) ? state.last + 1 : n + 1), start + icon("arrow"))}${link("mocks", icon("clock") + "Take a mock test", "btn alt")}</div>
+ <div class="actions">${link(
+   state.learned.length === 15 ? "lessons" : "lesson/" + (!lessonDone(state.last) ? state.last + 1 : n + 1),
+   start + icon("arrow")
+ )}${link("mocks", icon("clock") + "Take a mock test", "btn alt")}</div>
  </div></div></section>
  <div class="wrap homebody"><section>${heading("History at a glance", link("game", "Play date challenge " + icon("arrow", 16), "textlink"))}
- <div class="shortcuts">${shortcuts.map(([route, img, name, small]) => link("history/" + route, art(img) + `<div><h3>${name}</h3><div class="small">${small}</div></div>` + icon("up", 17), "")).join("")}</div></section>
+ <div class="shortcuts">${shortcuts
+   .map(([route, img, name, small]) =>
+     link("history/" + route, art(img) + `<div><h3>${name}</h3><div class="small">${small}</div></div>` + icon("up", 17), "")
+   )
+   .join("")}</div></section>
  <section class="section">${lessonDirectory()}</section>
- <section class="section banner"><div><h2>Three weeks to prepare</h2><p>Study one lesson a day, then try five mock tests and review your mistakes.</p></div>${link("plan", "Open study plan " + icon("arrow"), "btn light")}</section></div>`;
+ <section class="section banner"><div><h2>Three weeks to prepare</h2><p>Study one lesson a day, then try five mock tests and review your mistakes.</p></div>${link(
+   "plan",
+   "Open study plan " + icon("arrow"),
+   "btn light"
+ )}</section></div>`;
   }
   function lessonDirectory() {
-    return `<div id="directory">${heading("Study by topic", `<div class="chips" role="group" aria-label="Filter lessons">${chapters.map((c, i) => act("filter:" + i, c, "chip", `aria-pressed="${i === filter}"`)).join("")}</div>`)}
+    return `<div id="directory">${heading(
+      "Study by topic",
+      `<div class="chips" role="group" aria-label="Filter lessons">${chapters
+        .map((c, i) => act("filter:" + i, c, "chip", `aria-pressed="${i === filter}"`))
+        .join("")}</div>`
+    )}
  <div class="grid" id="lessonGrid">${study
    .map((s, i) => {
      const last = recent(i);
@@ -257,7 +277,9 @@
        : link(
            "lesson/" + (i + 1),
            art(i + 17) +
-             `<div><div class="label">Lesson ${pad(i + 1)} · ${chapters[s.ch]}</div><h3>${s.title}</h3><div class="small ${lessonDone(i) ? "done" : ""}">${lessonDone(i) ? "✓ Read · " : ""}${last ? "Last score " + last.score + "/12" : "12 questions"}</div></div>` +
+             `<div><div class="label">Lesson ${pad(i + 1)} · ${chapters[s.ch]}</div><h3>${s.title}</h3><div class="small ${
+               lessonDone(i) ? "done" : ""
+             }">${lessonDone(i) ? "✓ Read · " : ""}${last ? "Last score " + last.score + "/12" : "12 questions"}</div></div>` +
              icon("arrow", 17),
            "lesson"
          );
@@ -286,15 +308,36 @@
     return wrap(
       back("lessons", "All lessons") +
         intro("Lesson " + pad(n) + " of 15 · " + chapters[s.ch], s.title) +
-        `<div class="layout"><div>${panel(`<div class="pair">${art(17 + i)}<div><h3>${s.tag}</h3><p>${s.lead}</p></div></div><hr><h2>${s.section}</h2>${facts(s.tbl)}`)}
+        `<div class="layout"><div>${panel(
+          `<div class="pair">${art(17 + i)}<div><h3>${s.tag}</h3><p>${s.lead}</p></div></div><hr><h2>${s.section}</h2>${facts(s.tbl)}`
+        )}
  ${note("Try without looking", `<h3>${s.ask}</h3>${fold("Reveal the answer", s.reply)}`)}
- <div class="actions">${act("learn:" + i, lessonDone(i) ? "Mark unread" : "Mark as read " + icon("check"), "btn alt")}${act("start:" + i, "Start lesson quiz " + icon("arrow"))}</div>
- <div class="between section">${i ? link("lesson/" + i, "← Previous lesson", "textlink") : "<span></span>"}${link(i < 14 ? "lesson/" + (n + 1) : "mocks", i < 14 ? "Next lesson →" : "Mock tests →", "textlink")}</div></div>
- <aside class="panel stick rail"><div class="label">Your progress</div><b>${state.learned.length} of 15 lessons read</b>${meter(state.learned.length, 15)}
+ <div class="actions">${act("learn:" + i, lessonDone(i) ? "Mark unread" : "Mark as read " + icon("check"), "btn alt")}${act(
+   "start:" + i,
+   "Start lesson quiz " + icon("arrow")
+ )}</div>
+ <div class="between section">${i ? link("lesson/" + i, "← Previous lesson", "textlink") : "<span></span>"}${link(
+   i < 14 ? "lesson/" + (n + 1) : "mocks",
+   i < 14 ? "Next lesson →" : "Mock tests →",
+   "textlink"
+ )}</div></div>
+ <aside class="panel stick rail"><div class="label">Your progress</div><b>${state.learned.length} of 15 lessons read</b>${meter(
+   state.learned.length,
+   15
+ )}
  ${act("start:" + i, icon("book") + "Quiz · 12 questions")}${link("cards/t" + i, icon("cards") + "Lesson flashcards", "btn alt")}
  ${last ? `<div class="small">Last score · ${last.score}/12</div>` : ""}
- ${s.ch === 3 ? link("history", "Explore the timeline →", "textlink") : [1, 8].includes(i) ? link("cards/nations", "Compare the four nations →", "textlink") : ""}
- <a class="textlink" href="Life_in_the_UK_Study_Guide.pdf#page=${i + 4}" target="_blank" rel="noopener">Read in PDF ${icon("up", 14)}</a></aside></div>`
+ ${
+   s.ch === 3
+     ? link("history", "Explore the timeline →", "textlink")
+     : [1, 8].includes(i)
+       ? link("cards/nations", "Compare the four nations →", "textlink")
+       : ""
+ }
+ <a class="textlink" href="Life_in_the_UK_Study_Guide.pdf#page=${i + 4}" target="_blank" rel="noopener">Read in PDF ${icon(
+   "up",
+   14
+ )}</a></aside></div>`
     );
   }
 
@@ -332,7 +375,14 @@
     return hide ? act("reveal", "Reveal", "year", 'data-value="' + escape(value) + '"') : `<b class="year">${value}</b>`;
   }
   function timelineTable(rows) {
-    return `<div class="dates">${rows.map(([d, f, t]) => `<div class="dateRow">${year(d)}<b data-reveal="${escape(f)}">${hide ? f.replace(/\b[12]\d{3}\b/g, "____") : f}</b><span data-hint="${escape(t)}">${hide ? "" : t}</span></div>`).join("")}</div>`;
+    return `<div class="dates">${rows
+      .map(
+        ([d, f, t]) =>
+          `<div class="dateRow">${year(d)}<b data-reveal="${escape(f)}">${
+            hide ? f.replace(/\b[12]\d{3}\b/g, "____") : f
+          }</b><span data-hint="${escape(t)}">${hide ? "" : t}</span></div>`
+      )
+      .join("")}</div>`;
   }
   function group(title, img, rows, tag = "") {
     return panel(
@@ -348,18 +398,50 @@
           historyNav.map(([r, n]) => ["history/" + r, n]),
           "history/" + page
         ) +
-        `<div class="between controls"><div class="row">${page === "timeline" ? `<select id="era" aria-label="Choose a period"><option value="-1">All periods</option>${eras.map((e, i) => `<option value="${i}" ${i === eraFilter ? "selected" : ""}>${e.name}</option>`).join("")}</select>` : ""}
+        `<div class="between controls"><div class="row">${
+          page === "timeline"
+            ? `<select id="era" aria-label="Choose a period"><option value="-1">All periods</option>${eras
+                .map((e, i) => `<option value="${i}" ${i === eraFilter ? "selected" : ""}>${e.name}</option>`)
+                .join("")}</select>`
+            : ""
+        }
  ${act("hide", hide ? "Show all dates" : "Hide dates", "btn alt compact", `aria-pressed="${hide}"`)}</div>
- <div class="row">${link("game", "Date challenge", "textlink")}${link("cards/" + (deck === "dates" && eraFilter >= 0 ? "e" + eraFilter : deck), icon("cards") + "Practise cards", "btn compact")}</div></div>
+ <div class="row">${link("game", "Date challenge", "textlink")}${link(
+   "cards/" + (deck === "dates" && eraFilter >= 0 ? "e" + eraFilter : deck),
+   icon("cards") + "Practise cards",
+   "btn compact"
+ )}</div></div>
  <div class="stream" id="reference">${historyContent(page)}</div>
- <div class="actions">${link("resources", icon("download") + "Printable history sheets", "btn alt")}${link("sources", "History sources ↗", "textlink")}</div>`
+ <div class="actions">${link("resources", icon("download") + "Printable history sheets", "btn alt")}${link(
+   "sources",
+   "History sources ↗",
+   "textlink"
+ )}</div>`
     );
   }
   function historyContent(page) {
     if (page === "monarchs") {
-      return `<p>${hide ? "Try to recall the start and end of each reign. Look out for the republic and the joint rule of William and Mary." : "The line follows England from 1066, then Great Britain from 1707 and the UK from 1801. The English crown was abolished in 1649 and restored in 1660. Some claims and reigns overlap."}</p>
- <div class="twos">${crown.map(([title, cue, items], i) => panel(`<div class="eraTitle">${art([2, 20, 3, 4, 6, 7, 21][i])}<div><h3>${title}</h3><p class="small">${cue}</p></div></div>${items.map(([n, d]) => `<div class="dateRow"><b>${n}</b><span>${hide ? year(d) : d}</span></div>`).join("")}`, "dynasty")).join("")}
- ${panel(`<div class="eraTitle">${art(5)}<div><h3>Henry VIII’s six wives</h3><p class="small">First names in order · C A J / A C C</p></div></div>${wives.map(([n, d]) => `<div class="dateRow"><b>${n}</b><span>${d}</span></div>`).join("")}`, "dynasty")}</div>
+      return `<p>${
+        hide
+          ? "Try to recall the start and end of each reign. Look out for the republic and the joint rule of William and Mary."
+          : "The line follows England from 1066, then Great Britain from 1707 and the UK from 1801. The English crown was abolished in 1649 and restored in 1660. Some claims and reigns overlap."
+      }</p>
+ <div class="twos">${crown
+   .map(([title, cue, items], i) =>
+     panel(
+       `<div class="eraTitle">${art([2, 20, 3, 4, 6, 7, 21][i])}<div><h3>${title}</h3><p class="small">${cue}</p></div></div>${items
+         .map(([n, d]) => `<div class="dateRow"><b>${n}</b><span>${hide ? year(d) : d}</span></div>`)
+         .join("")}`,
+       "dynasty"
+     )
+   )
+   .join("")}
+ ${panel(
+   `<div class="eraTitle">${art(5)}<div><h3>Henry VIII’s six wives</h3><p class="small">First names in order · C A J / A C C</p></div></div>${wives
+     .map(([n, d]) => `<div class="dateRow"><b>${n}</b><span>${d}</span></div>`)
+     .join("")}`,
+   "dynasty"
+ )}</div>
  ${panel(
    `<h2>Who came next?</h2>${facts([
      [
@@ -376,13 +458,44 @@
  )}`;
     }
     if (page === "battles")
-      return `<div class="twos">${[9, 10].map((img, k) => panel(`<div class="pair">${art(img)}<div><h3>${k ? "Waterloo" : "Trafalgar"}</h3><p>${k ? "Wellington on land" : "Nelson at sea"}</p>${year(k ? "1815" : "1805")}</div></div>`)).join("")}</div>
+      return `<div class="twos">${[9, 10]
+        .map((img, k) =>
+          panel(
+            `<div class="pair">${art(img)}<div><h3>${k ? "Waterloo" : "Trafalgar"}</h3><p>${k ? "Wellington on land" : "Nelson at sea"}</p>${year(
+              k ? "1815" : "1805"
+            )}</div></div>`
+          )
+        )
+        .join("")}</div>
  ${group("From Edington to Waterloo", 2, expandedBattles.slice(0, 13))}
- ${hide ? "" : note("Two battles in 1066", "Harold defeated Harald Hardrada at Stamford Bridge on 25 September. He marched south and lost to William at Hastings on 14 October. Think north before south, win before loss.")}
+ ${
+   hide
+     ? ""
+     : note(
+         "Two battles in 1066",
+         "Harold defeated Harald Hardrada at Stamford Bridge on 25 September. He marched south and lost to William at Hastings on 14 October. Think north before south, win before loss."
+       )
+ }
  ${group("The world wars", 24, battles[1], hide ? "" : "1914–1918 and 1939–1945")}
- <div class="twos">${[12, 13].map((img, k) => panel(`<div class="pair">${art(img)}<div><h3>${k ? "Battle of Britain" : "Dunkirk"}</h3><p>${k ? "RAF pilots defend Britain in the air." : "The evacuation brings troops back by sea."}</p></div></div>`)).join("")}</div>`;
+ <div class="twos">${[12, 13]
+   .map((img, k) =>
+     panel(
+       `<div class="pair">${art(img)}<div><h3>${k ? "Battle of Britain" : "Dunkirk"}</h3><p>${
+         k ? "RAF pilots defend Britain in the air." : "The evacuation brings troops back by sea."
+       }</p></div></div>`
+     )
+   )
+   .join("")}</div>`;
     if (page === "pairs")
-      return `<div class="twos">${pairs.map(([d, e, t], i) => panel(`<div class="pair">${art([2, 20, 3, 21, 6, 22, 20, 28, 10, 20, 11, 12, 14, 29][i])}<div><div class="row">${year(d + " / " + e)}</div><p>${hide ? t.replace(/\b[12]\d{3}\b/g, "____") : t}</p></div></div>`)).join("")}</div>`;
+      return `<div class="twos">${pairs
+        .map(([d, e, t], i) =>
+          panel(
+            `<div class="pair">${art([2, 20, 3, 21, 6, 22, 20, 28, 10, 20, 11, 12, 14, 29][i])}<div><div class="row">${year(d + " / " + e)}</div><p>${
+              hide ? t.replace(/\b[12]\d{3}\b/g, "____") : t
+            }</p></div></div>`
+          )
+        )
+        .join("")}</div>`;
     if (page === "extras")
       return (
         early
@@ -455,9 +568,30 @@
           "Pick the earlier event. You’ll see both dates and a memory clue after each choice."
         ) +
         `<div class="between"><b>${g.score} correct</b>${act("resetGame", "New round", "textlink")}</div>${meter(g.round - 1 + (chosen ? 1 : 0), 10)}
- <div class="twos challenge">${g.events.map((e, i) => act("pick:" + i, art(e.img) + `<h2>${e.title}</h2>${chosen ? `<div class="year">${e.date} · ${right === i ? "Earlier" : "Later"}</div><p>${e.clue}</p>` : ""}`, "panel flash" + (chosen && right === i ? " isBack" : ""), chosen ? 'aria-disabled="true"' : "")).join("")}</div>
- ${chosen ? note(g.choice === right ? "Correct" : "The other event came first", g.round === 10 ? "Final score · " + g.score + " out of 10." : g.events[right].date + " came before " + g.events[1 - right].date + ".", g.choice === right ? "good" : "bad") : ""}
- <div class="actions">${chosen ? act("nextGame", g.round === 10 ? "Play again" : "Next pair " + icon("arrow")) : ""}${link("cards/dates", "Try date flashcards", "textlink")}</div>`,
+ <div class="twos challenge">${g.events
+   .map((e, i) =>
+     act(
+       "pick:" + i,
+       art(e.img) + `<h2>${e.title}</h2>${chosen ? `<div class="year">${e.date} · ${right === i ? "Earlier" : "Later"}</div><p>${e.clue}</p>` : ""}`,
+       "panel flash" + (chosen && right === i ? " isBack" : ""),
+       chosen ? 'aria-disabled="true"' : ""
+     )
+   )
+   .join("")}</div>
+ ${
+   chosen
+     ? note(
+         g.choice === right ? "Correct" : "The other event came first",
+         g.round === 10 ? "Final score · " + g.score + " out of 10." : g.events[right].date + " came before " + g.events[1 - right].date + ".",
+         g.choice === right ? "good" : "bad"
+       )
+     : ""
+ }
+ <div class="actions">${chosen ? act("nextGame", g.round === 10 ? "Play again" : "Next pair " + icon("arrow")) : ""}${link(
+   "cards/dates",
+   "Try date flashcards",
+   "textlink"
+ )}</div>`,
       "narrow"
     );
   }
@@ -600,9 +734,19 @@
           26
         ) +
           (again().length
-            ? `<div class="banner reserve"><div><h3>${again().length} to practise again</h3><p>These cards come from your most recent ratings.</p></div>${link("cards/again", "Review now " + icon("arrow"), "btn light")}</div>`
+            ? `<div class="banner reserve"><div><h3>${
+                again().length
+              } to practise again</h3><p>These cards come from your most recent ratings.</p></div>${link(
+                "cards/again",
+                "Review now " + icon("arrow"),
+                "btn light"
+              )}</div>`
             : "") +
-          `<div class="tiles">${["dates", "royals", "wars", "pairs", "extras", "family", "nations", "recall"].map(tile).join("")}</div><section class="section">${heading("By lesson")}<div class="tiles">${study.map((s, i) => tile("t" + i)).join("")}</div></section>`
+          `<div class="tiles">${["dates", "royals", "wars", "pairs", "extras", "family", "nations", "recall"]
+            .map(tile)
+            .join("")}</div><section class="section">${heading("By lesson")}<div class="tiles">${study
+            .map((s, i) => tile("t" + i))
+            .join("")}</div></section>`
       );
     }
     if (!cardRun || cardRun.id !== arg) newCards(arg);
@@ -614,15 +758,34 @@
       return wrap(
         head +
           panel(
-            `<h2>${n ? "Deck complete" : "Nothing waiting for review"}</h2><p>${n ? `You knew ${n - d.missed.length} out of ${n} on this round. ${d.missed.length ? "Try the remaining cards once more." : "Try a new deck or come back tomorrow."}` : "Mark a card “Again” to bring it here."}</p><div class="actions">${d.missed.length ? act("repeat", "Retry " + d.missed.length + " cards") : ""}${n ? act("reshuffle", "Reshuffle", "btn alt") : ""}${link("cards", "Choose a deck", "textlink")}</div>`
+            `<h2>${n ? "Deck complete" : "Nothing waiting for review"}</h2><p>${
+              n
+                ? `You knew ${n - d.missed.length} out of ${n} on this round. ${
+                    d.missed.length ? "Try the remaining cards once more." : "Try a new deck or come back tomorrow."
+                  }`
+                : "Mark a card “Again” to bring it here."
+            }</p><div class="actions">${d.missed.length ? act("repeat", "Retry " + d.missed.length + " cards") : ""}${
+              n ? act("reshuffle", "Reshuffle", "btn alt") : ""
+            }${link("cards", "Choose a deck", "textlink")}</div>`
           ),
         "narrow"
       );
     return wrap(
       head +
         `<div class="between"><b>Card ${d.at + 1} of ${n}</b>${act("reshuffle", icon("refresh", 16) + "Reshuffle", "textlink")}</div>${meter(d.at, n)}
- ${act("flip", art(c.img) + `<div class="label">${d.back ? "Answer" : "Recall"}</div><h2>${d.back ? c.answer : c.front}</h2>${d.back ? "<p>" + c.hint + "</p>" : ""}<span class="textlink">${icon("swap", 17)} ${d.back ? "Show question" : "Reveal answer"}</span>`, "panel flash" + (d.back ? " isBack" : ""))}
- <div class="actions center">${d.back ? act("rate:again", icon("refresh") + "Again", "btn alt") + act("rate:ok", icon("check") + "Got it") : act("flip", "Flip card " + icon("swap"))}</div>
+ ${act(
+   "flip",
+   art(c.img) +
+     `<div class="label">${d.back ? "Answer" : "Recall"}</div><h2>${d.back ? c.answer : c.front}</h2>${
+       d.back ? "<p>" + c.hint + "</p>" : ""
+     }<span class="textlink">${icon("swap", 17)} ${d.back ? "Show question" : "Reveal answer"}</span>`,
+   "panel flash" + (d.back ? " isBack" : "")
+ )}
+ <div class="actions center">${
+   d.back
+     ? act("rate:again", icon("refresh") + "Again", "btn alt") + act("rate:ok", icon("check") + "Got it")
+     : act("flip", "Flip card " + icon("swap"))
+ }</div>
  <p class="small center section">Space to flip · 1 for Again · 2 for Got it</p>`,
       "narrow"
     );
@@ -666,34 +829,61 @@
        last = recent(i),
        inProgress = state.attempt && state.attempt.set === i;
      return panel(
-       `<div class="between"><h3>${s.title}</h3>${last ? '<span class="tag">' + (last.score >= 18 ? "Passed" : "Keep practising") + "</span>" : icon("clock", 22)}</div>
+       `<div class="between"><h3>${s.title}</h3>${
+         last ? '<span class="tag">' + (last.score >= 18 ? "Passed" : "Keep practising") + "</span>" : icon("clock", 22)
+       }</div>
  <p class="small">${last ? `Latest · ${last.score}/24 on ${dateText(last.date)}` : inProgress ? "In progress" : "Fresh paper · 24 questions"}</p>
- <div class="actions">${inProgress ? link("quiz", "Resume test") : act("start:" + i, (last ? "Retake" : "Start") + " test " + s.ID + " " + icon("arrow"), "btn compact")}</div>`,
+ <div class="actions">${
+   inProgress ? link("quiz", "Resume test") : act("start:" + i, (last ? "Retake" : "Start") + " test " + s.ID + " " + icon("arrow"), "btn compact")
+ }</div>`,
        "stacked"
      );
    })
    .join("")}
- ${panel(`<h3>Mixed practice</h3><p class="small">12 untimed questions drawn from the lessons, with feedback after each answer.</p><div class="actions">${act("mix", "Start practice", "btn alt compact")}</div>`, "stacked")}</div></section>
- ${note("How marking works", "One point per fully correct question. For TWO, select exactly the right pair. Wrong or blank answers score zero. You can flag questions and change your choices until you submit. A timed test continues if you leave the page.")}
+ ${panel(
+   `<h3>Mixed practice</h3><p class="small">12 untimed questions drawn from the lessons, with feedback after each answer.</p><div class="actions">${act(
+     "mix",
+     "Start practice",
+     "btn alt compact"
+   )}</div>`,
+   "stacked"
+ )}</div></section>
+ ${note(
+   "How marking works",
+   "One point per fully correct question. For TWO, select exactly the right pair. Wrong or blank answers score zero. You can flag questions and change your choices until you submit. A timed test continues if you leave the page."
+ )}
  <div class="actions">${link("progress", "View results & mistakes " + icon("arrow"), "textlink")}</div>`
     );
   }
   function modal(title, html) {
-    dialog.innerHTML = `<div class="between"><h2 id="dialogTitle">${title}</h2>${act("close", icon("close"), "icon", 'aria-label="Close"')}</div>${html}`;
+    dialog.innerHTML = `<div class="between"><h2 id="dialogTitle">${title}</h2>${act(
+      "close",
+      icon("close"),
+      "icon",
+      'aria-label="Close"'
+    )}</div>${html}`;
     if (!dialog.open) dialog.showModal();
   }
   function prepare(set) {
     if (state.attempt) {
       modal(
         "Practice in progress",
-        `<p>Resume ${state.attempt.title} or finish it before starting another set. Unanswered questions will score zero if submitted.</p><div class="actions">${link("quiz", "Resume")}${act("finish", "Submit current set", "btn alt")}</div>`
+        `<p>Resume ${
+          state.attempt.title
+        } or finish it before starting another set. Unanswered questions will score zero if submitted.</p><div class="actions">${link(
+          "quiz",
+          "Resume"
+        )}${act("finish", "Submit current set", "btn alt")}</div>`
       );
       return;
     }
     if (set >= 15) {
       modal(
         sets[set].title,
-        `<p>24 questions · 45 minutes · 18 correct to pass</p><p>The clock runs continuously, even if you leave. Your answers are saved in this browser. You’ll see the explanations after submission.</p><div class="actions">${act("begin:" + set, icon("clock") + "Start timer")}${act("close", "Cancel", "plain")}</div>`
+        `<p>24 questions · 45 minutes · 18 correct to pass</p><p>The clock runs continuously, even if you leave. Your answers are saved in this browser. You’ll see the explanations after submission.</p><div class="actions">${act(
+          "begin:" + set,
+          icon("clock") + "Start timer"
+        )}${act("close", "Cancel", "plain")}</div>`
       );
     } else begin(set);
   }
@@ -742,7 +932,9 @@
           status = done ? (correct ? " correct" : pick ? " incorrect" : "") : "";
         return act(
           "choose:" + i,
-          `<b>${String.fromCharCode(65 + i)}</b><span>${s}</span>${done && correct ? icon("check") : done && pick ? icon("close") : pick ? icon("check") : ""}`,
+          `<b>${String.fromCharCode(65 + i)}</b><span>${s}</span>${
+            done && correct ? icon("check") : done && pick ? icon("close") : pick ? icon("check") : ""
+          }`,
           "choice" + status,
           `aria-pressed="${pick}" ${done ? "disabled" : ""}`
         );
@@ -752,18 +944,46 @@
       !a.end && !done
         ? act("mark", "Check answer", "btn", complete(a, id) ? "" : "disabled")
         : act(atEnd ? "confirm" : "jump:" + (a.at + 1), atEnd ? "Finish & review" : "Next " + icon("arrow"));
-    return wrap(`<div class="between heading"><div><div class="label">${a.end ? "Timed mock" : "Practice"}</div><h1 style="font-size:1.9rem">${a.title}</h1></div>${a.end ? `<div class="clock">${icon("clock")}<span id="timer" role="timer">${clock(a)}</span></div>` : link("progress", "Save & leave", "textlink")}</div>
+    return wrap(`<div class="between heading"><div><div class="label">${a.end ? "Timed mock" : "Practice"}</div><h1 style="font-size:1.9rem">${
+      a.title
+    }</h1></div>${
+      a.end
+        ? `<div class="clock">${icon("clock")}<span id="timer" role="timer">${clock(a)}</span></div>`
+        : link("progress", "Save & leave", "textlink")
+    }</div>
  <div class="layout quiz"><div class="panel">
- <div class="between questionTop"><b>Question ${a.at + 1} of ${n}</b>${act("flag", icon("flag", 17) + (a.flags[id] ? "Flagged" : "Flag"), "plain" + (a.flags[id] ? " flagged" : ""), `aria-pressed="${!!a.flags[id]}"`)}</div>
+ <div class="between questionTop"><b>Question ${a.at + 1} of ${n}</b>${act(
+   "flag",
+   icon("flag", 17) + (a.flags[id] ? "Flagged" : "Flag"),
+   "plain" + (a.flags[id] ? " flagged" : ""),
+   `aria-pressed="${!!a.flags[id]}"`
+ )}</div>
  ${meter(filled, n)}
- <h2 class="question" id="prompt">${q.stem}</h2><p id="instruction" class="small" aria-live="polite">${two ? "Select TWO answers · " + selected(a, id).length + "/2 selected" : "Select one answer"}</p>
+ <h2 class="question" id="prompt">${q.stem}</h2><p id="instruction" class="small" aria-live="polite">${
+   two ? "Select TWO answers · " + selected(a, id).length + "/2 selected" : "Select one answer"
+ }</p>
  <div role="group" aria-labelledby="prompt" class="options">${options}</div>
  ${done ? note(right(a, id) ? "Correct" : "Correct answer · " + fullAnswer(q), q.why, right(a, id) ? "good" : "bad") : ""}
  <div class="between actions">${act("jump:" + (a.at - 1), "← Back", "plain", a.at ? "" : "disabled")}${next}</div></div>
  <aside class="panel"><h3>${filled} of ${n} answered</h3>
- <div class="numbers">${a.ids.map((key, i) => act("jump:" + i, i + 1, "number" + (complete(a, key) ? " answered" : selected(a, key).length ? " half" : "") + (a.flags[key] ? " flagged" : ""), `aria-label="Question ${i + 1}, ${complete(a, key) ? "answered" : "incomplete"}${a.flags[key] ? ", flagged" : ""}" ${a.at === i ? 'aria-current="step"' : ""}`)).join("")}</div>
+ <div class="numbers">${a.ids
+   .map((key, i) =>
+     act(
+       "jump:" + i,
+       i + 1,
+       "number" + (complete(a, key) ? " answered" : selected(a, key).length ? " half" : "") + (a.flags[key] ? " flagged" : ""),
+       `aria-label="Question ${i + 1}, ${complete(a, key) ? "answered" : "incomplete"}${a.flags[key] ? ", flagged" : ""}" ${
+         a.at === i ? 'aria-current="step"' : ""
+       }`
+     )
+   )
+   .join("")}</div>
  <div class="small">Green means answered. A red dot marks a flag.</div>
- <div class="rail actions">${act("confirm", a.end ? "Review & submit" : "Finish practice", "btn alt compact")}${act("abandon", "Discard attempt", "plain")}</div></aside></div>`);
+ <div class="rail actions">${act("confirm", a.end ? "Review & submit" : "Finish practice", "btn alt compact")}${act(
+   "abandon",
+   "Discard attempt",
+   "plain"
+ )}</div></aside></div>`);
   }
   function drawQuiz(keep = false, focus = "") {
     const y = window.scrollY;
@@ -820,13 +1040,19 @@
       modal(
         "Ready to submit?",
         `<p>${countFull(a)} of ${a.ids.length} answered · ${a.ids.filter((k) => a.flags[k]).length} flagged</p>
- ${blank !== -1 ? "<p>Blank and incomplete answers will score zero.</p>" : ""}<div class="actions">${act("finish", "Submit answers")}${blank !== -1 ? act("jump:" + blank, "First incomplete", "btn alt") : ""}${flag !== -1 ? act("jump:" + flag, "First flag", "plain") : ""}${act("close", "Continue", "plain")}</div>`
+ ${blank !== -1 ? "<p>Blank and incomplete answers will score zero.</p>" : ""}<div class="actions">${act("finish", "Submit answers")}${
+   blank !== -1 ? act("jump:" + blank, "First incomplete", "btn alt") : ""
+ }${flag !== -1 ? act("jump:" + flag, "First flag", "plain") : ""}${act("close", "Continue", "plain")}</div>`
       );
     }
     if (cmd === "abandon")
       modal(
         "Discard this attempt?",
-        `<p>These answers will be lost. Previous scores and progress will stay saved.</p><div class="actions">${act("discard", "Discard", "btn red")}${act("close", "Keep going", "btn alt")}</div>`
+        `<p>These answers will be lost. Previous scores and progress will stay saved.</p><div class="actions">${act(
+          "discard",
+          "Discard",
+          "btn red"
+        )}${act("close", "Keep going", "btn alt")}</div>`
       );
   }
   function finish(expired = false) {
@@ -873,14 +1099,22 @@
           ? "The pass mark is 18 out of 24. Your practice result has no official status."
           : "Check the explanation for each answer, then retry any mistakes."
       ) +
-        `<div class="actions reserve">${mistakes().length ? act("review", "Retry all mistakes (" + mistakes().length + ")") : ""}${link("progress", "My progress", "btn alt")}${a.set >= 0 && a.set < 14 ? link("lesson/" + (a.set + 2), "Next lesson →", "textlink") : link("mocks", "Mock tests →", "textlink")}</div>
- ${panel(`<div class="between heading"><h2>Answer review</h2>${count ? act("wrongOnly", wrongOnly ? "Show all answers" : "Missed only (" + count + ")", "textlink") : ""}</div>
+        `<div class="actions reserve">${mistakes().length ? act("review", "Retry all mistakes (" + mistakes().length + ")") : ""}${link(
+          "progress",
+          "My progress",
+          "btn alt"
+        )}${a.set >= 0 && a.set < 14 ? link("lesson/" + (a.set + 2), "Next lesson →", "textlink") : link("mocks", "Mock tests →", "textlink")}</div>
+ ${panel(`<div class="between heading"><h2>Answer review</h2>${
+   count ? act("wrongOnly", wrongOnly ? "Show all answers" : "Missed only (" + count + ")", "textlink") : ""
+ }</div>
  ${a.ids
    .map((id, i) => {
      const q = qs[id],
        yes = right(a, id);
      if (wrongOnly && yes) return "";
-     return `<div class="rline"><div class="label ${yes ? "" : "miss"}">${i + 1} · ${yes ? "Correct" : complete(a, id) ? "Incorrect" : "Incomplete"}${a.flags[id] ? " · Flagged" : ""}</div><b>${q.stem}</b>${
+     return `<div class="rline"><div class="label ${yes ? "" : "miss"}">${i + 1} · ${yes ? "Correct" : complete(a, id) ? "Incorrect" : "Incomplete"}${
+       a.flags[id] ? " · Flagged" : ""
+     }</div><b>${q.stem}</b>${
        yes
          ? ""
          : `<p>Your answer · ${
@@ -905,7 +1139,9 @@
       .map((c, i) => {
         const ids = seen.filter((id) => qs[id] && qs[id].ch === i + 1),
           ok = ids.filter((id) => state.answers[id]).length;
-        return `<div class="between"><b>${c}</b><span class="small">${ids.length ? ok + " of " + ids.length + " correct" : "No attempts"}</span></div>${meter(ok, ids.length)}`;
+        return `<div class="between"><b>${c}</b><span class="small">${
+          ids.length ? ok + " of " + ids.length + " correct" : "No attempts"
+        }</span></div>${meter(ok, ids.length)}`;
       })
       .join("");
     return wrap(
@@ -921,9 +1157,21 @@
           [m.length ? Math.max(...m.map((s) => s.score)) + "/24" : "—", "Best mock"],
           [miss.length, "To retry"],
         ]) +
-        `<div class="twos section">${panel(`<h2>By chapter</h2><p class="small reserve">Correct answers out of questions attempted</p>${chaptersData}`)}
- ${panel(`<h2>Next steps</h2><p>${miss.length ? "Practise your missed questions with an explanation after each choice." : "Any mistakes from submitted quizzes and mock tests will appear here."}</p>
- <div class="rail actions">${miss.length ? act("review", "Retry " + miss.length + " mistakes " + icon("refresh")) : link("lesson/" + (nextLesson() + 1), state.learned.length === 15 ? "Return to lessons" : "Open lesson " + (nextLesson() + 1))}${again().length ? link("cards/again", "Review " + again().length + " flashcards", "btn alt") : ""}${state.result ? link("results", "Review last answers", "btn alt") : ""}${link("mocks", "Take a mock test", "btn alt")}${link("plan", "21-day study plan →", "textlink")}</div>`)}</div>
+        `<div class="twos section">${panel(
+          `<h2>By chapter</h2><p class="small reserve">Correct answers out of questions attempted</p>${chaptersData}`
+        )}
+ ${panel(`<h2>Next steps</h2><p>${
+   miss.length
+     ? "Practise your missed questions with an explanation after each choice."
+     : "Any mistakes from submitted quizzes and mock tests will appear here."
+ }</p>
+ <div class="rail actions">${
+   miss.length
+     ? act("review", "Retry " + miss.length + " mistakes " + icon("refresh"))
+     : link("lesson/" + (nextLesson() + 1), state.learned.length === 15 ? "Return to lessons" : "Open lesson " + (nextLesson() + 1))
+ }${again().length ? link("cards/again", "Review " + again().length + " flashcards", "btn alt") : ""}${
+   state.result ? link("results", "Review last answers", "btn alt") : ""
+ }${link("mocks", "Take a mock test", "btn alt")}${link("plan", "21-day study plan →", "textlink")}</div>`)}</div>
  <section class="section">${heading("Practice history")}
  ${panel(
    state.history.length
@@ -932,12 +1180,18 @@
          .reverse()
          .map(
            (h) =>
-             `<div class="between rline"><div><b>${h.title}</b> <span class="small">· ${dateText(h.date)}</span></div><b>${h.score}/${h.total} · ${Math.round((100 * h.score) / h.total)}%</b></div>`
+             `<div class="between rline"><div><b>${h.title}</b> <span class="small">· ${dateText(h.date)}</span></div><b>${h.score}/${
+               h.total
+             } · ${Math.round((100 * h.score) / h.total)}%</b></div>`
          )
          .join("")
      : "<p>Finish a lesson quiz or a mock test to record your first score.</p>"
  )}</section>
- <div class="section between"><p class="small">Progress stays in this browser and can be lost if you clear site data.</p>${act("reset", "Clear progress", "textlink")}</div>`
+ <div class="section between"><p class="small">Progress stays in this browser and can be lost if you clear site data.</p>${act(
+   "reset",
+   "Clear progress",
+   "textlink"
+ )}</div>`
     );
   }
   const official = "https://www.gov.uk/life-in-the-uk-test";
@@ -954,7 +1208,9 @@
     return list
       .map(
         (v, i) =>
-          `<label class="check"><input type="checkbox" data-check="${prefix + i}" ${state.checks[prefix + i] ? "checked" : ""}><span>${v}</span></label>`
+          `<label class="check"><input type="checkbox" data-check="${prefix + i}" ${
+            state.checks[prefix + i] ? "checked" : ""
+          }><span>${v}</span></label>`
       )
       .join("");
   }
@@ -975,8 +1231,21 @@
         .concat(sets.slice(15).map((s, i) => ["mocks", s.title, !!recent(i + 15)]));
       body =
         panel(`<h2>One lesson a day</h2><p>On days 1–15, mark the lesson as read and submit its quiz. Start the next day with yesterday’s mistakes. On days 16–20, complete one new mock each day. Ticks update automatically.</p><hr>
- ${days.map(([url, n, done], i) => `<div class="between rline"><div><span class="label">Day ${i + 1}</span><b>${n}</b></div>${link(url, done ? "✓ Review" : "Open →", "textlink")}</div>`).join("")}
- <div class="rline"><div class="label">Day 21</div><h3>Final recall</h3><div class="actions">${link("cards/recall", "Recall cards")}${link("progress", "Review mistakes", "btn alt")}${link("resources", "Test-day checklist", "textlink")}</div></div>`) +
+ ${days
+   .map(
+     ([url, n, done], i) =>
+       `<div class="between rline"><div><span class="label">Day ${i + 1}</span><b>${n}</b></div>${link(
+         url,
+         done ? "✓ Review" : "Open →",
+         "textlink"
+       )}</div>`
+   )
+   .join("")}
+ <div class="rline"><div class="label">Day 21</div><h3>Final recall</h3><div class="actions">${link("cards/recall", "Recall cards")}${link(
+   "progress",
+   "Review mistakes",
+   "btn alt"
+ )}${link("resources", "Test-day checklist", "textlink")}</div></div>`) +
         note(
           "A personal goal",
           "Aim for 21 out of 24 on three fresh mocks in a row. This is a revision target. The official pass mark is 18 out of 24."
@@ -988,14 +1257,22 @@
  <hr><h3>Family visa as a partner</h3><p>On the five-year partner route, you normally need five continuous years with qualifying permission as a partner. Time on a different visa or as a fiancé does not count towards those five years. Check the relationship, living arrangements, financial evidence and any English language requirement for your route. Different rules apply to other partner routes and dependants of workers.</p>
  <p>${gov("https://www.gov.uk/indefinite-leave-to-remain-family/partner-family-visa", "Partner and spouse requirements")}</p>
  <hr><h3>Work and long residence</h3><p>For the Skilled Worker route, check qualifying visas, time abroad, salary and sponsor confirmation. Long residence has separate rules about which periods count. Always use the guidance for the route you are applying under.</p>
- <div class="actions">${gov("https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa", "Skilled Worker guidance")}${gov("https://www.gov.uk/long-residence", "Long residence")}</div>`) +
+ <div class="actions">${gov("https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa", "Skilled Worker guidance")}${gov(
+   "https://www.gov.uk/long-residence",
+   "Long residence"
+ )}</div>`) +
         note(
           "Do you need to sit the test?",
-          `GOV.UK lists exceptions for people under 18 or aged 65 and over, previous passes and qualifying long-term medical conditions with supporting evidence. ${gov(official, "Check exemptions and evidence")}<p class="small">General signposting only · December 2026. This page cannot establish individual eligibility.</p>`
+          `GOV.UK lists exceptions for people under 18 or aged 65 and over, previous passes and qualifying long-term medical conditions with supporting evidence. ${gov(
+            official,
+            "Check exemptions and evidence"
+          )}<p class="small">General signposting only · December 2026. This page cannot establish individual eligibility.</p>`
         );
     } else if (current === "sources") {
-      body =
-        panel(`<h2>Official test information</h2><ul><li>${gov(official, "GOV.UK · Booking, identification and exemptions")}</li><li>${gov(official + "/what-happens-test", "GOV.UK · Test format, results and retakes")}</li><li>${gov("https://www.officiallifeintheuk.co.uk/shop", "Official handbook and learning materials")}</li></ul>
+      body = panel(`<h2>Official test information</h2><ul><li>${gov(official, "GOV.UK · Booking, identification and exemptions")}</li><li>${gov(
+        official + "/what-happens-test",
+        "GOV.UK · Test format, results and retakes"
+      )}</li><li>${gov("https://www.officiallifeintheuk.co.uk/shop", "Official handbook and learning materials")}</li></ul>
  <hr><h2>History and the constitution</h2><ul>${Object.entries(sources)
    .filter(([n]) => n !== "Test handbook")
    .map(([n, url]) => `<li>${gov(url, n)}</li>`)
@@ -1010,7 +1287,11 @@
  ]
    .map(([u, n]) => "<li>" + gov(u, n) + "</li>")
    .join("")}</ul><hr>
- <p>Independent practice questions and memory aids. Illustrations are visual prompts. Topic proportions are for revision and do not predict the live test. See the ${link("resources", "study guide", "under")} for more references.</p>
+ <p>Independent practice questions and memory aids. Illustrations are visual prompts. Topic proportions are for revision and do not predict the live test. See the ${link(
+   "resources",
+   "study guide",
+   "under"
+ )} for more references.</p>
  <p><a href="font-licences.txt">Fraunces and DM Sans font licences</a></p>`);
     } else {
       body = `<div class="tiles reserve">${[
@@ -1020,11 +1301,22 @@
       ]
         .map(
           ([f, n, t, img]) =>
-            `<a class="tile" href="${f}" download>${art(img)}<div><div class="label">PDF ${icon("download", 15)}</div><h3>${n}</h3><p class="small">${t}</p></div></a>`
+            `<a class="tile" href="${f}" download>${art(img)}<div><div class="label">PDF ${icon(
+              "download",
+              15
+            )}</div><h3>${n}</h3><p class="small">${t}</p></div></a>`
         )
         .join("")}</div>
- ${panel(`<h2>Test-day checklist</h2><p>${gov(official, "Book only through GOV.UK")} · ${gov(official + "/what-happens-test", "Read the latest instructions")}</p>${checks(testChecks, "test")}`)}
- ${note("24 questions · 45 minutes · 75% to pass", "Allow time to revisit anything you flag. Check questions asking for TWO answers. Use the last five minutes to review any blanks. This is a study suggestion. Follow the instructions at the test centre.")}
+ ${panel(
+   `<h2>Test-day checklist</h2><p>${gov(official, "Book only through GOV.UK")} · ${gov(
+     official + "/what-happens-test",
+     "Read the latest instructions"
+   )}</p>${checks(testChecks, "test")}`
+ )}
+ ${note(
+   "24 questions · 45 minutes · 75% to pass",
+   "Allow time to revisit anything you flag. Check questions asking for TWO answers. Use the last five minutes to review any blanks. This is a study suggestion. Follow the instructions at the test centre."
+ )}
  <div class="actions">${link("plan", "21-day plan", "btn")}${link("settlement", "Settlement guidance →", "textlink")}</div>`;
     }
     return wrap(
@@ -1074,7 +1366,9 @@
             .slice(0, 40)
             .map(
               (o, i) =>
-                `<a class="hit" data-find="${index.indexOf(o)}" href="#${o.path}"><span class="label">${o.detail}</span><b>${o.heading}</b><span class="small">${o.text}</span></a>`
+                `<a class="hit" data-find="${index.indexOf(o)}" href="#${o.path}"><span class="label">${o.detail}</span><b>${
+                  o.heading
+                }</b><span class="small">${o.text}</span></a>`
             )
             .join("")
         : "<p>No matches. Try a different word or year.</p>"
@@ -1222,7 +1516,11 @@
     if (cmd === "reset")
       modal(
         "Clear local progress?",
-        `<p>This removes all your lesson ticks, quiz scores, saved answers, flashcard ratings and any unfinished attempt in this browser. This cannot be undone.</p><div class="actions">${act("close", "Cancel", "btn alt")}${act("erase", "Clear everything", "btn red")}</div>`
+        `<p>This removes all your lesson ticks, quiz scores, saved answers, flashcard ratings and any unfinished attempt in this browser. This cannot be undone.</p><div class="actions">${act(
+          "close",
+          "Cancel",
+          "btn alt"
+        )}${act("erase", "Clear everything", "btn red")}</div>`
       );
     if (cmd === "erase") {
       state = empty();
