@@ -6,8 +6,7 @@
     all = (s) => Array.from(document.querySelectorAll(s));
   const main = $("#main"),
     dialog = $("#dialog");
-  const escape = (s) =>
-    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const path = {
     arrow: "M4 12h16m-6-6 6 6-6 6",
     up: "M6 18 18 6M6 6h12v12",
@@ -64,8 +63,7 @@
   };
   const pad = (x) => String(x).padStart(2, "0");
   const link = (dest, txt, cls = "btn") => `<a class="${cls}" href="#${dest}">${txt}</a>`;
-  const act = (cmd, text, cls = "btn", extra = "") =>
-    `<button type="button" data-do="${cmd}" class="${cls}" ${extra}>${text}</button>`;
+  const act = (cmd, text, cls = "btn", extra = "") => `<button type="button" data-do="${cmd}" class="${cls}" ${extra}>${text}</button>`;
   const back = (dest, name) => link(dest, icon("back", 16) + name, "back");
   const heading = (text, more = "") => `<div class="between heading"><h2>${text}</h2>${more}</div>`;
   const intro = (label, title, sub = "", id) =>
@@ -73,10 +71,8 @@
   const panel = (s, cls = "") => `<div class="panel ${cls}">${s}</div>`;
   const wrap = (s, cls = "") => `<div class="wrap pad ${cls}">${s}</div>`;
   const note = (title, s, cls = "") => `<div class="note ${cls}"><div class="label">${title}</div>${s}</div>`;
-  const facts = (rows) =>
-    `<dl class="facts">${rows.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-  const meter = (a, b) =>
-    `<div class="meter" aria-hidden="true"><i style="width:${Math.min(100, (a / Math.max(1, b)) * 100)}%"></i></div>`;
+  const facts = (rows) => `<dl class="facts">${rows.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const meter = (a, b) => `<div class="meter" aria-hidden="true"><i style="width:${Math.min(100, (a / Math.max(1, b)) * 100)}%"></i></div>`;
   const stats = (items) =>
     `<div class="stats">${items.map(([v, label]) => `<div><strong>${v}</strong><div class="small">${label}</div></div>`).join("")}</div>`;
   const tabs = (opts, cur) =>
@@ -111,8 +107,7 @@
   function warn() {
     stored = false;
     $("#notice").hidden = false;
-    $("#notice").textContent =
-      "Storage is unavailable. Progress will only last until you close or reload this page.";
+    $("#notice").textContent = "Storage is unavailable. Progress will only last until you close or reload this page.";
   }
   try {
     Object.assign(state, JSON.parse(localStorage.getItem(key) || "{}"));
@@ -135,8 +130,7 @@
     return i === -1 ? 0 : i;
   };
   const recent = (i) => completed(i).slice(-1)[0];
-  const dateText = (ms) =>
-    new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const dateText = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const timeLeft = (a) => Math.max(0, Math.ceil((a.end - Date.now()) / 1000));
   const clock = (a) => pad(Math.floor(timeLeft(a) / 60)) + ":" + pad(timeLeft(a) % 60);
   const navItems = [
@@ -235,12 +229,7 @@
   }
   function home() {
     const n = nextLesson(),
-      start =
-        state.learned.length === study.length
-          ? "Review lessons"
-          : state.learned.length || state.last
-            ? "Continue learning"
-            : "Start learning";
+      start = state.learned.length === study.length ? "Review lessons" : state.learned.length || state.last ? "Continue learning" : "Start learning";
     const shortcuts = [
       ["timeline", 1, "Timeline", "65 key events"],
       ["monarchs", 5, "Kings & queens", "1066 to today"],
@@ -270,7 +259,7 @@
            art(i + 17) +
              `<div><div class="label">Lesson ${pad(i + 1)} · ${chapters[s.ch]}</div><h3>${s.title}</h3><div class="small ${lessonDone(i) ? "done" : ""}">${lessonDone(i) ? "✓ Read · " : ""}${last ? "Last score " + last.score + "/12" : "12 questions"}</div></div>` +
              icon("arrow", 17),
-           "lesson",
+           "lesson"
          );
    })
    .join("")}</div></div>`;
@@ -281,10 +270,10 @@
         "The five handbook chapters",
         "Illustrated lessons",
         "Read the six key points in each lesson, answer the recall question and try the 12-question quiz.",
-        26,
+        26
       ) +
         lessonDirectory() +
-        `<div class="actions">${act("mix", "Try 12 mixed questions " + icon("arrow"))} ${link("plan", "See the 21-day plan", "plain")}</div>`,
+        `<div class="actions">${act("mix", "Try 12 mixed questions " + icon("arrow"))} ${link("plan", "See the 21-day plan", "plain")}</div>`
     );
   }
   function lesson() {
@@ -305,7 +294,7 @@
  ${act("start:" + i, icon("book") + "Quiz · 12 questions")}${link("cards/t" + i, icon("cards") + "Lesson flashcards", "btn alt")}
  ${last ? `<div class="small">Last score · ${last.score}/12</div>` : ""}
  ${s.ch === 3 ? link("history", "Explore the timeline →", "textlink") : [1, 8].includes(i) ? link("cards/nations", "Compare the four nations →", "textlink") : ""}
- <a class="textlink" href="Life_in_the_UK_Study_Guide.pdf#page=${i + 4}" target="_blank" rel="noopener">Read in PDF ${icon("up", 14)}</a></aside></div>`,
+ <a class="textlink" href="Life_in_the_UK_Study_Guide.pdf#page=${i + 4}" target="_blank" rel="noopener">Read in PDF ${icon("up", 14)}</a></aside></div>`
     );
   }
 
@@ -337,42 +326,33 @@
       ["1805", "Trafalgar", "Nelson defeats the French and Spanish fleets. N for Nelson and Navy."],
       ["1815", "Waterloo", "Wellington and Blücher defeat Napoleon on land. W for Wellington and Waterloo."],
     ],
-    battles[1],
+    battles[1]
   );
   function year(value) {
-    return hide
-      ? act("reveal", "Reveal", "year", 'data-value="' + escape(value) + '"')
-      : `<b class="year">${value}</b>`;
+    return hide ? act("reveal", "Reveal", "year", 'data-value="' + escape(value) + '"') : `<b class="year">${value}</b>`;
   }
   function timelineTable(rows) {
     return `<div class="dates">${rows.map(([d, f, t]) => `<div class="dateRow">${year(d)}<b data-reveal="${escape(f)}">${hide ? f.replace(/\b[12]\d{3}\b/g, "____") : f}</b><span data-hint="${escape(t)}">${hide ? "" : t}</span></div>`).join("")}</div>`;
   }
   function group(title, img, rows, tag = "") {
     return panel(
-      `<div class="eraTitle">${art(img)}<div><h2>${title}</h2>${tag ? `<p class="small">${tag}</p>` : ""}</div></div>${timelineTable(rows)}`,
+      `<div class="eraTitle">${art(img)}<div><h2>${title}</h2>${tag ? `<p class="small">${tag}</p>` : ""}</div></div>${timelineTable(rows)}`
     );
   }
   function historyPage() {
     const page = historyNav.some((a) => a[0] === arg) ? arg : "timeline";
-    const deck = { timeline: "dates", monarchs: "royals", battles: "wars", pairs: "pairs", extras: "extras" }[
-      page
-    ];
+    const deck = { timeline: "dates", monarchs: "royals", battles: "wars", pairs: "pairs", extras: "extras" }[page];
     return wrap(
-      intro(
-        "Visual revision",
-        "British history",
-        "Use the pictures and memory clues, then hide the dates and try to recall them.",
-        2,
-      ) +
+      intro("Visual revision", "British history", "Use the pictures and memory clues, then hide the dates and try to recall them.", 2) +
         tabs(
           historyNav.map(([r, n]) => ["history/" + r, n]),
-          "history/" + page,
+          "history/" + page
         ) +
         `<div class="between controls"><div class="row">${page === "timeline" ? `<select id="era" aria-label="Choose a period"><option value="-1">All periods</option>${eras.map((e, i) => `<option value="${i}" ${i === eraFilter ? "selected" : ""}>${e.name}</option>`).join("")}</select>` : ""}
  ${act("hide", hide ? "Show all dates" : "Hide dates", "btn alt compact", `aria-pressed="${hide}"`)}</div>
  <div class="row">${link("game", "Date challenge", "textlink")}${link("cards/" + (deck === "dates" && eraFilter >= 0 ? "e" + eraFilter : deck), icon("cards") + "Practise cards", "btn compact")}</div></div>
  <div class="stream" id="reference">${historyContent(page)}</div>
- <div class="actions">${link("resources", icon("download") + "Printable history sheets", "btn alt")}${link("sources", "History sources ↗", "textlink")}</div>`,
+ <div class="actions">${link("resources", icon("download") + "Printable history sheets", "btn alt")}${link("sources", "History sources ↗", "textlink")}</div>`
     );
   }
   function historyContent(page) {
@@ -390,15 +370,9 @@
        "Two Marys",
        "Mary I was Elizabeth I’s half-sister. Their cousin Mary, Queen of Scots, was the mother of James VI of Scotland, who became James I of England.",
      ],
-     [
-       "Two rulers",
-       "William III and Mary II took the throne together in 1689. After Mary died, William reigned alone.",
-     ],
-     [
-       "Three kings in 1936",
-       "G–E–G. George V died. His son Edward VIII abdicated and Edward’s younger brother became George VI.",
-     ],
-   ])}`,
+     ["Two rulers", "William III and Mary II took the throne together in 1689. After Mary died, William reigned alone."],
+     ["Three kings in 1936", "G–E–G. George V died. His son Edward VIII abdicated and Edward’s younger brother became George VI."],
+   ])}`
  )}`;
     }
     if (page === "battles")
@@ -415,29 +389,20 @@
           .concat(modern)
           .map((rows, i) =>
             group(
-              [
-                "Early people and places",
-                "Charters, crowns and print",
-                "Industry and reform",
-                "Votes, migration and devolution",
-              ][i],
+              ["Early people and places", "Charters, crowns and print", "Industry and reform", "Votes, migration and devolution"][i],
               [19, 20, 23, 11][i],
-              rows,
-            ),
+              rows
+            )
           )
           .join("") +
         (hide
           ? ""
           : note(
               "Three pictures for 1948",
-              "The Empire Windrush arrived at Tilbury in June. In July the NHS began and London hosted the Olympic Games. London also hosted in 1908 and 2012.",
+              "The Empire Windrush arrived at Tilbury in June. In July the NHS began and London hosted the Olympic Games. London also hosted in 1908 and 2012."
             ))
       );
-    return eras
-      .map((e, i) =>
-        eraFilter !== -1 && eraFilter !== i ? "" : group(e.name, eraIcons[i], e.entries, hide ? "" : e.years),
-      )
-      .join("");
+    return eras.map((e, i) => (eraFilter !== -1 && eraFilter !== i ? "" : group(e.name, eraIcons[i], e.entries, hide ? "" : e.years))).join("");
   }
   function reveal(b) {
     const value = b.dataset.value,
@@ -461,11 +426,11 @@
           .replace(/[^0-9]+/g, " ")
           .trim()
           .split(" ")[0],
-        10,
+        10
       );
       if (!date.includes("–") && !date.includes(",") && !date.includes("s") && !date.includes("c."))
         eventPool.push({ date, title, clue, num, img: eraArt[i][j] });
-    }),
+    })
   );
   function deal() {
     const x = shuffle(eventPool.filter((e) => !game.seen.includes(e.num)))[0],
@@ -487,13 +452,13 @@
         intro(
           "Date challenge · " + g.round + " of 10",
           "Which happened first?",
-          "Pick the earlier event. You’ll see both dates and a memory clue after each choice.",
+          "Pick the earlier event. You’ll see both dates and a memory clue after each choice."
         ) +
         `<div class="between"><b>${g.score} correct</b>${act("resetGame", "New round", "textlink")}</div>${meter(g.round - 1 + (chosen ? 1 : 0), 10)}
  <div class="twos challenge">${g.events.map((e, i) => act("pick:" + i, art(e.img) + `<h2>${e.title}</h2>${chosen ? `<div class="year">${e.date} · ${right === i ? "Earlier" : "Later"}</div><p>${e.clue}</p>` : ""}`, "panel flash" + (chosen && right === i ? " isBack" : ""), chosen ? 'aria-disabled="true"' : "")).join("")}</div>
  ${chosen ? note(g.choice === right ? "Correct" : "The other event came first", g.round === 10 ? "Final score · " + g.score + " out of 10." : g.events[right].date + " came before " + g.events[1 - right].date + ".", g.choice === right ? "good" : "bad") : ""}
  <div class="actions">${chosen ? act("nextGame", g.round === 10 ? "Play again" : "Next pair " + icon("arrow")) : ""}${link("cards/dates", "Try date flashcards", "textlink")}</div>`,
-      "narrow",
+      "narrow"
     );
   }
 
@@ -516,8 +481,8 @@
       "e" + i,
       e.name,
       eraIcons[i],
-      prompts(e.entries).map((r, j) => r.concat(eraArt[i][j])),
-    ),
+      prompts(e.entries).map((r, j) => r.concat(eraArt[i][j]))
+    )
   );
   decks.dates = {
     title: "Key dates",
@@ -533,10 +498,9 @@
           : "When did " + n + " rule" + (n === "Lady Jane Grey" ? " (disputed claim)" : "") + "?",
         d,
         name,
-        { "Henry VIII": 4, "Elizabeth I": 5, "Charles I": 6, Victoria: 7 }[n] ||
-          [2, 20, 21, 3, 21, 21, 21][i],
-      ]),
-    ),
+        { "Henry VIII": 4, "Elizabeth I": 5, "Charles I": 6, Victoria: 7 }[n] || [2, 20, 21, 3, 21, 21, 21][i],
+      ])
+    )
   );
   deck("royals", "Kings & queens", 5, royalRows);
   deck(
@@ -548,58 +512,21 @@
       d,
       t,
       [1, 2, 2, 2, 2, 2, 3, 8, 6, 21, 2, 9, 10, 24, 13, 12, 13, 13, 24][i],
-    ]),
+    ])
   );
-  deck(
-    "extras",
-    "More historical dates",
-    23,
-    prompts(early.concat(modern).reduce((a, b) => a.concat(b), [])),
-  );
+  deck("extras", "More historical dates", 23, prompts(early.concat(modern).reduce((a, b) => a.concat(b), [])));
   deck(
     "pairs",
     "Date pairs",
     20,
-    pairs.map(([d, e, t]) => [t.replace(/\b[12]\d{3}\b/g, "____"), d + " and " + e, t]),
+    pairs.map(([d, e, t]) => [t.replace(/\b[12]\d{3}\b/g, "____"), d + " and " + e, t])
   );
   // Reverse associations strengthen recall across geography, culture and the royal sequence.
   const nations = [
-    [
-      "England",
-      "London",
-      "St George",
-      "23 April",
-      "rose",
-      "Scafell Pike",
-      "Picture a rose on England’s red cross.",
-    ],
-    [
-      "Scotland",
-      "Edinburgh",
-      "St Andrew",
-      "30 November",
-      "thistle",
-      "Ben Nevis",
-      "Picture a thistle on a high peak above Edinburgh.",
-    ],
-    [
-      "Wales",
-      "Cardiff",
-      "St David",
-      "1 March",
-      "daffodil or leek",
-      "Yr Wyddfa (Snowdon)",
-      "D for David, D for daffodil. His day comes first.",
-    ],
-    [
-      "Northern Ireland",
-      "Belfast",
-      "St Patrick",
-      "17 March",
-      "shamrock",
-      "Slieve Donard",
-      "Picture 17 shamrocks on the ferry to Belfast.",
-    ],
+    ["England", "London", "St George", "23 April", "rose", "Scafell Pike", "Picture a rose on England’s red cross."],
+    ["Scotland", "Edinburgh", "St Andrew", "30 November", "thistle", "Ben Nevis", "Picture a thistle on a high peak above Edinburgh."],
+    ["Wales", "Cardiff", "St David", "1 March", "daffodil or leek", "Yr Wyddfa (Snowdon)", "D for David, D for daffodil. His day comes first."],
+    ["Northern Ireland", "Belfast", "St Patrick", "17 March", "shamrock", "Slieve Donard", "Picture 17 shamrocks on the ferry to Belfast."],
   ];
   const nationCards = [];
   nations.forEach(([name, city, saint, date, plant, peak, clue]) => {
@@ -607,7 +534,7 @@
       ["What is the capital of " + name + "?", city, clue],
       ["Which patron saint is associated with " + name + "?", saint, date + " · " + clue],
       ["Which UK nation is represented by the " + plant + "?", name, saint + " · " + date + ". " + clue],
-      ["What is the highest peak in " + name + "?", peak, name + " · " + city + " · " + saint],
+      ["What is the highest peak in " + name + "?", peak, name + " · " + city + " · " + saint]
     );
   });
   deck("nations", "Four nations", 18, nationCards);
@@ -626,15 +553,15 @@
     "recall",
     "Final recall",
     26,
-    recall.map(([n, t]) => [n, t, "Explain this distinction to someone else."]),
+    recall.map(([n, t]) => [n, t, "Explain this distinction to someone else."])
   );
   study.forEach((s, i) =>
     deck(
       "t" + i,
       s.title,
       17 + i,
-      sets[i].qs.map((q) => [q.stem, q.ans.map((k) => q.opts[k]).join(" and "), q.why]),
-    ),
+      sets[i].qs.map((q) => [q.stem, q.ans.map((k) => q.opts[k]).join(" and "), q.why])
+    )
   );
   function again() {
     return Object.values(byCard).filter((c) => state.deck[c.id] === "again");
@@ -659,9 +586,8 @@
           known = d.cards.filter((c) => state.deck[c.id] === "ok").length;
         return link(
           "cards/" + id,
-          art(d.img) +
-            `<div><h3>${d.title}</h3><p class="small">${d.cards.length} cards${known ? " · " + known + " known" : ""}</p></div>`,
-          "tile",
+          art(d.img) + `<div><h3>${d.title}</h3><p class="small">${d.cards.length} cards${known ? " · " + known + " known" : ""}</p></div>`,
+          "tile"
         );
       };
       return wrap(
@@ -671,12 +597,12 @@
           "Choose from " +
             Object.keys(byCard).length +
             " cards. Say the answer aloud and flip the card. Mark it “Again” to bring it back for review.",
-          26,
+          26
         ) +
           (again().length
             ? `<div class="banner reserve"><div><h3>${again().length} to practise again</h3><p>These cards come from your most recent ratings.</p></div>${link("cards/again", "Review now " + icon("arrow"), "btn light")}</div>`
             : "") +
-          `<div class="tiles">${["dates", "royals", "wars", "pairs", "extras", "family", "nations", "recall"].map(tile).join("")}</div><section class="section">${heading("By lesson")}<div class="tiles">${study.map((s, i) => tile("t" + i)).join("")}</div></section>`,
+          `<div class="tiles">${["dates", "royals", "wars", "pairs", "extras", "family", "nations", "recall"].map(tile).join("")}</div><section class="section">${heading("By lesson")}<div class="tiles">${study.map((s, i) => tile("t" + i)).join("")}</div></section>`
       );
     }
     if (!cardRun || cardRun.id !== arg) newCards(arg);
@@ -688,9 +614,9 @@
       return wrap(
         head +
           panel(
-            `<h2>${n ? "Deck complete" : "Nothing waiting for review"}</h2><p>${n ? `You knew ${n - d.missed.length} out of ${n} on this round. ${d.missed.length ? "Try the remaining cards once more." : "Try a new deck or come back tomorrow."}` : "Mark a card “Again” to bring it here."}</p><div class="actions">${d.missed.length ? act("repeat", "Retry " + d.missed.length + " cards") : ""}${n ? act("reshuffle", "Reshuffle", "btn alt") : ""}${link("cards", "Choose a deck", "textlink")}</div>`,
+            `<h2>${n ? "Deck complete" : "Nothing waiting for review"}</h2><p>${n ? `You knew ${n - d.missed.length} out of ${n} on this round. ${d.missed.length ? "Try the remaining cards once more." : "Try a new deck or come back tomorrow."}` : "Mark a card “Again” to bring it here."}</p><div class="actions">${d.missed.length ? act("repeat", "Retry " + d.missed.length + " cards") : ""}${n ? act("reshuffle", "Reshuffle", "btn alt") : ""}${link("cards", "Choose a deck", "textlink")}</div>`
           ),
-        "narrow",
+        "narrow"
       );
     return wrap(
       head +
@@ -698,7 +624,7 @@
  ${act("flip", art(c.img) + `<div class="label">${d.back ? "Answer" : "Recall"}</div><h2>${d.back ? c.answer : c.front}</h2>${d.back ? "<p>" + c.hint + "</p>" : ""}<span class="textlink">${icon("swap", 17)} ${d.back ? "Show question" : "Reveal answer"}</span>`, "panel flash" + (d.back ? " isBack" : ""))}
  <div class="actions center">${d.back ? act("rate:again", icon("refresh") + "Again", "btn alt") + act("rate:ok", icon("check") + "Got it") : act("flip", "Flip card " + icon("swap"))}</div>
  <p class="small center section">Space to flip · 1 for Again · 2 for Got it</p>`,
-      "narrow",
+      "narrow"
     );
   }
   function drawCards() {
@@ -724,7 +650,7 @@
         "Exam practice",
         "Mock tests",
         "Each paper uses a separate set of 24 original questions. Choose all required answers. The test marks your work when you submit or time runs out.",
-        28,
+        28
       ) +
         stats([
           ["24", "Questions"],
@@ -743,13 +669,13 @@
        `<div class="between"><h3>${s.title}</h3>${last ? '<span class="tag">' + (last.score >= 18 ? "Passed" : "Keep practising") + "</span>" : icon("clock", 22)}</div>
  <p class="small">${last ? `Latest · ${last.score}/24 on ${dateText(last.date)}` : inProgress ? "In progress" : "Fresh paper · 24 questions"}</p>
  <div class="actions">${inProgress ? link("quiz", "Resume test") : act("start:" + i, (last ? "Retake" : "Start") + " test " + s.ID + " " + icon("arrow"), "btn compact")}</div>`,
-       "stacked",
+       "stacked"
      );
    })
    .join("")}
  ${panel(`<h3>Mixed practice</h3><p class="small">12 untimed questions drawn from the lessons, with feedback after each answer.</p><div class="actions">${act("mix", "Start practice", "btn alt compact")}</div>`, "stacked")}</div></section>
  ${note("How marking works", "One point per fully correct question. For TWO, select exactly the right pair. Wrong or blank answers score zero. You can flag questions and change your choices until you submit. A timed test continues if you leave the page.")}
- <div class="actions">${link("progress", "View results & mistakes " + icon("arrow"), "textlink")}</div>`,
+ <div class="actions">${link("progress", "View results & mistakes " + icon("arrow"), "textlink")}</div>`
     );
   }
   function modal(title, html) {
@@ -760,14 +686,14 @@
     if (state.attempt) {
       modal(
         "Practice in progress",
-        `<p>Resume ${state.attempt.title} or finish it before starting another set. Unanswered questions will score zero if submitted.</p><div class="actions">${link("quiz", "Resume")}${act("finish", "Submit current set", "btn alt")}</div>`,
+        `<p>Resume ${state.attempt.title} or finish it before starting another set. Unanswered questions will score zero if submitted.</p><div class="actions">${link("quiz", "Resume")}${act("finish", "Submit current set", "btn alt")}</div>`
       );
       return;
     }
     if (set >= 15) {
       modal(
         sets[set].title,
-        `<p>24 questions · 45 minutes · 18 correct to pass</p><p>The clock runs continuously, even if you leave. Your answers are saved in this browser. You’ll see the explanations after submission.</p><div class="actions">${act("begin:" + set, icon("clock") + "Start timer")}${act("close", "Cancel", "plain")}</div>`,
+        `<p>24 questions · 45 minutes · 18 correct to pass</p><p>The clock runs continuously, even if you leave. Your answers are saved in this browser. You’ll see the explanations after submission.</p><div class="actions">${act("begin:" + set, icon("clock") + "Start timer")}${act("close", "Cancel", "plain")}</div>`
       );
     } else begin(set);
   }
@@ -818,7 +744,7 @@
           "choose:" + i,
           `<b>${String.fromCharCode(65 + i)}</b><span>${s}</span>${done && correct ? icon("check") : done && pick ? icon("close") : pick ? icon("check") : ""}`,
           "choice" + status,
-          `aria-pressed="${pick}" ${done ? "disabled" : ""}`,
+          `aria-pressed="${pick}" ${done ? "disabled" : ""}`
         );
       })
       .join("");
@@ -894,13 +820,13 @@
       modal(
         "Ready to submit?",
         `<p>${countFull(a)} of ${a.ids.length} answered · ${a.ids.filter((k) => a.flags[k]).length} flagged</p>
- ${blank !== -1 ? "<p>Blank and incomplete answers will score zero.</p>" : ""}<div class="actions">${act("finish", "Submit answers")}${blank !== -1 ? act("jump:" + blank, "First incomplete", "btn alt") : ""}${flag !== -1 ? act("jump:" + flag, "First flag", "plain") : ""}${act("close", "Continue", "plain")}</div>`,
+ ${blank !== -1 ? "<p>Blank and incomplete answers will score zero.</p>" : ""}<div class="actions">${act("finish", "Submit answers")}${blank !== -1 ? act("jump:" + blank, "First incomplete", "btn alt") : ""}${flag !== -1 ? act("jump:" + flag, "First flag", "plain") : ""}${act("close", "Continue", "plain")}</div>`
       );
     }
     if (cmd === "abandon")
       modal(
         "Discard this attempt?",
-        `<p>These answers will be lost. Previous scores and progress will stay saved.</p><div class="actions">${act("discard", "Discard", "btn red")}${act("close", "Keep going", "btn alt")}</div>`,
+        `<p>These answers will be lost. Previous scores and progress will stay saved.</p><div class="actions">${act("discard", "Discard", "btn red")}${act("close", "Keep going", "btn alt")}</div>`
       );
   }
   function finish(expired = false) {
@@ -942,16 +868,10 @@
           " / " +
           a.total +
           " · " +
-          (a.end
-            ? a.score >= 18
-              ? "Practice pass"
-              : "Below pass mark"
-            : count
-              ? "Keep practising"
-              : "All correct"),
+          (a.end ? (a.score >= 18 ? "Practice pass" : "Below pass mark") : count ? "Keep practising" : "All correct"),
         a.end
           ? "The pass mark is 18 out of 24. Your practice result has no official status."
-          : "Check the explanation for each answer, then retry any mistakes.",
+          : "Check the explanation for each answer, then retry any mistakes."
       ) +
         `<div class="actions reserve">${mistakes().length ? act("review", "Retry all mistakes (" + mistakes().length + ")") : ""}${link("progress", "My progress", "btn alt")}${a.set >= 0 && a.set < 14 ? link("lesson/" + (a.set + 2), "Next lesson →", "textlink") : link("mocks", "Mock tests →", "textlink")}</div>
  ${panel(`<div class="between heading"><h2>Answer review</h2>${count ? act("wrongOnly", wrongOnly ? "Show all answers" : "Missed only (" + count + ")", "textlink") : ""}</div>
@@ -971,7 +891,7 @@
      }<p><b>Answer · ${fullAnswer(q)}</b></p><p>${q.why}</p></div>`;
    })
    .join("")}`)}`,
-      "narrow",
+      "narrow"
     );
   }
 
@@ -993,7 +913,7 @@
         "Your practice record",
         "My progress",
         "Each question counts once here, using your latest submitted answer. Revisit the topics where you missed the most.",
-        11,
+        11
       ) +
         stats([
           [state.learned.length + "/15", "Lessons read"],
@@ -1012,12 +932,12 @@
          .reverse()
          .map(
            (h) =>
-             `<div class="between rline"><div><b>${h.title}</b> <span class="small">· ${dateText(h.date)}</span></div><b>${h.score}/${h.total} · ${Math.round((100 * h.score) / h.total)}%</b></div>`,
+             `<div class="between rline"><div><b>${h.title}</b> <span class="small">· ${dateText(h.date)}</span></div><b>${h.score}/${h.total} · ${Math.round((100 * h.score) / h.total)}%</b></div>`
          )
          .join("")
-     : "<p>Finish a lesson quiz or a mock test to record your first score.</p>",
+     : "<p>Finish a lesson quiz or a mock test to record your first score.</p>"
  )}</section>
- <div class="section between"><p class="small">Progress stays in this browser and can be lost if you clear site data.</p>${act("reset", "Clear progress", "textlink")}</div>`,
+ <div class="section between"><p class="small">Progress stays in this browser and can be lost if you clear site data.</p>${act("reset", "Clear progress", "textlink")}</div>`
     );
   }
   const official = "https://www.gov.uk/life-in-the-uk-test";
@@ -1034,7 +954,7 @@
     return list
       .map(
         (v, i) =>
-          `<label class="check"><input type="checkbox" data-check="${prefix + i}" ${state.checks[prefix + i] ? "checked" : ""}><span>${v}</span></label>`,
+          `<label class="check"><input type="checkbox" data-check="${prefix + i}" ${state.checks[prefix + i] ? "checked" : ""}><span>${v}</span></label>`
       )
       .join("");
   }
@@ -1046,7 +966,7 @@
         ["settlement", "ILR guidance"],
         ["sources", "Sources"],
       ],
-      current,
+      current
     );
     let body;
     if (current === "plan") {
@@ -1059,7 +979,7 @@
  <div class="rline"><div class="label">Day 21</div><h3>Final recall</h3><div class="actions">${link("cards/recall", "Recall cards")}${link("progress", "Review mistakes", "btn alt")}${link("resources", "Test-day checklist", "textlink")}</div></div>`) +
         note(
           "A personal goal",
-          "Aim for 21 out of 24 on three fresh mocks in a row. This is a revision target. The official pass mark is 18 out of 24.",
+          "Aim for 21 out of 24 on three fresh mocks in a row. This is a revision target. The official pass mark is 18 out of 24."
         );
     } else if (current === "settlement") {
       body =
@@ -1071,7 +991,7 @@
  <div class="actions">${gov("https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa", "Skilled Worker guidance")}${gov("https://www.gov.uk/long-residence", "Long residence")}</div>`) +
         note(
           "Do you need to sit the test?",
-          `GOV.UK lists exceptions for people under 18 or aged 65 and over, previous passes and qualifying long-term medical conditions with supporting evidence. ${gov(official, "Check exemptions and evidence")}<p class="small">General signposting only · December 2026. This page cannot establish individual eligibility.</p>`,
+          `GOV.UK lists exceptions for people under 18 or aged 65 and over, previous passes and qualifying long-term medical conditions with supporting evidence. ${gov(official, "Check exemptions and evidence")}<p class="small">General signposting only · December 2026. This page cannot establish individual eligibility.</p>`
         );
     } else if (current === "sources") {
       body =
@@ -1100,7 +1020,7 @@
       ]
         .map(
           ([f, n, t, img]) =>
-            `<a class="tile" href="${f}" download>${art(img)}<div><div class="label">PDF ${icon("download", 15)}</div><h3>${n}</h3><p class="small">${t}</p></div></a>`,
+            `<a class="tile" href="${f}" download>${art(img)}<div><div class="label">PDF ${icon("download", 15)}</div><h3>${n}</h3><p class="small">${t}</p></div></a>`
         )
         .join("")}</div>
  ${panel(`<h2>Test-day checklist</h2><p>${gov(official, "Book only through GOV.UK")} · ${gov(official + "/what-happens-test", "Read the latest instructions")}</p>${checks(testChecks, "test")}`)}
@@ -1116,11 +1036,11 @@
           settlement: "Settlement and the test",
           sources: "Reading & sources",
         }[current],
-        "Use the current official Guide for New Residents alongside these independent study materials.",
+        "Use the current official Guide for New Residents alongside these independent study materials."
       ) +
         nav +
         `<div class="resources">${body}</div>`,
-      current === "resources" ? "" : "narrow",
+      current === "resources" ? "" : "narrow"
     );
   }
   const index = [];
@@ -1135,11 +1055,7 @@
   crown.forEach(([t, , list]) => list.forEach(([n, d]) => addHit("history/monarchs", n, d, t)));
   wives.forEach(([n, d]) => addHit("history/monarchs", n, d, "Six wives"));
   expandedBattles.forEach(([d, n, t]) => addHit("history/battles", d + " · " + n, t, "Battles"));
-  early
-    .concat(modern)
-    .forEach((group) =>
-      group.forEach(([d, n, t]) => addHit("history/extras", d + " · " + n, t, "More dates")),
-    );
+  early.concat(modern).forEach((group) => group.forEach(([d, n, t]) => addHit("history/extras", d + " · " + n, t, "More dates")));
   pairs.forEach(([a, b, t]) => addHit("history/pairs", a + " and " + b, t, "Date pairs"));
   addHit("settlement", "ILR guidance", "Family visas, settlement and test exemptions", "Resources");
   addHit("resources", "PDFs and test day", "Downloads, official booking and identification", "Resources");
@@ -1151,16 +1067,14 @@
       .replace(/[’']/g, "");
   function search(value) {
     const words = normal(value.trim()).split(/\s+/);
-    const items = value.trim()
-      ? index.filter((o) => words.every((k) => normal(o.heading + " " + o.text + " " + o.detail).includes(k)))
-      : [];
+    const items = value.trim() ? index.filter((o) => words.every((k) => normal(o.heading + " " + o.text + " " + o.detail).includes(k))) : [];
     $("#matches").innerHTML = value.trim()
       ? items.length
         ? items
             .slice(0, 40)
             .map(
               (o, i) =>
-                `<a class="hit" data-find="${index.indexOf(o)}" href="#${o.path}"><span class="label">${o.detail}</span><b>${o.heading}</b><span class="small">${o.text}</span></a>`,
+                `<a class="hit" data-find="${index.indexOf(o)}" href="#${o.path}"><span class="label">${o.detail}</span><b>${o.heading}</b><span class="small">${o.text}</span></a>`
             )
             .join("")
         : "<p>No matches. Try a different word or year.</p>"
@@ -1169,7 +1083,7 @@
   function showSearch() {
     modal(
       "Search the guide",
-      '<input id="query" class="searchbox" type="search" placeholder="Search a date, person or topic" aria-label="Search a date, person or topic" autocomplete="off"><div id="matches"></div>',
+      '<input id="query" class="searchbox" type="search" placeholder="Search a date, person or topic" aria-label="Search a date, person or topic" autocomplete="off"><div id="matches"></div>'
     );
     search("");
     $("#query").focus();
@@ -1308,7 +1222,7 @@
     if (cmd === "reset")
       modal(
         "Clear local progress?",
-        `<p>This removes all your lesson ticks, quiz scores, saved answers, flashcard ratings and any unfinished attempt in this browser. This cannot be undone.</p><div class="actions">${act("close", "Cancel", "btn alt")}${act("erase", "Clear everything", "btn red")}</div>`,
+        `<p>This removes all your lesson ticks, quiz scores, saved answers, flashcard ratings and any unfinished attempt in this browser. This cannot be undone.</p><div class="actions">${act("close", "Cancel", "btn alt")}${act("erase", "Clear everything", "btn red")}</div>`
       );
     if (cmd === "erase") {
       state = empty();
@@ -1330,8 +1244,7 @@
     }
   });
   document.addEventListener("keydown", (e) => {
-    if (dialog.open || e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select,input,textarea"))
-      return;
+    if (dialog.open || e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select,input,textarea")) return;
     if (e.key === "Escape") menu(false);
     if (e.key === "/") {
       e.preventDefault();

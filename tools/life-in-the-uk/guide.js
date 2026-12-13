@@ -7,31 +7,15 @@ const GUIDE = {
       lead: "Picture a public meeting. You choose a representative, take the microphone and listen to a neighbour who disagrees. The same rules apply to everyone, including the chair.",
       section: "What the clue means",
       tbl: [
-        [
-          "Democracy",
-          "Choosing a representative in an election gives people a say in how they are governed.",
-        ],
-        [
-          "Rule of law",
-          "Imagine the chair and a visitor on opposite sides of the scales. The law applies to them both.",
-        ],
-        [
-          "Individual liberty",
-          "A person may make lawful choices about their own life, including a career or a belief.",
-        ],
+        ["Democracy", "Choosing a representative in an election gives people a say in how they are governed."],
+        ["Rule of law", "Imagine the chair and a visitor on opposite sides of the scales. The law applies to them both."],
+        ["Individual liberty", "A person may make lawful choices about their own life, including a career or a belief."],
         ["Tolerance", "You can disagree with someone’s religion or politics while respecting their rights."],
-        [
-          "Participation",
-          "Join a residents’ group, help at a charity or take part in decisions affecting your neighbourhood.",
-        ],
-        [
-          "Responsibilities",
-          "Obey the law, treat people fairly, care for dependants and look after the place where you live.",
-        ],
+        ["Participation", "Join a residents’ group, help at a charity or take part in decisions affecting your neighbourhood."],
+        ["Responsibilities", "Obey the law, treat people fairly, care for dependants and look after the place where you live."],
       ],
       ask: "A speaker criticises a proposal and the chair lets them finish. Which two ideas can you identify?",
-      reply:
-        "The speaker exercises freedom of expression. The chair shows tolerance by listening to a different view.",
+      reply: "The speaker exercises freedom of expression. The chair shows tolerance by listening to a different view.",
       ch: 1,
     },
     {
@@ -40,30 +24,12 @@ const GUIDE = {
       lead: "Picture a train from London to Cardiff and on to Edinburgh. You are still in Great Britain. A ferry to Belfast takes you to the fourth UK nation, across the Irish Sea.",
       section: "Four capitals and other islands",
       tbl: [
-        [
-          "England",
-          "London is the capital of England and of the UK. Scafell Pike in the Lake District is England’s highest peak.",
-        ],
-        [
-          "Wales",
-          "Cardiff is the capital. Yr Wyddfa and Snowdon are two names for the highest Welsh mountain.",
-        ],
-        [
-          "Scotland",
-          "Edinburgh is the capital. Ben Nevis is the highest peak in Scotland and in the whole UK.",
-        ],
-        [
-          "Northern Ireland",
-          "Belfast is the capital. Northern Ireland shares a land border with Ireland. Slieve Donard is its highest peak.",
-        ],
-        [
-          "Crown Dependencies",
-          "Jersey, Guernsey and the Isle of Man have their own governments and lie outside the UK.",
-        ],
-        [
-          "Overseas Territories",
-          "Gibraltar and the Falkland Islands have formal links with the UK. They also lie outside it.",
-        ],
+        ["England", "London is the capital of England and of the UK. Scafell Pike in the Lake District is England’s highest peak."],
+        ["Wales", "Cardiff is the capital. Yr Wyddfa and Snowdon are two names for the highest Welsh mountain."],
+        ["Scotland", "Edinburgh is the capital. Ben Nevis is the highest peak in Scotland and in the whole UK."],
+        ["Northern Ireland", "Belfast is the capital. Northern Ireland shares a land border with Ireland. Slieve Donard is its highest peak."],
+        ["Crown Dependencies", "Jersey, Guernsey and the Isle of Man have their own governments and lie outside the UK."],
+        ["Overseas Territories", "Gibraltar and the Falkland Islands have formal links with the UK. They also lie outside it."],
       ],
       ask: "Which two of Belfast, Cardiff and Dublin are in the UK? Which of those two is in Great Britain?",
       reply: "Belfast and Cardiff are in the UK. Only Cardiff is on the island of Great Britain.",
@@ -75,31 +41,15 @@ const GUIDE = {
       lead: "Imagine a stone circle, a Roman wall and a Viking longship. The first stands for prehistoric Britain, the second for Roman rule and the third for later raids and settlement.",
       section: "A journey through early Britain",
       tbl: [
-        [
-          "Before writing",
-          "Hunters and gatherers came before farmers. Stonehenge is in Wiltshire. Skara Brae is a settlement in Orkney.",
-        ],
+        ["Before writing", "Hunters and gatherers came before farmers. Stonehenge is in Wiltshire. Skara Brae is a settlement in Orkney."],
         ["55 and 54 BC", "Julius Caesar led expeditions. His visits came before the lasting Roman conquest."],
-        [
-          "AD 43",
-          "Claudius ordered the invasion. Boudicca of the Iceni later led a revolt. Hadrian’s Wall marked a northern frontier.",
-        ],
-        [
-          "From about AD 410",
-          "Roman rule ended. Angles, Saxons and Jutes settled in Britain. Anglo-Saxon kingdoms developed.",
-        ],
-        [
-          "AD 597",
-          "Augustine came to Kent from Rome. Link Canterbury with Augustine, Iona with Columba and Ireland with Patrick.",
-        ],
-        [
-          "Viking period",
-          "Viking raids intensified from the late 700s. Alfred defended Wessex. Danish rule influenced the area called the Danelaw.",
-        ],
+        ["AD 43", "Claudius ordered the invasion. Boudicca of the Iceni later led a revolt. Hadrian’s Wall marked a northern frontier."],
+        ["From about AD 410", "Roman rule ended. Angles, Saxons and Jutes settled in Britain. Anglo-Saxon kingdoms developed."],
+        ["AD 597", "Augustine came to Kent from Rome. Link Canterbury with Augustine, Iona with Columba and Ireland with Patrick."],
+        ["Viking period", "Viking raids intensified from the late 700s. Alfred defended Wessex. Danish rule influenced the area called the Danelaw."],
       ],
       ask: "Which came first, Caesar’s expeditions or the invasion ordered by Claudius? Where does Boudicca fit?",
-      reply:
-        "Caesar visited in the first century BC. Claudius sent the invasion force in AD 43. Boudicca rebelled around AD 60–61.",
+      reply: "Caesar visited in the first century BC. Claudius sent the invasion force in AD 43. Boudicca rebelled around AD 60–61.",
       ch: 3,
     },
     {
@@ -112,26 +62,11 @@ const GUIDE = {
           "1066 and 1086",
           "William defeated Harold at Hastings. The Bayeux Tapestry depicts the conquest. Twenty years later came the Domesday survey.",
         ],
-        [
-          "1215",
-          "King John agreed to Magna Carta at Runnymede. The charter helped establish limits on royal authority.",
-        ],
-        [
-          "1314",
-          "Robert the Bruce defeated the English at Bannockburn. The two Bs connect the Scottish king and the battle.",
-        ],
-        [
-          "1348",
-          "The Black Death reached England. The heavy loss of life left fewer people to work the land.",
-        ],
-        [
-          "1415",
-          "Henry V defeated the French at Agincourt during the Hundred Years’ War. Both the year and his number end in five.",
-        ],
-        [
-          "1485",
-          "Henry Tudor defeated Richard III at Bosworth. He became Henry VII and married Elizabeth of York, linking Lancaster and York.",
-        ],
+        ["1215", "King John agreed to Magna Carta at Runnymede. The charter helped establish limits on royal authority."],
+        ["1314", "Robert the Bruce defeated the English at Bannockburn. The two Bs connect the Scottish king and the battle."],
+        ["1348", "The Black Death reached England. The heavy loss of life left fewer people to work the land."],
+        ["1415", "Henry V defeated the French at Agincourt during the Hundred Years’ War. Both the year and his number end in five."],
+        ["1485", "Henry Tudor defeated Richard III at Bosworth. He became Henry VII and married Elizabeth of York, linking Lancaster and York."],
       ],
       ask: "A question mentions a record of property. Another mentions limits on a king. Which document belongs to each?",
       reply: "Property points to Domesday Book in 1086. Limits on a king point to Magna Carta in 1215.",
@@ -143,34 +78,18 @@ const GUIDE = {
       lead: "Imagine three children in a queue behind Henry VIII. Edward steps up first, Mary follows, then Elizabeth. Their changes to the church explain much of Tudor politics.",
       section: "Who held the crown?",
       tbl: [
-        [
-          "Henry VII",
-          "The first Tudor took power in 1485. The Tudor rose combined Lancaster’s red rose with York’s white rose.",
-        ],
-        [
-          "Henry VIII",
-          "He had six wives and broke with Rome. His reign also saw the Laws in Wales Acts of 1536 and 1543.",
-        ],
-        [
-          "Edward VI",
-          "Henry’s son became king in 1547 while still a boy. Protestant reforms went further during his reign.",
-        ],
-        [
-          "Mary I",
-          "Daughter of Catherine of Aragon. She sought to restore Catholicism. Mary, Queen of Scots was a different person.",
-        ],
-        [
-          "Elizabeth I",
-          "Daughter of Anne Boleyn. Her reign lasted from 1558 to 1603. The Spanish Armada was defeated in 1588.",
-        ],
+        ["Henry VII", "The first Tudor took power in 1485. The Tudor rose combined Lancaster’s red rose with York’s white rose."],
+        ["Henry VIII", "He had six wives and broke with Rome. His reign also saw the Laws in Wales Acts of 1536 and 1543."],
+        ["Edward VI", "Henry’s son became king in 1547 while still a boy. Protestant reforms went further during his reign."],
+        ["Mary I", "Daughter of Catherine of Aragon. She sought to restore Catholicism. Mary, Queen of Scots was a different person."],
+        ["Elizabeth I", "Daughter of Anne Boleyn. Her reign lasted from 1558 to 1603. The Spanish Armada was defeated in 1588."],
         [
           "Stage and sea",
           "Shakespeare was born in Stratford-upon-Avon and worked in London. Francis Drake sailed around the world in the Golden Hind.",
         ],
       ],
       ask: "Which Mary ruled England and which Mary was Elizabeth’s cousin? Who followed Elizabeth I?",
-      reply:
-        "Mary I was England’s queen. Mary, Queen of Scots was Elizabeth’s cousin. Her son James VI of Scotland succeeded Elizabeth.",
+      reply: "Mary I was England’s queen. Mary, Queen of Scots was Elizabeth’s cousin. Her son James VI of Scotland succeeded Elizabeth.",
       ch: 3,
     },
     {
@@ -179,30 +98,15 @@ const GUIDE = {
       lead: "Place a plague notice on a door marked 1665. Next door, imagine flames at number 1666. Samuel Pepys wrote about both events and Christopher Wren designed the new St Paul’s.",
       section: "From two crowns to one Parliament",
       tbl: [
-        [
-          "1603 and 1605",
-          "James VI of Scotland also became James I of England. Two years later the Gunpowder Plot failed on 5 November.",
-        ],
-        [
-          "1642 and 1649",
-          "Royalists and Parliamentarians went to war. Charles I was executed in 1649 and England became a republic.",
-        ],
-        [
-          "1653 and 1660",
-          "Oliver Cromwell became Lord Protector in 1653. Charles II returned at the Restoration in 1660.",
-        ],
-        [
-          "1665 and 1666",
-          "The Great Plague came before the Great Fire of London. Use the final digits as door numbers, five then six.",
-        ],
+        ["1603 and 1605", "James VI of Scotland also became James I of England. Two years later the Gunpowder Plot failed on 5 November."],
+        ["1642 and 1649", "Royalists and Parliamentarians went to war. Charles I was executed in 1649 and England became a republic."],
+        ["1653 and 1660", "Oliver Cromwell became Lord Protector in 1653. Charles II returned at the Restoration in 1660."],
+        ["1665 and 1666", "The Great Plague came before the Great Fire of London. Use the final digits as door numbers, five then six."],
         [
           "1688 and 1689",
           "James II was displaced in the Glorious Revolution. William and Mary ruled jointly. The Bill of Rights limited royal power.",
         ],
-        [
-          "1707",
-          "The Acts of Union brought England and Scotland together in the Kingdom of Great Britain, with a single Parliament.",
-        ],
+        ["1707", "The Acts of Union brought England and Scotland together in the Kingdom of Great Britain, with a single Parliament."],
       ],
       ask: "What did England and Scotland share in 1603? What extra step did they take in 1707?",
       reply: "In 1603 they shared a monarch. In 1707 political union gave Great Britain a shared Parliament.",
@@ -218,14 +122,8 @@ const GUIDE = {
           "Ideas and industry",
           "Robert Walpole led the government from 1721. Adam Smith wrote about economics. James Watt improved steam engines for industry.",
         ],
-        [
-          "1776 and 1801",
-          "American colonies declared independence in 1776. Great Britain and Ireland formed a single kingdom in 1801.",
-        ],
-        [
-          "1805 and 1815",
-          "Trafalgar was Nelson’s naval victory. Wellington and his allies defeated Napoleon at Waterloo ten years later.",
-        ],
+        ["1776 and 1801", "American colonies declared independence in 1776. Great Britain and Ireland formed a single kingdom in 1801."],
+        ["1805 and 1815", "Trafalgar was Nelson’s naval victory. Wellington and his allies defeated Napoleon at Waterloo ten years later."],
         [
           "1807 and 1833",
           "The first Act ended British slave trading. The second provided for ending slavery across most British colonies, in stages.",
@@ -240,8 +138,7 @@ const GUIDE = {
         ],
       ],
       ask: "A question asks about ending the slave trade. Which date should you select, and who campaigned for it?",
-      reply:
-        "Choose 1807. Olaudah Equiano and William Wilberforce were prominent campaigners. The 1833 Act addressed slavery itself.",
+      reply: "Choose 1807. Olaudah Equiano and William Wilberforce were prominent campaigners. The 1833 Act addressed slavery itself.",
       ch: 3,
     },
     {
@@ -250,18 +147,12 @@ const GUIDE = {
       lead: "The poppy marks remembrance. A ballot paper links 1918 to 1928. A hospital bed and a passenger ship pair two different events in 1948. Say each date with its picture.",
       section: "The twentieth century in six steps",
       tbl: [
-        [
-          "1914–1918",
-          "The First World War included the Somme in 1916. The armistice took effect at 11 am on 11 November 1918.",
-        ],
+        ["1914–1918", "The First World War included the Somme in 1916. The armistice took effect at 11 am on 11 November 1918."],
         [
           "1918 and 1928",
           "Some women aged 30 or over gained the parliamentary vote in 1918. Ten years later women and men voted on equal terms at 21.",
         ],
-        [
-          "1920s Ireland",
-          "Following partition, six counties formed Northern Ireland. The Irish Free State came into being in 1922.",
-        ],
+        ["1920s Ireland", "Following partition, six counties formed Northern Ireland. The Irish Free State came into being in 1922."],
         [
           "1939–1945",
           "Poland, Dunkirk, Battle of Britain, Blitz, D-Day and VE Day. Remember evacuation in 1940, return to France in 1944, victory in Europe in 1945.",
@@ -285,19 +176,10 @@ const GUIDE = {
       lead: "Picture a daffodil on 1 March. Add a green shamrock on 17 March. Then comes the English rose in April and a Scottish thistle at the end of November.",
       section: "A calendar of clues",
       tbl: [
-        [
-          "1 March",
-          "St David, Wales, Cardiff, daffodil or leek. David and daffodil share a D and they come first.",
-        ],
-        [
-          "17 March",
-          "St Patrick, Northern Ireland, Belfast, shamrock. Picture 17 green shamrocks just over two weeks after St David.",
-        ],
+        ["1 March", "St David, Wales, Cardiff, daffodil or leek. David and daffodil share a D and they come first."],
+        ["17 March", "St Patrick, Northern Ireland, Belfast, shamrock. Picture 17 green shamrocks just over two weeks after St David."],
         ["23 April", "St George, England, London, rose. The English flag has a red upright cross on white."],
-        [
-          "30 November",
-          "St Andrew, Scotland, Edinburgh, thistle. Picture the white diagonal cross on Scotland’s blue flag.",
-        ],
+        ["30 November", "St Andrew, Scotland, Edinburgh, thistle. Picture the white diagonal cross on Scotland’s blue flag."],
         [
           "Winter dates",
           "Christmas Day falls on 25 December and Boxing Day on the 26th. Hogmanay is Scottish New Year’s Eve. Burns Night follows on 25 January.",
@@ -308,8 +190,7 @@ const GUIDE = {
         ],
       ],
       ask: "You see a daffodil and a shamrock in the same month. Which comes first? Which saint comes last in the year?",
-      reply:
-        "David with the daffodil comes first. Patrick follows on 17 March. Andrew is last on 30 November.",
+      reply: "David with the daffodil comes first. Patrick follows on 17 March. Andrew is last on 30 November.",
       ch: 4,
     },
     {
@@ -344,8 +225,7 @@ const GUIDE = {
         ],
       ],
       ask: "Match a ship in a storm, the planet Jupiter and a detective in Baker Street to three different people.",
-      reply:
-        "Turner painted storms. Jupiter is a movement from Holst’s The Planets. Doyle created Holmes, who lived in Baker Street.",
+      reply: "Turner painted storms. Jupiter is a movement from Holst’s The Planets. Doyle created Holmes, who lived in Baker Street.",
       ch: 4,
     },
     {
@@ -366,10 +246,7 @@ const GUIDE = {
           "Olympic memories",
           "London hosted in 1908, 1948 and 2012. Stoke Mandeville helped launch the Paralympic movement. Chris Hoy cycled and Steve Redgrave rowed.",
         ],
-        [
-          "Breaking records",
-          "Roger Bannister ran a mile in under four minutes in 1954. Mo Farah won the 5,000 m and 10,000 m at London 2012.",
-        ],
+        ["Breaking records", "Roger Bannister ran a mile in under four minutes in 1954. Mo Farah won the 5,000 m and 10,000 m at London 2012."],
         [
           "Nature and medicine",
           "Newton studied gravitation. Darwin explained natural selection. Edward Jenner pioneered smallpox vaccination. Alexander Fleming discovered penicillin.",
@@ -402,10 +279,7 @@ const GUIDE = {
           "Commons",
           "The UK has 650 parliamentary constituencies. Each elects one MP. Under first past the post, the candidate with the most local votes wins.",
         ],
-        [
-          "Lords",
-          "The second chamber examines legislation and proposes changes. Most members are appointed. The Lords also scrutinises government.",
-        ],
+        ["Lords", "The second chamber examines legislation and proposes changes. Most members are appointed. The Lords also scrutinises government."],
         [
           "Government and MPs",
           "Ministers run departments. The official Opposition challenges the government. Select committees examine evidence. Whips organise party votes.",
@@ -416,8 +290,7 @@ const GUIDE = {
         ],
       ],
       ask: "Who chairs a Cabinet meeting? Who chairs debates in the Commons? Who formally appoints the Prime Minister?",
-      reply:
-        "The Prime Minister chairs Cabinet. The Speaker chairs the Commons. The monarch appoints the Prime Minister.",
+      reply: "The Prime Minister chairs Cabinet. The Speaker chairs the Commons. The monarch appoints the Prime Minister.",
       ch: 5,
     },
     {
@@ -426,22 +299,13 @@ const GUIDE = {
       lead: "Start with a bin outside the house. Walk past a school and then imagine a passport at the border. These clues suggest a council, devolved decision-making and UK-wide responsibilities.",
       section: "Match the decision to its level",
       tbl: [
-        [
-          "Local council",
-          "Councillors represent wards. Think of waste collection, libraries, local planning and other services close to home.",
-        ],
+        ["Local council", "Councillors represent wards. Think of waste collection, libraries, local planning and other services close to home."],
         [
           "Scotland",
           "The Scottish Parliament sits at Holyrood in Edinburgh. Its members are MSPs. It has powers over areas such as education and health.",
         ],
-        [
-          "Wales",
-          "The Senedd, or Welsh Parliament, meets in Cardiff Bay. Key devolved fields include health and education.",
-        ],
-        [
-          "Northern Ireland",
-          "The Northern Ireland Assembly meets at Stormont in Belfast. Its members are MLAs. Devolved powers vary across the UK.",
-        ],
+        ["Wales", "The Senedd, or Welsh Parliament, meets in Cardiff Bay. Key devolved fields include health and education."],
+        ["Northern Ireland", "The Northern Ireland Assembly meets at Stormont in Belfast. Its members are MLAs. Devolved powers vary across the UK."],
         [
           "UK and Europe",
           "Defence and foreign affairs are UK matters. The UK voted to leave the EU in 2016 and left in 2020. The Council of Europe is a separate body.",
@@ -452,8 +316,7 @@ const GUIDE = {
         ],
       ],
       ask: "Where would you place Stormont and the Senedd? Which organisation is linked to the European Convention on Human Rights?",
-      reply:
-        "Stormont is in Belfast and the Senedd is in Cardiff. The Council of Europe is the human rights connection.",
+      reply: "Stormont is in Belfast and the Senedd is in Cardiff. The Council of Europe is the human rights connection.",
       ch: 5,
     },
     {
@@ -488,8 +351,7 @@ const GUIDE = {
         ],
       ],
       ask: "A shop sues for an unpaid invoice. Another case concerns theft. Which is civil and which is criminal?",
-      reply:
-        "A claim for payment usually belongs in civil law. Theft falls under criminal law. In a jury trial, the jury decides the verdict.",
+      reply: "A claim for payment usually belongs in civil law. Theft falls under criminal law. In a jury trial, the jury decides the verdict.",
       ch: 5,
     },
     {
@@ -524,8 +386,7 @@ const GUIDE = {
         ],
       ],
       ask: "What is the difference between a postal vote and a proxy vote? What does a secret ballot protect?",
-      reply:
-        "With a postal vote you send in your own ballot. A proxy votes for you. The secret ballot protects your choice of candidate.",
+      reply: "With a postal vote you send in your own ballot. A proxy votes for you. The secret ballot protects your choice of candidate.",
       ch: 5,
     },
   ],
@@ -554,12 +415,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO principles are central to life in the UK?",
-          opts: [
-            "One compulsory faith",
-            "Tolerance of other beliefs",
-            "Individual liberty",
-            "Rule by decree",
-          ],
+          opts: ["One compulsory faith", "Tolerance of other beliefs", "Individual liberty", "Rule by decree"],
           ans: [1, 2],
           why: "Liberty lets me choose. Tolerance lets you choose differently.",
           ch: 1,
@@ -631,12 +487,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO actions help someone participate in community life?",
-          opts: [
-            "Avoiding all neighbours",
-            "Dropping litter",
-            "Attending a public meeting",
-            "Helping a local charity",
-          ],
+          opts: ["Avoiding all neighbours", "Dropping litter", "Attending a public meeting", "Helping a local charity"],
           ans: [2, 3],
           why: "One gives time and the other gives a voice. Both help local people.",
           ch: 1,
@@ -645,12 +496,7 @@ const GUIDE = {
         },
         {
           stem: "Which responsibility extends to a shared park or street?",
-          opts: [
-            "Issuing fines",
-            "Setting taxes",
-            "Looking after the environment",
-            "Choosing an MP for others",
-          ],
+          opts: ["Issuing fines", "Setting taxes", "Looking after the environment", "Choosing an MP for others"],
           ans: [2],
           why: "Imagine taking your litter home from a picnic. Shared space means shared care.",
           ch: 1,
@@ -842,12 +688,7 @@ const GUIDE = {
         },
         {
           stem: "Why did the Romans build Hadrian’s Wall?",
-          opts: [
-            "To control the northern frontier",
-            "To protect London",
-            "To drain the Fens",
-            "To mark a parish",
-          ],
+          opts: ["To control the northern frontier", "To protect London", "To drain the Fens", "To mark a parish"],
           ans: [0],
           why: "Follow the wall across northern England. It marked a Roman frontier.",
           ch: 3,
@@ -925,12 +766,7 @@ const GUIDE = {
         },
         {
           stem: "What principle did Magna Carta help establish?",
-          opts: [
-            "The king was subject to law",
-            "All taxes ended",
-            "Everyone could vote",
-            "The monarch chose all MPs",
-          ],
+          opts: ["The king was subject to law", "All taxes ended", "Everyone could vote", "The monarch chose all MPs"],
           ans: [0],
           why: "Put a law book above a crown. Even royal power had limits.",
           ch: 3,
@@ -1290,12 +1126,7 @@ const GUIDE = {
         },
         {
           stem: "What changed on 1 January 1801?",
-          opts: [
-            "Scotland gained a king",
-            "Wales joined England",
-            "India became independent",
-            "Britain united with Ireland",
-          ],
+          opts: ["Scotland gained a king", "Wales joined England", "India became independent", "Britain united with Ireland"],
           ans: [3],
           why: "Remember two unions in sequence. Great Britain in 1707, then Ireland joined in 1801.",
           ch: 3,
@@ -1391,12 +1222,7 @@ const GUIDE = {
         },
         {
           stem: "What happened to the UK parliamentary vote in 1918?",
-          opts: [
-            "All voting ended",
-            "Some women gained it",
-            "Only peers could vote",
-            "All women over 16 got it",
-          ],
+          opts: ["All voting ended", "Some women gained it", "Only peers could vote", "All women over 16 got it"],
           ans: [1],
           why: "Women aged 30 and above who met qualifications gained the vote. Equal terms came a decade later.",
           ch: 3,
@@ -1441,12 +1267,7 @@ const GUIDE = {
         },
         {
           stem: "What was the Blitz?",
-          opts: [
-            "Air raids on British cities",
-            "Atlantic shipping convoys",
-            "Evacuation from Dunkirk",
-            "Normandy landings",
-          ],
+          opts: ["Air raids on British cities", "Atlantic shipping convoys", "Evacuation from Dunkirk", "Normandy landings"],
           ans: [0],
           why: "Picture blacked-out streets during the bombing of London and other cities in 1940–41.",
           ch: 3,
@@ -1464,12 +1285,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO events took place in 1948?",
-          opts: [
-            "War in Europe ended",
-            "NHS began",
-            "India became independent",
-            "Empire Windrush reached Tilbury",
-          ],
+          opts: ["War in Europe ended", "NHS began", "India became independent", "Empire Windrush reached Tilbury"],
           ans: [1, 3],
           why: "Pair a hospital and a ship in 1948. One marks health reform and the other post-war migration.",
           ch: 3,
@@ -1949,12 +1765,7 @@ const GUIDE = {
       qs: [
         {
           stem: "What is devolution in the UK?",
-          opts: [
-            "Abolishing local councils",
-            "Leaving the UN",
-            "Electing a king",
-            "Transferring some powers within the UK",
-          ],
+          opts: ["Abolishing local councils", "Leaving the UN", "Electing a king", "Transferring some powers within the UK"],
           ans: [3],
           why: "Imagine decisions moving closer to the people affected. The powers vary between nations.",
           ch: 5,
@@ -2017,12 +1828,7 @@ const GUIDE = {
         },
         {
           stem: "What is the Commonwealth?",
-          opts: [
-            "A defence ministry",
-            "A single currency area",
-            "A UK court",
-            "A voluntary association of countries",
-          ],
+          opts: ["A defence ministry", "A single currency area", "A UK court", "A voluntary association of countries"],
           ans: [3],
           why: "Independent countries choose to co-operate. Many have historical ties to the British Empire.",
           ch: 5,
@@ -2196,12 +2002,7 @@ const GUIDE = {
         },
         {
           stem: "What is a secret ballot?",
-          opts: [
-            "A hidden election date",
-            "A private choice of candidate",
-            "A vote by MPs alone",
-            "A public show of hands",
-          ],
+          opts: ["A hidden election date", "A private choice of candidate", "A vote by MPs alone", "A public show of hands"],
           ans: [1],
           why: "Imagine a screen around the voting booth. The choice belongs to the voter.",
           ch: 5,
@@ -2228,12 +2029,7 @@ const GUIDE = {
         },
         {
           stem: "What does PAYE stand for?",
-          opts: [
-            "Pension And Yearly Earnings",
-            "Pay As You Earn",
-            "Public Annual Yield Estimate",
-            "Pay At Year End",
-          ],
+          opts: ["Pension And Yearly Earnings", "Pay As You Earn", "Public Annual Yield Estimate", "Pay At Year End"],
           ans: [1],
           why: "Tax comes out of earnings as they are paid. Look for PAYE on a payslip.",
           ch: 5,
@@ -2287,12 +2083,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO are examples of volunteering?",
-          opts: [
-            "A paid consultancy",
-            "Unpaid charity work",
-            "Helping at a community garden for free",
-            "A paid shop shift",
-          ],
+          opts: ["A paid consultancy", "Unpaid charity work", "Helping at a community garden for free", "A paid shop shift"],
           ans: [1, 2],
           why: "Volunteers give time by choice. They can sometimes claim expenses.",
           ch: 5,
@@ -2352,12 +2143,7 @@ const GUIDE = {
         },
         {
           stem: "Which action shows respect for freedom of religion?",
-          opts: [
-            "Letting others choose their faith",
-            "Testing neighbours’ beliefs",
-            "Forcing worship",
-            "Banning private belief",
-          ],
+          opts: ["Letting others choose their faith", "Testing neighbours’ beliefs", "Forcing worship", "Banning private belief"],
           ans: [0],
           why: "Imagine a door open to people entering or leaving a place of worship by choice.",
           ch: 1,
@@ -2384,12 +2170,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO functions belong to the UK Parliament?",
-          opts: [
-            "Deciding individual verdicts",
-            "Debating legislation",
-            "Scrutinising ministers",
-            "Issuing passports",
-          ],
+          opts: ["Deciding individual verdicts", "Debating legislation", "Scrutinising ministers", "Issuing passports"],
           ans: [1, 2],
           why: "Picture two parliamentary debates, one asking ministers questions and one examining a bill.",
           ch: 5,
@@ -2452,12 +2233,7 @@ const GUIDE = {
         },
         {
           stem: "What is the usual role of the official Opposition at Westminster?",
-          opts: [
-            "Appoint jurors",
-            "Challenge government policy",
-            "Award citizenship",
-            "Collect national taxes",
-          ],
+          opts: ["Appoint jurors", "Challenge government policy", "Award citizenship", "Collect national taxes"],
           ans: [1],
           why: "Think of the front benches facing one another. Opponents question ministers and propose alternatives.",
           ch: 5,
@@ -2580,12 +2356,7 @@ const GUIDE = {
         },
         {
           stem: "Why did many people move into towns during the Industrial Revolution?",
-          opts: [
-            "To avoid all trade",
-            "To join monasteries",
-            "To become tenant farmers",
-            "To work in factories",
-          ],
+          opts: ["To avoid all trade", "To join monasteries", "To become tenant farmers", "To work in factories"],
           ans: [3],
           why: "Picture mills drawing people towards jobs in rapidly growing towns.",
           ch: 3,
@@ -2639,12 +2410,7 @@ const GUIDE = {
         },
         {
           stem: "What event is commemorated on Bonfire Night?",
-          opts: [
-            "Defeat of the Armada",
-            "Great Fire of London",
-            "Failure of the Gunpowder Plot",
-            "Restoration of Charles II",
-          ],
+          opts: ["Defeat of the Armada", "Great Fire of London", "Failure of the Gunpowder Plot", "Restoration of Charles II"],
           ans: [2],
           why: "Fireworks recall 5 November 1605. The great city fire happened 61 years later.",
           ch: 3,
@@ -2770,12 +2536,7 @@ const GUIDE = {
         },
         {
           stem: "What is a fair way to handle a disagreement in a local residents’ group?",
-          opts: [
-            "Silence the minority",
-            "Hear each side respectfully",
-            "Exclude one religion",
-            "Threaten the organiser",
-          ],
+          opts: ["Silence the minority", "Hear each side respectfully", "Exclude one religion", "Threaten the organiser"],
           ans: [1],
           why: "Imagine passing the microphone around the room. Everyone has a chance to be heard.",
           ch: 1,
@@ -2790,12 +2551,7 @@ const GUIDE = {
       qs: [
         {
           stem: "What is the role of a parliamentary select committee?",
-          opts: [
-            "Examine a subject in detail",
-            "Approve individual visas",
-            "Conduct criminal trials",
-            "Collect national taxes",
-          ],
+          opts: ["Examine a subject in detail", "Approve individual visas", "Conduct criminal trials", "Collect national taxes"],
           ans: [0],
           why: "Think of a smaller group taking evidence and reporting findings to Parliament.",
           ch: 5,
@@ -2840,12 +2596,7 @@ const GUIDE = {
         },
         {
           stem: "Which freedom protects a person from being treated unfairly because of their race?",
-          opts: [
-            "Right to petition",
-            "Freedom of movement",
-            "Right to stand for office",
-            "Freedom from discrimination",
-          ],
+          opts: ["Right to petition", "Freedom of movement", "Right to stand for office", "Freedom from discrimination"],
           ans: [3],
           why: "Look for unfair treatment based on identity. That is the discrimination clue.",
           ch: 1,
@@ -2899,12 +2650,7 @@ const GUIDE = {
         },
         {
           stem: "What did the Slavery Abolition Act of 1833 provide for?",
-          opts: [
-            "Creating the UK",
-            "Ending factory work",
-            "Ending slavery in most British colonies",
-            "Granting universal suffrage",
-          ],
+          opts: ["Creating the UK", "Ending factory work", "Ending slavery in most British colonies", "Granting universal suffrage"],
           ans: [2],
           why: "Trade was prohibited in 1807. The later law addressed slavery itself, with exceptions and a phased transition.",
           ch: 3,
@@ -2940,12 +2686,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO actions are responsibilities towards other people?",
-          opts: [
-            "Inspect their private ballot",
-            "Treat them fairly",
-            "Make them agree with you",
-            "Respect their rights",
-          ],
+          opts: ["Inspect their private ballot", "Treat them fairly", "Make them agree with you", "Respect their rights"],
           ans: [1, 3],
           why: "Respect and fairness work together, especially when people have different views.",
           ch: 1,
@@ -3008,12 +2749,7 @@ const GUIDE = {
         },
         {
           stem: "How is a proxy vote cast?",
-          opts: [
-            "By the monarch",
-            "By the whole council",
-            "By an appointed person",
-            "By automatic computer choice",
-          ],
+          opts: ["By the monarch", "By the whole council", "By an appointed person", "By automatic computer choice"],
           ans: [2],
           why: "A proxy stands in for a voter. A postal vote travels in an envelope.",
           ch: 5,
@@ -3123,12 +2859,7 @@ const GUIDE = {
         },
         {
           stem: "What is a pantomime in the British Christmas tradition?",
-          opts: [
-            "A comic family stage show",
-            "A silent religious service",
-            "A formal political debate",
-            "A rowing contest",
-          ],
+          opts: ["A comic family stage show", "A silent religious service", "A formal political debate", "A rowing contest"],
           ans: [0],
           why: "Picture an audience shouting a warning to the actors in a comic fairy tale.",
           ch: 4,
@@ -3173,12 +2904,7 @@ const GUIDE = {
         },
         {
           stem: "What was the main purpose of the 1940 Dunkirk operation?",
-          opts: [
-            "Invading Normandy",
-            "Signing a peace treaty",
-            "Launching the NHS",
-            "Evacuating Allied troops",
-          ],
+          opts: ["Invading Normandy", "Signing a peace treaty", "Launching the NHS", "Evacuating Allied troops"],
           ans: [3],
           why: "Picture boats bringing people back across the Channel. D-Day took forces the other way four years later.",
           ch: 3,
@@ -3214,12 +2940,7 @@ const GUIDE = {
         },
         {
           stem: "What is the legal status of forced marriage in the UK?",
-          opts: [
-            "It is required for citizenship",
-            "It is a criminal offence",
-            "It is a civic duty",
-            "It is always valid by custom",
-          ],
+          opts: ["It is required for citizenship", "It is a criminal offence", "It is a civic duty", "It is always valid by custom"],
           ans: [1],
           why: "Free consent is essential. An arranged marriage allows a real choice, while a forced marriage removes it.",
           ch: 5,
@@ -3279,12 +3000,7 @@ const GUIDE = {
       qs: [
         {
           stem: "Which Parliament passes laws on UK-wide matters such as immigration?",
-          opts: [
-            "Scottish Parliament",
-            "UK Parliament at Westminster",
-            "Senedd",
-            "Northern Ireland Assembly",
-          ],
+          opts: ["Scottish Parliament", "UK Parliament at Westminster", "Senedd", "Northern Ireland Assembly"],
           ans: [1],
           why: "For an issue covering the entire UK border, think of Westminster.",
           ch: 5,
@@ -3302,12 +3018,7 @@ const GUIDE = {
         },
         {
           stem: "Which event is associated with Runnymede in 1215?",
-          opts: [
-            "Signing the Union Acts",
-            "Agreement of Magna Carta",
-            "Opening the Globe",
-            "Restoring Charles II",
-          ],
+          opts: ["Signing the Union Acts", "Agreement of Magna Carta", "Opening the Globe", "Restoring Charles II"],
           ans: [1],
           why: "Picture King John beside the Thames accepting limits on royal power.",
           ch: 3,
@@ -3316,12 +3027,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO freedoms help people take part in public debate peacefully?",
-          opts: [
-            "Expressing opinions",
-            "Preventing others speaking",
-            "Meeting peacefully",
-            "Threatening opponents",
-          ],
+          opts: ["Expressing opinions", "Preventing others speaking", "Meeting peacefully", "Threatening opponents"],
           ans: [0, 2],
           why: "Imagine a peaceful meeting and an open microphone. Speech and assembly work together.",
           ch: 1,
@@ -3339,12 +3045,7 @@ const GUIDE = {
         },
         {
           stem: "What is a political party’s chief whip mainly concerned with?",
-          opts: [
-            "Running police investigations",
-            "Organising parliamentary votes",
-            "Chairing jury trials",
-            "Printing currency",
-          ],
+          opts: ["Running police investigations", "Organising parliamentary votes", "Chairing jury trials", "Printing currency"],
           ans: [1],
           why: "Think of the party counting how many of its MPs will turn up and vote.",
           ch: 5,
@@ -3362,12 +3063,7 @@ const GUIDE = {
         },
         {
           stem: "Why is Stoke Mandeville important in sporting history?",
-          opts: [
-            "Origins of the Paralympic movement",
-            "Birth of cricket",
-            "First football World Cup",
-            "First Wimbledon final",
-          ],
+          opts: ["Origins of the Paralympic movement", "Birth of cricket", "First football World Cup", "First Wimbledon final"],
           ans: [0],
           why: "Ludwig Guttmann organised a sports competition for athletes with spinal injuries there in 1948.",
           ch: 4,
@@ -3376,12 +3072,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO events took place during Elizabeth I’s reign?",
-          opts: [
-            "Defeat of the Spanish Armada",
-            "Great Fire of London",
-            "Signing of Magna Carta",
-            "Drake’s voyage around the world",
-          ],
+          opts: ["Defeat of the Spanish Armada", "Great Fire of London", "Signing of Magna Carta", "Drake’s voyage around the world"],
           ans: [0, 3],
           why: "Picture Elizabeth watching the sea. Drake returned in 1580 and the Armada was defeated in 1588.",
           ch: 3,
@@ -3390,12 +3081,7 @@ const GUIDE = {
         },
         {
           stem: "What is meant by a hung Parliament after a UK general election?",
-          opts: [
-            "All MPs have resigned",
-            "Only peers can vote",
-            "No party has an overall majority",
-            "The election was cancelled",
-          ],
+          opts: ["All MPs have resigned", "Only peers can vote", "No party has an overall majority", "The election was cancelled"],
           ans: [2],
           why: "Imagine a balance with no one party holding more than half the seats.",
           ch: 5,
@@ -3422,12 +3108,7 @@ const GUIDE = {
         },
         {
           stem: "What did the Empire Windrush bring to Tilbury in 1948?",
-          opts: [
-            "Roman soldiers",
-            "Evacuees from Dunkirk",
-            "Viking settlers",
-            "Passengers from the Caribbean",
-          ],
+          opts: ["Roman soldiers", "Evacuees from Dunkirk", "Viking settlers", "Passengers from the Caribbean"],
           ans: [3],
           why: "Picture a ship on the Thames carrying people who helped shape post-war Britain.",
           ch: 3,
@@ -3436,12 +3117,7 @@ const GUIDE = {
         },
         {
           stem: "Which TWO are ways to participate in local democracy without standing as a candidate?",
-          opts: [
-            "Choose a judge personally",
-            "Contact a councillor",
-            "Change the electoral roll secretly",
-            "Attend a council meeting",
-          ],
+          opts: ["Choose a judge personally", "Contact a councillor", "Change the electoral roll secretly", "Attend a council meeting"],
           ans: [1, 3],
           why: "Watch a council debate or raise a concern with the representative for your ward.",
           ch: 5,
@@ -3546,11 +3222,7 @@ const GUIDE = {
       name: "Early Britain",
       years: "c. 2500 BC – 1485",
       entries: [
-        [
-          "c. 2500 BC",
-          "Large stones raised at Stonehenge.",
-          "Wiltshire for the stone circle. Orkney for Skara Brae.",
-        ],
+        ["c. 2500 BC", "Large stones raised at Stonehenge.", "Wiltshire for the stone circle. Orkney for Skara Brae."],
         ["55, 54 BC", "Julius Caesar visits Britain twice.", "Count backwards through the BC years."],
         ["AD 43", "Claudius orders the Roman invasion.", "Caesar visits. Claudius conquers."],
         ["60–61", "Boudicca leads the Iceni revolt.", "Boudicca fights back against Rome."],
@@ -3587,11 +3259,7 @@ const GUIDE = {
         ["1653", "Oliver Cromwell becomes Lord Protector.", "The Protector governs without a crown."],
         ["1660", "Charles II returns as king.", "The Restoration brings back the son."],
         ["1665–66", "Plague, then Great Fire of London.", "Five for plague. Six for fire."],
-        [
-          "1688–89",
-          "Glorious Revolution, then Bill of Rights.",
-          "William III and Mary II rule jointly in 1689.",
-        ],
+        ["1688–89", "Glorious Revolution, then Bill of Rights.", "William III and Mary II rule jointly in 1689."],
         ["1707", "England and Scotland unite.", "Great Britain has one Parliament."],
       ],
     },
@@ -3657,34 +3325,14 @@ const GUIDE = {
       ["1215 / 1265", "Magna Carta, then de Montfort", "John accepts limits. Towns send MPs 50 years later."],
       ["1284 / 1295", "Rhuddlan, then Model Parliament", "Edward I links Welsh rule and Parliament."],
       ["1348 / 1415", "Black Death, then Agincourt", "Plague reaches England. Henry V later wins in France."],
-      [
-        "1455 / 1485",
-        "Wars of the Roses begin, then Bosworth",
-        "30 years from the first battle to Henry VII’s victory.",
-      ],
-      [
-        "1476 / 1526",
-        "Caxton prints. Tyndale translates.",
-        "50 years from the press to an English New Testament.",
-      ],
+      ["1455 / 1485", "Wars of the Roses begin, then Bosworth", "30 years from the first battle to Henry VII’s victory."],
+      ["1476 / 1526", "Caxton prints. Tyndale translates.", "50 years from the press to an English New Testament."],
       ["1534", "Act of Supremacy", "Henry VIII heads the Church of England."],
       ["1536 / 1543", "Laws in Wales Acts", "Henry VIII brings Wales into the English legal system."],
-      [
-        "1564 / 1588",
-        "Shakespeare born, Armada defeated",
-        "The playwright is 24 when the Spanish fleet fails.",
-      ],
-      [
-        "1603 / 1605",
-        "James inherits, Gunpowder Plot fails",
-        "Two crowns in 1603. Guy Fawkes on 5 November 1605.",
-      ],
+      ["1564 / 1588", "Shakespeare born, Armada defeated", "The playwright is 24 when the Spanish fleet fails."],
+      ["1603 / 1605", "James inherits, Gunpowder Plot fails", "Two crowns in 1603. Guy Fawkes on 5 November 1605."],
       ["1665 / 1666", "Great Plague, then Great Fire", "Pepys records both. Wren rebuilds St Paul’s."],
-      [
-        "1688 / 1689",
-        "Glorious Revolution, then Bill of Rights",
-        "James II leaves. William and Mary rule together.",
-      ],
+      ["1688 / 1689", "Glorious Revolution, then Bill of Rights", "James II leaves. William and Mary rule together."],
     ],
   ],
   crown: [
@@ -3793,76 +3441,36 @@ const GUIDE = {
       ["1914–18", "Britain joins on 4 August 1914", "Somme begins 1 July 1916. Armistice 11 November 1918."],
       ["1939", "Britain declares war on 3 September", "Germany invades Poland on 1 September."],
       ["1940", "Churchill takes office in May", "Dunkirk brings Allied troops back across the Channel."],
-      [
-        "1940–41",
-        "Battle of Britain and the Blitz",
-        "RAF fights in the air in 1940. Cities face raids into 1941.",
-      ],
+      ["1940–41", "Battle of Britain and the Blitz", "RAF fights in the air in 1940. Cities face raids into 1941."],
       ["6 Jun 1944", "D-Day landings in Normandy", "6/6. The Allies cross back to France."],
       ["1945", "8 May is VE Day. 15 August is VJ Day.", "Victory in Europe, then victory over Japan."],
     ],
   ],
   modern: [
     [
-      [
-        "1707 / 1801",
-        "Two unions under different monarchs",
-        "Anne sees Great Britain. George III sees the UK.",
-      ],
+      ["1707 / 1801", "Two unions under different monarchs", "Anne sees Great Britain. George III sees the UK."],
       ["1714 / 1721", "George I, then Robert Walpole", "Seven years after George, the first Prime Minister."],
       ["From c. 1760", "Industrial Revolution", "James Watt improves steam engines. Mills expand."],
       ["1776", "American independence declared", "Two 7s. Adam Smith publishes The Wealth of Nations."],
-      [
-        "1807 / 1833",
-        "Slave trade ban, then abolition law",
-        "Trade first. Later, slavery in most colonies is phased out.",
-      ],
+      ["1807 / 1833", "Slave trade ban, then abolition law", "Trade first. Later, slavery in most colonies is phased out."],
       ["1832 / 1838", "Reform Act, then People’s Charter", "More men vote. Chartists demand wider rights."],
-      [
-        "1840s / 1851",
-        "Irish famine, then Great Exhibition",
-        "Potato blight in Ireland. Crystal Palace in London.",
-      ],
+      ["1840s / 1851", "Irish famine, then Great Exhibition", "Potato blight in Ireland. Crystal Palace in London."],
       ["1867 / 1884", "Two more Reform Acts", "More male householders gain voting rights."],
       ["1872", "Ballot Act", "The voter’s choice becomes private."],
       ["1903", "Women’s Social and Political Union", "Emmeline Pankhurst helps found the WSPU."],
     ],
     [
       ["1918 / 1928", "Women’s parliamentary vote", "Some aged 30+ qualify. Ten years later, equal at 21."],
-      [
-        "1921 / 1922",
-        "Partition, then Irish Free State",
-        "Six counties stay in the UK. The other 26 form the Free State.",
-      ],
+      ["1921 / 1922", "Partition, then Irish Free State", "Six counties stay in the UK. The other 26 form the Free State."],
       ["1945 / 1949", "United Nations, then NATO", "The UK helps found both. Peace first, defence later."],
       ["1947 / 1948", "Independence, migration and health", "India and Pakistan, then Windrush and the NHS."],
       ["1952 / 1953", "Elizabeth II becomes queen", "A coronation follows a year after her accession."],
-      [
-        "1954 / 1966",
-        "A mile record and a World Cup",
-        "Bannister runs under four minutes. England wins at Wembley.",
-      ],
+      ["1954 / 1966", "A mile record and a World Cup", "Bannister runs under four minutes. England wins at Wembley."],
       ["1969", "Parliament lowers the voting age", "Remember the change from 21 to 18."],
-      [
-        "1973 / 1979",
-        "EEC entry, then Margaret Thatcher",
-        "UK joins the Common Market. First woman PM later.",
-      ],
-      [
-        "1998 / 1999",
-        "Belfast Agreement, then devolution",
-        "1998 peace deal. Scottish and Welsh bodies meet in 1999.",
-      ],
-      [
-        "2016 / 2020",
-        "EU referendum, then formal exit",
-        "23 June 2016 for the vote. 31 January 2020 for exit.",
-      ],
-      [
-        "2022 / 2023",
-        "Charles III becomes king",
-        "8 September 2022 for accession. 6 May 2023 for coronation.",
-      ],
+      ["1973 / 1979", "EEC entry, then Margaret Thatcher", "UK joins the Common Market. First woman PM later."],
+      ["1998 / 1999", "Belfast Agreement, then devolution", "1998 peace deal. Scottish and Welsh bodies meet in 1999."],
+      ["2016 / 2020", "EU referendum, then formal exit", "23 June 2016 for the vote. 31 January 2020 for exit."],
+      ["2022 / 2023", "Charles III becomes king", "8 September 2022 for accession. 6 May 2023 for coronation."],
     ],
   ],
   pairs: [
@@ -3872,86 +3480,38 @@ const GUIDE = {
     ["1603", "1707", "One monarch for England and Scotland, then one Parliament for Great Britain."],
     ["1649", "1660", "Charles I is executed. Eleven years later Charles II returns to the throne."],
     ["1665", "1666", "London suffers the Great Plague, then the Great Fire. Remember five before six."],
-    [
-      "1688",
-      "1689",
-      "The Glorious Revolution is followed by the Bill of Rights and joint rule by William and Mary.",
-    ],
-    [
-      "1707",
-      "1801",
-      "Great Britain is formed, then Great Britain and Ireland unite. Remember the nations involved.",
-    ],
+    ["1688", "1689", "The Glorious Revolution is followed by the Bill of Rights and joint rule by William and Mary."],
+    ["1707", "1801", "Great Britain is formed, then Great Britain and Ireland unite. Remember the nations involved."],
     ["1805", "1815", "Trafalgar at sea with Nelson. Waterloo on land with Wellington and his allies."],
-    [
-      "1807",
-      "1833",
-      "Britain bans its slave trade. The later Act provides for abolition of slavery in most British colonies.",
-    ],
+    ["1807", "1833", "Britain bans its slave trade. The later Act provides for abolition of slavery in most British colonies."],
     ["1918", "1928", "Some women gain the parliamentary vote. A decade later voting terms are equal."],
     ["1940", "1944", "Allied troops evacuate from Dunkirk. Four years later they land in Normandy on D-Day."],
-    [
-      "1947",
-      "1948",
-      "India and Pakistan become independent. The following year brings Windrush to Tilbury and the start of the NHS.",
-    ],
+    ["1947", "1948", "India and Pakistan become independent. The following year brings Windrush to Tilbury and the start of the NHS."],
     ["2016", "2020", "The EU referendum takes place. The UK formally leaves the EU on 31 January 2020."],
   ],
   recall: [
     ["A visit to Belfast", "In the UK and outside Great Britain. Dublin is in Ireland, outside the UK."],
-    [
-      "The four patron saints in date order",
-      "David on 1 March, Patrick on 17 March, George on 23 April, Andrew on 30 November.",
-    ],
+    ["The four patron saints in date order", "David on 1 March, Patrick on 17 March, George on 23 April, Andrew on 30 November."],
     [
       "The crosses on the Union Flag",
       "St George’s red cross, St Andrew’s white diagonal and St Patrick’s red diagonal. Wales has no separate cross on it.",
     ],
-    [
-      "A book of estates or a charter?",
-      "William’s Domesday Book records land and wealth. John’s Magna Carta limits royal authority.",
-    ],
-    [
-      "The two Marys",
-      "Mary I was Elizabeth I’s half-sister. Mary, Queen of Scots was her cousin and the mother of James VI and I.",
-    ],
-    [
-      "Restoration or Reformation?",
-      "Restoration returns Charles II. Reformation changes the church under the Tudors.",
-    ],
+    ["A book of estates or a charter?", "William’s Domesday Book records land and wealth. John’s Magna Carta limits royal authority."],
+    ["The two Marys", "Mary I was Elizabeth I’s half-sister. Mary, Queen of Scots was her cousin and the mother of James VI and I."],
+    ["Restoration or Reformation?", "Restoration returns Charles II. Reformation changes the church under the Tudors."],
     ["Nelson or Wellington?", "Nelson, navy, Trafalgar, 1805. Wellington, land, Waterloo, 1815."],
-    [
-      "Suffrage or suffragette?",
-      "Suffrage means the right to vote. Suffragettes campaigned for votes for women.",
-    ],
-    [
-      "State, government and debate",
-      "The monarch heads the state. The Prime Minister heads the government. The Speaker chairs Commons debates.",
-    ],
-    [
-      "The three devolved legislatures",
-      "Scottish Parliament at Holyrood, Senedd in Cardiff Bay, Northern Ireland Assembly at Stormont.",
-    ],
-    [
-      "A bill or an Act?",
-      "A bill proposes a law. Royal Assent makes it an Act. Some provisions come into force at a later date.",
-    ],
-    [
-      "A verdict or a sentence?",
-      "In a jury trial the jury gives the verdict. If guilty, the judge decides the sentence.",
-    ],
-    [
-      "The final five minutes",
-      "Check every unanswered item. Look for TWO, the country, and words such as first, before, after or equal.",
-    ],
+    ["Suffrage or suffragette?", "Suffrage means the right to vote. Suffragettes campaigned for votes for women."],
+    ["State, government and debate", "The monarch heads the state. The Prime Minister heads the government. The Speaker chairs Commons debates."],
+    ["The three devolved legislatures", "Scottish Parliament at Holyrood, Senedd in Cardiff Bay, Northern Ireland Assembly at Stormont."],
+    ["A bill or an Act?", "A bill proposes a law. Royal Assent makes it an Act. Some provisions come into force at a later date."],
+    ["A verdict or a sentence?", "In a jury trial the jury gives the verdict. If guilty, the judge decides the sentence."],
+    ["The final five minutes", "Check every unanswered item. Look for TWO, the country, and words such as first, before, after or equal."],
   ],
   sources: {
     "English Heritage": "https://www.english-heritage.org.uk/learn/story-of-england/",
     "Royal Family": "https://www.royal.uk/kings-and-queens-1066",
-    "Royal Palaces":
-      "https://www.hrp.org.uk/hampton-court-palace/history-and-stories/henry-viii-s-wives-six-queens-six-women/",
-    Parliament:
-      "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/chartists/keydates/",
+    "Royal Palaces": "https://www.hrp.org.uk/hampton-court-palace/history-and-stories/henry-viii-s-wives-six-queens-six-women/",
+    Parliament: "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/chartists/keydates/",
     "Union dates": "https://commonslibrary.parliament.uk/research-briefings/cbp-10649/",
     "Test handbook": "https://www.officiallifeintheuk.co.uk/official-guide-new-residents-ebook",
     "Imperial War Museums": "https://www.iwm.org.uk/history",
@@ -3959,10 +3519,8 @@ const GUIDE = {
     Culloden: "https://www.nts.org.uk/visit/places/culloden/the-battle-of-culloden",
     Naseby: "https://www.nam.ac.uk/explore/battle-naseby",
     Boyne: "https://www.nam.ac.uk/explore/battle-boyne",
-    Abolition:
-      "https://www.parliament.uk/about/living-heritage/transformingsociety/tradeindustry/slavetrade/overview/what-happened-next/",
-    "Women’s votes":
-      "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/overview/thevote/",
+    Abolition: "https://www.parliament.uk/about/living-heritage/transformingsociety/tradeindustry/slavetrade/overview/what-happened-next/",
+    "Women’s votes": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/overview/thevote/",
     "Stirling Bridge": "https://www.historicenvironment.scot/visit/all/stirling-old-bridge/",
     Cadw: "https://cadw.gov.wales/learn/sites-through-centuries/tudors-wales",
     "Belfast Agreement": "https://www.gov.uk/government/publications/the-belfast-agreement",
