@@ -10,8 +10,8 @@
     />
     <meta name="referrer" content="no-referrer" />
     <title>Montage · PDF &amp; image joiner · Kirti Prakash</title>
-    <link rel="stylesheet" href="montage.css" />
-    <script type="module" src="montage.js"></script>
+    <link rel="stylesheet" href="montage.css?v=2" />
+    <script type="module" src="montage.js?v=2"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,6 +33,9 @@
       <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
       <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
       <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M21 4v6h-6m5.6-.5A9 9 0 1 0 20 16" /></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+      </symbol>
       <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
       <symbol id="icon-sliders" viewBox="0 0 24 24">
         <path d="M3 7h5m4 0h9M3 17h10m4 0h4" />
@@ -99,15 +102,22 @@
                 ><svg><use href="#icon-layers" /></svg><span id="countText">6 sample images</span></span
               >
               <span id="hint">Drop PDF, PNG, JPG or other images here</span>
+              <button class="delete" id="deletePage" type="button" hidden>
+                <svg aria-hidden="true"><use href="#icon-trash" /></svg>Delete page
+              </button>
               <div id="pager" hidden>
                 <button type="button" class="icon" id="prev" aria-label="Previous page">
                   <svg><use href="#icon-left" /></svg>
                 </button>
-                <span id="page"></span>
+                <span id="page" aria-live="polite"></span>
                 <button type="button" class="icon" id="next" aria-label="Next page">
                   <svg><use href="#icon-right" /></svg>
                 </button>
               </div>
+            </div>
+            <div id="undoBar" hidden>
+              <span id="deletedText" role="status"></span>
+              <button type="button" class="link" id="undo">Undo</button>
             </div>
           </section>
 
@@ -119,7 +129,7 @@
                 <button class="link" id="clear" type="button">Clear all</button>
               </div>
             </div>
-            <p class="sub">Drag to reorder or use the arrows. Select a thumbnail to rotate or remove it.</p>
+            <p class="sub">Drag to reorder or use the arrows. Select a thumbnail to rotate or delete that page.</p>
             <ol id="items"></ol>
             <div class="row" id="itemActions">
               <span id="itemName"></span>
@@ -133,18 +143,18 @@
                 <button class="icon" id="turn" type="button" title="Rotate clockwise" aria-label="Rotate clockwise">
                   <svg><use href="#icon-rotate" /></svg>
                 </button>
-                <button class="icon" id="remove" type="button" title="Remove" aria-label="Remove selected item">
-                  <svg><use href="#icon-cross" /></svg>
+                <button class="delete" id="remove" type="button">
+                  <svg aria-hidden="true"><use href="#icon-trash" /></svg><span id="removeLabel">Delete page</span>
                 </button>
               </div>
             </div>
             <details id="ranges">
-              <summary>Choose pages by number</summary>
-              <p class="sub">Use the positions shown above. Enter ranges in the order you want to keep them.</p>
+              <summary>Keep or delete a range of pages</summary>
+              <p class="sub" id="rangeHelp">Use the current page numbers above. Enter a single number or a range, such as 2, 5–7.</p>
               <form id="rangeForm">
-                <input id="range" aria-label="Pages to keep" placeholder="1–3, 5, 8" required /><button class="secondary" type="submit">
-                  Keep pages
-                </button>
+                <input id="range" aria-label="Page numbers" aria-describedby="rangeHelp" placeholder="2, 5–7" required />
+                <button class="secondary" type="submit" value="keep">Keep pages</button>
+                <button class="secondary delete" type="submit" value="delete">Delete pages</button>
               </form>
               <p id="rangeError" role="alert"></p>
             </details>
@@ -157,6 +167,7 @@
               <button type="button" class="link" id="reset">Reset</button>
             </div>
             <div id="layouts" role="group" aria-label="Grid layout"></div>
+            <p class="sub" id="sheetsInfo" hidden></p>
             <div class="row field" id="columnRow" hidden>
               <label for="columns">Columns</label>
               <input type="number" id="columns" min="1" step="1" value="3" />
@@ -234,8 +245,11 @@
           </div>
           <div id="mergeSettings" hidden>
             <h2>Merge PDF</h2>
-            <p>Each image or PDF page becomes one page, in the order shown.</p>
-            <div class="field">
+            <p>
+              Use the arrows to review pages. Choose Delete page to remove the current page, then download your edited PDF. Your original file stays
+              unchanged.
+            </p>
+            <div class="field" id="paperRow">
               <label for="paper">Page size for images</label>
               <select id="paper">
                 <option value="a4">A4 · auto orientation</option>
@@ -262,6 +276,7 @@
               <svg><use href="#icon-download" /></svg><span id="downloadText">Download PNG</span>
             </button>
             <p class="sub" id="summary"></p>
+            <button id="oneSheet" type="button" class="link" hidden></button>
             <p id="exportStatus" role="status"></p>
           </div>
         </aside>
@@ -271,7 +286,8 @@
           <summary>How are the grid and print size suggested?</summary>
           <p>
             Montage counts every image and PDF page. It compares panel proportions and empty spaces, then adapts the grid to your chosen canvas size.
-            It centres incomplete rows. Grid numbers show columns × rows. Choose Custom for any number of columns, including a single strip.
+            Grid numbers show columns × rows. Choose Custom for any number of columns, including a single strip. The 2 × 2 preset places four items on
+            each sheet. Extra items continue on the next sheet. Use the arrows below the preview to browse sheets.
           </p>
           <p>
             Suggested dimensions use the middle image proportions and typical source resolution. PDF pages are measured at your chosen print density.
@@ -292,8 +308,9 @@
             frame.
           </p>
           <p>
-            Collage creates a single image or a single image-based PDF page. Merge PDF copies PDF pages and adds images on separate pages. Interactive
-            forms, bookmarks and digital signatures may change or be lost. Use a flattened copy of a filled form and retain the signed original.
+            Collage creates one image per sheet. Download multiple sheets as one PDF or a ZIP of separate images. Merge PDF copies PDF pages and adds
+            images on separate pages. Interactive forms, bookmarks and digital signatures may change or be lost. Use a flattened copy of a filled form
+            and retain the signed original.
           </p>
           <p>
             Everything is processed in this tab. Reloading clears your selection. For very large files, work in smaller batches. PDF support uses
