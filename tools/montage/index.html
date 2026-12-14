@@ -1,213 +1,323 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f8f7">
-  <meta name="description" content="Join PDFs, PNGs, JPGs and other images in your browser. Get a suggested collage layout and print size, or merge pages into a single PDF.">
-  <meta name="referrer" content="no-referrer">
-  <title>Montage · PDF &amp; image joiner · Kirti Prakash</title>
-  <link rel="stylesheet" href="montage.css">
-  <script type="module" src="montage.js"></script>
-</head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
-    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 11h18m-7 0v10M9 3v8"/></symbol>
-    <symbol id="icon-pages" viewBox="0 0 24 24"><path d="M5 17H3V3h11v2M8 8h9l4 4v9H8z"/><path d="M16 8v5h5m-10 4h6"/></symbol>
-    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-    <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
-    <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-    <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M21 4v6h-6m5.6-.5A9 9 0 1 0 20 16"/></symbol>
-    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
-    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm0 4.5 10 5 10-5m-20 4.5 10 5 10-5"/></symbol>
-    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
-  </svg>
-  <header>
-    <div class="wrap top">
-      <nav aria-label="Breadcrumb">
-        <a href="/">Kirti Prakash</a><span>/</span><a href="../">Tools</a><span>/</span><span aria-current="page">Montage</span>
-      </nav>
-      <span class="private"><svg><use href="#icon-lock"/></svg>Files stay on your device</span>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="intro">
-      <div>
-        <h1>Montage</h1>
-        <p>Arrange images and PDF pages into a collage, or merge them into one PDF.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <meta
+      name="description"
+      content="Join PDFs, PNGs, JPGs and other images in your browser. Get a suggested collage layout and print size, or merge pages into a single PDF."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Montage · PDF &amp; image joiner · Kirti Prakash</title>
+    <link rel="stylesheet" href="montage.css" />
+    <script type="module" src="montage.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10" width="15" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" /></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 11h18m-7 0v10M9 3v8" />
+      </symbol>
+      <symbol id="icon-pages" viewBox="0 0 24 24">
+        <path d="M5 17H3V3h11v2M8 8h9l4 4v9H8z" />
+        <path d="M16 8v5h5m-10 4h6" />
+      </symbol>
+      <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M21 4v6h-6m5.6-.5A9 9 0 1 0 20 16" /></symbol>
+      <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24">
+        <path d="M3 7h5m4 0h9M3 17h10m4 0h4" />
+        <circle cx="10" cy="7" r="2" />
+        <circle cx="15" cy="17" r="2" />
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm0 4.5 10 5 10-5m-20 4.5 10 5 10-5" /></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <nav aria-label="Breadcrumb">
+          <a href="/">Kirti Prakash</a><span>/</span><a href="../">Tools</a><span>/</span><span aria-current="page">Montage</span>
+        </nav>
+        <span class="private"
+          ><svg><use href="#icon-lock" /></svg>Files stay on your device</span
+        >
       </div>
-      <button type="button" class="primary" id="add"><svg><use href="#icon-plus"/></svg>Add files</button>
-      <input type="file" multiple hidden id="files" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp,.jfif,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp">
-    </div>
-    <noscript>Enable JavaScript to build a collage or merge documents on your device.</noscript>
-    <div id="notice" role="status" aria-live="polite"></div>
-    <div id="problem" role="alert"></div>
-    <div class="editor" id="editor">
-      <div class="work">
-      <section class="card preview" aria-label="Preview">
-        <div class="toolbar">
-          <div class="modes" role="group" aria-label="Output mode">
-            <button type="button" id="collage" aria-pressed="true"><svg><use href="#icon-grid"/></svg>Collage</button>
-            <button type="button" id="merge" aria-pressed="false"><svg><use href="#icon-pages"/></svg>Merge PDF</button>
-          </div>
-          <button type="button" class="icon" id="enlarge" aria-label="Enlarge preview" title="Enlarge preview"><svg><use href="#icon-expand"/></svg></button>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Montage</h1>
+          <p>Arrange images and PDF pages into a collage, or merge them into one PDF.</p>
         </div>
-        <div class="stage" id="stage">
-          <canvas id="preview" aria-label="Collage preview"></canvas>
-          <button type="button" class="empty" id="empty" hidden><svg><use href="#icon-up"/></svg><strong>Choose files or drop them here</strong><span>PDF, PNG, JPG, WebP, GIF, AVIF or BMP</span></button>
-        </div>
-        <div class="caption">
-          <span id="count"><svg><use href="#icon-layers"/></svg><span id="countText">6 sample images</span></span>
-          <span id="hint">Drop PDF, PNG, JPG or other images here</span>
-          <div id="pager" hidden>
-            <button type="button" class="icon" id="prev" aria-label="Previous page"><svg><use href="#icon-left"/></svg></button>
-            <span id="page"></span>
-            <button type="button" class="icon" id="next" aria-label="Next page"><svg><use href="#icon-right"/></svg></button>
-          </div>
-        </div>
-      </section>
+        <button type="button" class="primary" id="add">
+          <svg><use href="#icon-plus" /></svg>Add files
+        </button>
+        <input
+          type="file"
+          multiple
+          hidden
+          id="files"
+          accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp,.jfif,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp"
+        />
+      </div>
+      <noscript>Enable JavaScript to build a collage or merge documents on your device.</noscript>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="problem" role="alert"></div>
+      <div class="editor" id="editor">
+        <div class="work">
+          <section class="card preview" aria-label="Preview">
+            <div class="toolbar">
+              <div class="modes" role="group" aria-label="Output mode">
+                <button type="button" id="collage" aria-pressed="true">
+                  <svg><use href="#icon-grid" /></svg>Collage
+                </button>
+                <button type="button" id="merge" aria-pressed="false">
+                  <svg><use href="#icon-pages" /></svg>Merge PDF
+                </button>
+              </div>
+              <button type="button" class="icon" id="enlarge" aria-label="Enlarge preview" title="Enlarge preview">
+                <svg><use href="#icon-expand" /></svg>
+              </button>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="preview" aria-label="Collage preview"></canvas>
+              <button type="button" class="empty" id="empty" hidden>
+                <svg><use href="#icon-up" /></svg><strong>Choose files or drop them here</strong><span>PDF, PNG, JPG, WebP, GIF, AVIF or BMP</span>
+              </button>
+            </div>
+            <div class="caption">
+              <span id="count"
+                ><svg><use href="#icon-layers" /></svg><span id="countText">6 sample images</span></span
+              >
+              <span id="hint">Drop PDF, PNG, JPG or other images here</span>
+              <div id="pager" hidden>
+                <button type="button" class="icon" id="prev" aria-label="Previous page">
+                  <svg><use href="#icon-left" /></svg>
+                </button>
+                <span id="page"></span>
+                <button type="button" class="icon" id="next" aria-label="Next page">
+                  <svg><use href="#icon-right" /></svg>
+                </button>
+              </div>
+            </div>
+          </section>
 
-      <section class="card arrange" aria-label="Files and order" id="arrange" hidden>
-        <div class="row">
-          <h2>Page order</h2>
-          <div class="actions">
-            <button class="link" id="sort" type="button">Sort by name</button>
-            <button class="link" id="clear" type="button">Clear all</button>
-          </div>
+          <section class="card arrange" aria-label="Files and order" id="arrange" hidden>
+            <div class="row">
+              <h2>Page order</h2>
+              <div class="actions">
+                <button class="link" id="sort" type="button">Sort by name</button>
+                <button class="link" id="clear" type="button">Clear all</button>
+              </div>
+            </div>
+            <p class="sub">Drag to reorder or use the arrows. Select a thumbnail to rotate or remove it.</p>
+            <ol id="items"></ol>
+            <div class="row" id="itemActions">
+              <span id="itemName"></span>
+              <div class="actions">
+                <button class="icon" id="earlier" type="button" title="Move earlier" aria-label="Move earlier">
+                  <svg><use href="#icon-left" /></svg>
+                </button>
+                <button class="icon" id="later" type="button" title="Move later" aria-label="Move later">
+                  <svg><use href="#icon-right" /></svg>
+                </button>
+                <button class="icon" id="turn" type="button" title="Rotate clockwise" aria-label="Rotate clockwise">
+                  <svg><use href="#icon-rotate" /></svg>
+                </button>
+                <button class="icon" id="remove" type="button" title="Remove" aria-label="Remove selected item">
+                  <svg><use href="#icon-cross" /></svg>
+                </button>
+              </div>
+            </div>
+            <details id="ranges">
+              <summary>Choose pages by number</summary>
+              <p class="sub">Use the positions shown above. Enter ranges in the order you want to keep them.</p>
+              <form id="rangeForm">
+                <input id="range" aria-label="Pages to keep" placeholder="1–3, 5, 8" required /><button class="secondary" type="submit">
+                  Keep pages
+                </button>
+              </form>
+              <p id="rangeError" role="alert"></p>
+            </details>
+          </section>
         </div>
-        <p class="sub">Drag to reorder or use the arrows. Select a thumbnail to rotate or remove it.</p>
-        <ol id="items"></ol>
-        <div class="row" id="itemActions">
-          <span id="itemName"></span>
-          <div class="actions">
-            <button class="icon" id="earlier" type="button" title="Move earlier" aria-label="Move earlier"><svg><use href="#icon-left"/></svg></button>
-            <button class="icon" id="later" type="button" title="Move later" aria-label="Move later"><svg><use href="#icon-right"/></svg></button>
-            <button class="icon" id="turn" type="button" title="Rotate clockwise" aria-label="Rotate clockwise"><svg><use href="#icon-rotate"/></svg></button>
-            <button class="icon" id="remove" type="button" title="Remove" aria-label="Remove selected item"><svg><use href="#icon-cross"/></svg></button>
+        <aside class="card" id="settings" aria-label="Output options">
+          <div id="collageSettings">
+            <div class="row">
+              <h2>Layout</h2>
+              <button type="button" class="link" id="reset">Reset</button>
+            </div>
+            <div id="layouts" role="group" aria-label="Grid layout"></div>
+            <div class="row field" id="columnRow" hidden>
+              <label for="columns">Columns</label>
+              <input type="number" id="columns" min="1" step="1" value="3" />
+              <span id="rowCount"></span>
+            </div>
+            <div class="actions" id="strips" hidden>
+              <button type="button" class="link" id="across">Single row</button>
+              <button type="button" class="link" id="down">Single column</button>
+            </div>
+            <div class="field">
+              <label for="size">Canvas size</label>
+              <select id="size">
+                <option value="auto">Suggested</option>
+                <option value="a4">A4 portrait</option>
+                <option value="a4wide">A4 landscape</option>
+                <option value="a3">A3 portrait</option>
+                <option value="a3wide">A3 landscape</option>
+                <option value="square">Square · 2400 × 2400 px</option>
+                <option value="slide">Widescreen · 1920 × 1080 px</option>
+                <option value="custom">Custom dimensions</option>
+              </select>
+              <div class="dimensions" id="dimensions" hidden>
+                <input aria-label="Width in pixels" type="number" id="width" min="32" max="8192" step="1" />
+                <span>×</span>
+                <input aria-label="Height in pixels" type="number" id="height" min="32" max="8192" step="1" /><span>px</span>
+              </div>
+              <p class="sub" id="print"></p>
+              <p class="sub warn" id="quality"></p>
+              <button type="button" class="link" id="shrink" hidden>Reduce size to avoid enlargement</button>
+            </div>
+            <div class="field">
+              <div class="row"><label for="gap">Spacing</label><output for="gap" id="gapValue"></output></div>
+              <input type="range" min="0" max="16" step="1" value="4" id="gap" />
+            </div>
+            <details id="options">
+              <summary>
+                <svg><use href="#icon-sliders" /></svg>More options
+              </summary>
+              <div class="field">
+                <label for="fit">Image fit</label>
+                <select id="fit">
+                  <option value="contain">Show whole image</option>
+                  <option value="cover">Fill panel and crop edges</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="labels">Panel labels</label>
+                <select id="labels">
+                  <option value="none">None</option>
+                  <option value="letters">Letters · A, B, C</option>
+                  <option value="numbers">Numbers · 1, 2, 3</option>
+                  <option value="names">File names and page numbers</option>
+                </select>
+              </div>
+              <div class="pair field">
+                <div>
+                  <label for="background">Background</label>
+                  <select id="background">
+                    <option value="#ffffff">White</option>
+                    <option value="#121c25">Ink</option>
+                    <option value="#f6f1e7">Ivory</option>
+                    <option value="transparent">Transparent</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ppi">Print density</label>
+                  <select id="ppi">
+                    <option value="300">300 ppi</option>
+                    <option value="150">150 ppi</option>
+                    <option value="96">96 ppi</option>
+                  </select>
+                </div>
+              </div>
+            </details>
           </div>
-        </div>
-        <details id="ranges">
-          <summary>Choose pages by number</summary>
-          <p class="sub">Use the positions shown above. Enter ranges in the order you want to keep them.</p>
-          <form id="rangeForm"><input id="range" aria-label="Pages to keep" placeholder="1–3, 5, 8" required><button class="secondary" type="submit">Keep pages</button></form>
-          <p id="rangeError" role="alert"></p>
+          <div id="mergeSettings" hidden>
+            <h2>Merge PDF</h2>
+            <p>Each image or PDF page becomes one page, in the order shown.</p>
+            <div class="field">
+              <label for="paper">Page size for images</label>
+              <select id="paper">
+                <option value="a4">A4 · auto orientation</option>
+                <option value="letter">US Letter · auto orientation</option>
+                <option value="original">Image size at 300 ppi</option>
+              </select>
+            </div>
+            <div class="field" id="marginRow">
+              <div class="row"><label for="margin">Image margins</label><output for="margin" id="marginValue">10 mm</output></div>
+              <input id="margin" type="range" min="0" max="30" value="10" step="1" />
+            </div>
+            <p class="sub">PDF pages retain their original dimensions and selectable text. Check forms and signatures before sharing.</p>
+          </div>
+          <div class="export">
+            <div class="row" id="formatRow">
+              <label for="format">Export as</label>
+              <select id="format">
+                <option>PNG</option>
+                <option>JPG</option>
+                <option>PDF</option>
+              </select>
+            </div>
+            <button class="primary" type="button" id="download">
+              <svg><use href="#icon-download" /></svg><span id="downloadText">Download PNG</span>
+            </button>
+            <p class="sub" id="summary"></p>
+            <p id="exportStatus" role="status"></p>
+          </div>
+        </aside>
+      </div>
+      <section class="help" aria-label="Help">
+        <details>
+          <summary>How are the grid and print size suggested?</summary>
+          <p>
+            Montage counts every image and PDF page. It compares panel proportions and empty spaces, then adapts the grid to your chosen canvas size.
+            It centres incomplete rows. Grid numbers show columns × rows. Choose Custom for any number of columns, including a single strip.
+          </p>
+          <p>
+            Suggested dimensions use the middle image proportions and typical source resolution. PDF pages are measured at your chosen print density.
+            To keep the canvas manageable, automatic sizing allows up to 1,440 pixels on each panel’s longer side, 8,192 pixels on either canvas edge
+            and 16 million pixels overall. Changing the spacing also changes the suggested canvas size.
+          </p>
+          <p>
+            Print size is the number of pixels divided by pixels per inch (ppi). A low-resolution warning means at least one image needs enlarging.
+            For a fixed paper size, try reducing the density or using higher-resolution originals. The preview uses reduced copies. Exports use the
+            original files. Photos larger than 16 million pixels or 8,192 pixels on an edge are reduced for PDF merging.
+          </p>
+        </details>
+        <details>
+          <summary>Which files can I combine?</summary>
+          <p>
+            Choose several files at once, drop them anywhere on this page or paste an image. The first import replaces the examples. Later imports
+            append to your selection. Use unencrypted PDFs and browser-readable PNG, JPEG, WebP, BMP, GIF or AVIF images. Animated images use a still
+            frame.
+          </p>
+          <p>
+            Collage creates a single image or a single image-based PDF page. Merge PDF copies PDF pages and adds images on separate pages. Interactive
+            forms, bookmarks and digital signatures may change or be lost. Use a flattened copy of a filled form and retain the signed original.
+          </p>
+          <p>
+            Everything is processed in this tab. Reloading clears your selection. For very large files, work in smaller batches. PDF support uses
+            <a href="lib/pdfjs-LICENSE.txt">PDF.js</a> and <a href="lib/pdf-lib-LICENSE.txt">pdf-lib</a>.
+          </p>
         </details>
       </section>
+    </main>
+    <div class="drop" hidden id="drop"><span>Drop files to add them</span></div>
+    <dialog id="zoom" aria-label="Large preview">
+      <div class="row">
+        <span id="zoomTitle">Preview</span
+        ><button type="button" class="icon" id="closeZoom" aria-label="Close preview">
+          <svg><use href="#icon-cross" /></svg>
+        </button>
       </div>
-      <aside class="card" id="settings" aria-label="Output options">
-        <div id="collageSettings">
-          <div class="row">
-            <h2>Layout</h2>
-            <button type="button" class="link" id="reset">Reset</button>
-          </div>
-          <div id="layouts" role="group" aria-label="Grid layout"></div>
-          <div class="row field" id="columnRow" hidden>
-            <label for="columns">Columns</label>
-            <input type="number" id="columns" min="1" step="1" value="3">
-            <span id="rowCount"></span>
-          </div>
-          <div class="actions" id="strips" hidden>
-            <button type="button" class="link" id="across">Single row</button>
-            <button type="button" class="link" id="down">Single column</button>
-          </div>
-          <div class="field">
-            <label for="size">Canvas size</label>
-            <select id="size">
-              <option value="auto">Suggested</option>
-              <option value="a4">A4 portrait</option>
-              <option value="a4wide">A4 landscape</option>
-              <option value="a3">A3 portrait</option>
-              <option value="a3wide">A3 landscape</option>
-              <option value="square">Square · 2400 × 2400 px</option>
-              <option value="slide">Widescreen · 1920 × 1080 px</option>
-              <option value="custom">Custom dimensions</option>
-            </select>
-            <div class="dimensions" id="dimensions" hidden>
-              <input aria-label="Width in pixels" type="number" id="width" min="32" max="8192" step="1">
-              <span>×</span>
-              <input aria-label="Height in pixels" type="number" id="height" min="32" max="8192" step="1"><span>px</span>
-            </div>
-            <p class="sub" id="print"></p>
-            <p class="sub warn" id="quality"></p>
-            <button type="button" class="link" id="shrink" hidden>Reduce size to avoid enlargement</button>
-          </div>
-          <div class="field">
-            <div class="row"><label for="gap">Spacing</label><output for="gap" id="gapValue"></output></div>
-            <input type="range" min="0" max="16" step="1" value="4" id="gap">
-          </div>
-          <details id="options">
-            <summary><svg><use href="#icon-sliders"/></svg>More options</summary>
-            <div class="field">
-              <label for="fit">Image fit</label>
-              <select id="fit"><option value="contain">Show whole image</option><option value="cover">Fill panel and crop edges</option></select>
-            </div>
-            <div class="field">
-              <label for="labels">Panel labels</label>
-              <select id="labels"><option value="none">None</option><option value="letters">Letters · A, B, C</option><option value="numbers">Numbers · 1, 2, 3</option><option value="names">File names and page numbers</option></select>
-            </div>
-            <div class="pair field">
-              <div>
-                <label for="background">Background</label>
-                <select id="background"><option value="#ffffff">White</option><option value="#121c25">Ink</option><option value="#f6f1e7">Ivory</option><option value="transparent">Transparent</option></select>
-              </div>
-              <div>
-                <label for="ppi">Print density</label>
-                <select id="ppi"><option value="300">300 ppi</option><option value="150">150 ppi</option><option value="96">96 ppi</option></select>
-              </div>
-            </div>
-          </details>
-        </div>
-        <div id="mergeSettings" hidden>
-          <h2>Merge PDF</h2>
-          <p>Each image or PDF page becomes one page, in the order shown.</p>
-          <div class="field">
-            <label for="paper">Page size for images</label>
-            <select id="paper"><option value="a4">A4 · auto orientation</option><option value="letter">US Letter · auto orientation</option><option value="original">Image size at 300 ppi</option></select>
-          </div>
-          <div class="field" id="marginRow">
-            <div class="row"><label for="margin">Image margins</label><output for="margin" id="marginValue">10 mm</output></div>
-            <input id="margin" type="range" min="0" max="30" value="10" step="1">
-          </div>
-          <p class="sub">PDF pages retain their original dimensions and selectable text. Check forms and signatures before sharing.</p>
-        </div>
-        <div class="export">
-          <div class="row" id="formatRow">
-            <label for="format">Export as</label>
-            <select id="format"><option>PNG</option><option>JPG</option><option>PDF</option></select>
-          </div>
-          <button class="primary" type="button" id="download"><svg><use href="#icon-download"/></svg><span id="downloadText">Download PNG</span></button>
-          <p class="sub" id="summary"></p>
-          <p id="exportStatus" role="status"></p>
-        </div>
-      </aside>
-    </div>
-    <section class="help" aria-label="Help">
-      <details>
-        <summary>How are the grid and print size suggested?</summary>
-        <p>Montage counts every image and PDF page. It compares panel proportions and empty spaces, then adapts the grid to your chosen canvas size. It centres incomplete rows. Grid numbers show columns × rows. Choose Custom for any number of columns, including a single strip.</p>
-        <p>Suggested dimensions use the middle image proportions and typical source resolution. PDF pages are measured at your chosen print density. To keep the canvas manageable, automatic sizing allows up to 1,440 pixels on each panel’s longer side, 8,192 pixels on either canvas edge and 16 million pixels overall. Changing the spacing also changes the suggested canvas size.</p>
-        <p>Print size is the number of pixels divided by pixels per inch (ppi). A low-resolution warning means at least one image needs enlarging. For a fixed paper size, try reducing the density or using higher-resolution originals. The preview uses reduced copies. Exports use the original files. Photos larger than 16 million pixels or 8,192 pixels on an edge are reduced for PDF merging.</p>
-      </details>
-      <details>
-        <summary>Which files can I combine?</summary>
-        <p>Choose several files at once, drop them anywhere on this page or paste an image. The first import replaces the examples. Later imports append to your selection. Use unencrypted PDFs and browser-readable PNG, JPEG, WebP, BMP, GIF or AVIF images. Animated images use a still frame.</p>
-        <p>Collage creates a single image or a single image-based PDF page. Merge PDF copies PDF pages and adds images on separate pages. Interactive forms, bookmarks and digital signatures may change or be lost. Use a flattened copy of a filled form and retain the signed original.</p>
-        <p>Everything is processed in this tab. Reloading clears your selection. For very large files, work in smaller batches. PDF support uses <a href="lib/pdfjs-LICENSE.txt">PDF.js</a> and <a href="lib/pdf-lib-LICENSE.txt">pdf-lib</a>.</p>
-      </details>
-    </section>
-  </main>
-  <div class="drop" hidden id="drop"><span>Drop files to add them</span></div>
-  <dialog id="zoom" aria-label="Large preview">
-    <div class="row"><span id="zoomTitle">Preview</span><button type="button" class="icon" id="closeZoom" aria-label="Close preview"><svg><use href="#icon-cross"/></svg></button></div>
-    <div class="zoomBody"><canvas id="zoomCanvas"></canvas></div>
-  </dialog>
-  <dialog id="confirmClear" aria-labelledby="clearQuestion">
-    <h2 id="clearQuestion">Clear all files?</h2><p>This removes the selection from this tab. Your original files stay on your device.</p>
-    <form method="dialog" class="actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" value="clear">Clear all</button></form>
-  </dialog>
-</body>
+      <div class="zoomBody"><canvas id="zoomCanvas"></canvas></div>
+    </dialog>
+    <dialog id="confirmClear" aria-labelledby="clearQuestion">
+      <h2 id="clearQuestion">Clear all files?</h2>
+      <p>This removes the selection from this tab. Your original files stay on your device.</p>
+      <form method="dialog" class="actions">
+        <button class="secondary" value="cancel">Cancel</button><button class="primary" value="clear">Clear all</button>
+      </form>
+    </dialog>
+  </body>
 </html>
