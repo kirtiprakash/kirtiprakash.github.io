@@ -156,7 +156,7 @@ nav [aria-current],
 }
 h1 {
   font:
-    500 clamp(2.6rem, 4.8vw, 4rem)/1.08 Georgia,
+    500 clamp(2.6rem, 4.8vw, 4rem) / 1.08 Georgia,
     "Times New Roman",
     serif;
   letter-spacing: -0.046em;
