@@ -1,46 +1,130 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#152d42">
-  <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Save public-domain X videos and publisher-provided video files from your browser to your computer.">
-  <title>Public-domain video downloader · Kirti Prakash</title>
-  <link rel="stylesheet" href="style.css?v=browser-2">
-  <script defer src="downloader.js?v=browser-2"></script>
-</head>
-<body>
-  <header><nav aria-label="Breadcrumb"><a href="https://kirtiprakash.github.io/">Kirti Prakash</a><span aria-hidden="true">/</span><a href="https://kirtiprakash.github.io/tools/">Tools</a></nav></header>
-  <main>
-    <h1>Public-domain video downloader</h1>
-    <p class="intro">Save a video directly from your browser to your computer.</p>
-    <div class="workspace">
-      <form id="download-form">
-        <label for="video">Video link</label>
-        <input id="video" name="video" type="url" placeholder="Paste an X, YouTube or direct video link" autocomplete="off" spellcheck="false" required>
-        <div class="example"><button id="example" type="button" class="text">Try a NASA example</button><a id="credit" hidden href="https://science.nasa.gov/missions/landsat/landsat-looks-to-the-moon/" target="_blank" rel="noopener noreferrer">Source and rights</a></div>
-        <label for="folder">Save to</label>
-        <div class="folder-row"><output id="folder">Browser downloads</output><button id="choose" type="button" class="outline" hidden>Choose folder…</button></div>
-        <button id="reset-folder" type="button" class="text fine" hidden>Use browser downloads</button>
-        <label class="confirm"><input id="rights" type="checkbox" required><span>I have checked that this video is in the public domain.</span></label>
-        <button class="primary" id="save" type="submit">Save video</button>
-        <button id="cancel" type="button" class="text" hidden>Cancel</button>
-        <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
-        <progress id="meter" max="100" hidden aria-label="Video transfer"></progress>
-        <div id="actions" class="result-links"></div>
-        <noscript>Enable JavaScript to use the downloader.</noscript>
-      </form>
-      <aside aria-labelledby="links-title">
-        <h2 id="links-title">Supported links</h2>
-        <p><strong>X / Twitter.</strong> Paste a public post that contains a video. For a particular clip in a post, paste its numbered video link.</p>
-        <p><strong>YouTube.</strong> The tool looks for a downloadable archive copy. You can also paste a direct video file link from the publisher.</p>
-        <p><strong>Video files.</strong> Paste a direct MP4, WebM, MOV or Ogg video link.</p>
-      </aside>
-    </div>
-    <details><summary>Where do my links and files go?</summary><p>For X, your browser sends the post ID to FxEmbed to find the MP4, then downloads the file directly from X. For YouTube, it checks the Internet Archive for an item matching the video ID. The NASA example comes directly from NASA. Direct file links go to the host you enter.</p><p>The page keeps your selected folder in this tab. In browsers without a folder picker, the browser’s download settings determine where the file goes.</p></details>
-    <details><summary>How do I check public-domain status?</summary><p>Look for a CC0 dedication or a public-domain statement from the publisher covering the recording and its soundtrack. Public visibility alone does not establish those rights.</p></details>
-    <p class="fine" id="local-copy"><a href="video-downloader.zip" download>Download a local copy of this tool</a>. Extract the ZIP and open <code>index.html</code> in your browser. An internet connection is needed to fetch videos.</p>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#152d42" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Find public-domain video files from YouTube links, X posts and direct links. Check download availability before saving."
+    />
+    <title>Public-domain video downloader · Kirti Prakash</title>
+    <link rel="stylesheet" href="style.css?v=sources-3" />
+    <script defer src="downloader.js?v=sources-3"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Breadcrumb">
+        <a href="https://kirtiprakash.github.io/">Kirti Prakash</a><span aria-hidden="true">/</span
+        ><a href="https://kirtiprakash.github.io/tools/">Tools</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Public-domain video downloader</h1>
+      <p class="intro">Find a downloadable file and save it to your computer.</p>
+      <div class="workspace">
+        <form id="download-form">
+          <label for="video">Video link</label>
+          <input
+            id="video"
+            name="video"
+            type="url"
+            placeholder="Paste an X, YouTube or direct video link"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <div class="example">
+            <button id="example" type="button" class="text">Try a NASA example</button
+            ><a
+              id="credit"
+              hidden
+              href="https://science.nasa.gov/missions/landsat/landsat-looks-to-the-moon/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source and rights</a
+            >
+          </div>
+          <div id="youtube-help" class="fine" hidden>Check whether a separate video file is available for this YouTube link.</div>
+          <section id="source-panel" aria-label="Video availability" hidden>
+            <div id="availability"></div>
+            <h2 id="source-title" tabindex="-1"></h2>
+            <p id="byline" class="fine"></p>
+            <p id="source-message"></p>
+            <div id="sources" hidden>
+              <label for="source-list">Available files</label>
+              <select id="source-list"></select>
+            </div>
+            <div id="source-links"></div>
+            <div id="alternatives" hidden>
+              <button type="button" class="outline" id="use-file">Use a publisher’s file link</button>
+              <details>
+                <summary>Other ways to save</summary>
+                <p>
+                  For your own uploads, open <a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio</a>,
+                  select Content, then use the video’s menu to choose Download.
+                </p>
+                <p>
+                  For offline viewing with YouTube Premium, open the video on YouTube and select Download if available. The video stays in YouTube’s
+                  Downloads section.
+                </p>
+              </details>
+            </div>
+          </section>
+          <div id="destination">
+            <label for="folder">Save to</label>
+            <div class="folder-row">
+              <output id="folder">Browser downloads</output><button id="choose" type="button" class="outline" hidden>Choose folder…</button>
+            </div>
+            <button id="reset-folder" type="button" class="text fine" hidden>Use browser downloads</button>
+            <label class="confirm"
+              ><input id="rights" type="checkbox" required /><span>I have checked that this video is in the public domain.</span></label
+            >
+          </div>
+          <button class="primary" id="save" type="submit">Save video</button>
+          <button id="cancel" type="button" class="text" hidden>Cancel</button>
+          <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+          <progress id="meter" max="100" hidden aria-label="Video transfer"></progress>
+          <div id="actions" class="result-links"></div>
+          <noscript>Enable JavaScript to use the downloader.</noscript>
+        </form>
+        <aside aria-labelledby="links-title">
+          <h2 id="links-title">Supported links</h2>
+          <p>
+            <strong>X / Twitter.</strong> Paste a public post that contains a video. For a particular clip in a post, paste its numbered video link.
+          </p>
+          <p>
+            <strong>YouTube.</strong> Check a video or Short for matching files on the Internet Archive and Wikimedia Commons. A YouTube link alone
+            does not provide a video file.
+          </p>
+          <p><strong>Video files.</strong> Paste a direct MP4, WebM, MOV or Ogg video link.</p>
+        </aside>
+      </div>
+      <details>
+        <summary>Where do my links and files go?</summary>
+        <p>
+          For X, your browser sends the post ID to FxEmbed to find the MP4, then downloads the file directly from X. For YouTube, checking
+          availability sends the video ID to YouTube for the title and channel, to the Internet Archive for matching records and to Wikimedia Commons
+          for public-domain files. The tool downloads files directly from the selected source. It does not extract the YouTube player stream. The NASA
+          example comes directly from NASA. Direct file links go to the host you enter.
+        </p>
+        <p>
+          The page keeps your selected folder in this tab. In browsers without a folder picker, the browser’s download settings determine where the
+          file goes.
+        </p>
+      </details>
+      <details>
+        <summary>How do I check public-domain status?</summary>
+        <p>
+          Check the source record for a CC0 dedication or a public-domain statement from the publisher covering the recording and its soundtrack. An
+          archive match alone does not confirm permission. Public visibility alone does not establish those rights.
+        </p>
+      </details>
+      <p class="fine" id="local-copy">
+        <a href="video-downloader.zip?v=sources-3" download>Download a local copy of this tool</a>. Extract the ZIP and open
+        <code>index.html</code> in your browser. An internet connection is needed to fetch videos.
+      </p>
+    </main>
+  </body>
 </html>
