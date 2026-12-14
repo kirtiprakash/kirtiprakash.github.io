@@ -1,4 +1,4 @@
-import { imagePage, measure } from "./layout.js";
+import { imagePage, measure } from "./layout.js?v=2";
 
 const fail = (message) => {
   throw Error(message);
@@ -167,7 +167,12 @@ export function preview(c, items, selected, plan, options, merge, edge) {
   const { width, height, w, h } = merge ? imagePage(item, options.paper, options.margin) : plan;
   const ctx = prepare(c, width, height, edge / Math.max(width, height), merge ? "#fff" : options.background);
   if (merge) drawImage(ctx, item.thumb, item.turn, width / 2, height / 2, w, h);
-  else items.forEach((entry, i) => panel(ctx, entry.thumb, entry, i, plan.panels[i], options));
+  else {
+    const start = Math.floor(selected / plan.capacity) * plan.capacity;
+    for (let i = start; i < Math.min(start + plan.capacity, items.length); i++) {
+      panel(ctx, items[i].thumb, items[i], i, plan.panels[i], options);
+    }
+  }
 }
 
 async function pdfLibrary() {
@@ -203,12 +208,7 @@ async function withDensity(blob, ppi) {
   v.setUint32(8, Math.round(ppi / 0.0254));
   v.setUint32(12, Math.round(ppi / 0.0254));
   chunk[16] = 1;
-  let crc = 0xffffffff;
-  for (const b of chunk.subarray(4, 17)) {
-    crc ^= b;
-    for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-  }
-  v.setUint32(17, crc ^ 0xffffffff);
+  v.setUint32(17, checksum(chunk.subarray(4, 17)));
   for (let i = 8; i + 12 <= bytes.length; i += 12 + data.getUint32(i)) {
     const type = data.getUint32(i + 4);
     if (type === 0x70485973 || type === 0x49444154) {
@@ -219,33 +219,98 @@ async function withDensity(blob, ppi) {
   return blob;
 }
 
-export async function collageFile(items, plan, options, progress) {
+// CRC-32 for PNG density chunks and uncompressed ZIP entries.
+const crcTable = Uint32Array.from({ length: 256 }, (_, i) => {
+  for (let j = 0; j < 8; j++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0);
+  return i;
+});
+function checksum(bytes) {
+  let crc = 0xffffffff;
+  for (const b of bytes) crc = crcTable[(crc ^ b) & 255] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+// Images are already compressed. Store them directly to avoid re-encoding
+// and keep a single user-initiated download even for large sets of sheets.
+async function sheetArchive(blobs, extension) {
+  const parts = [],
+    directory = [];
+  let offset = 0,
+    directorySize = 0;
+  if (blobs.length > 65535) fail("Too many sheets for one archive.");
+  for (const [index, blob] of blobs.entries()) {
+    const name = new TextEncoder().encode("sheet-" + String(index + 1).padStart(3, "0") + "." + extension);
+    const crc = checksum(new Uint8Array(await blob.arrayBuffer()));
+    const local = new Uint8Array(30 + name.length),
+      l = new DataView(local.buffer);
+    l.setUint32(0, 0x04034b50, true);
+    l.setUint16(4, 20, true);
+    l.setUint16(12, 33, true);
+    l.setUint32(14, crc, true);
+    l.setUint32(18, blob.size, true);
+    l.setUint32(22, blob.size, true);
+    l.setUint16(26, name.length, true);
+    local.set(name, 30);
+    const central = new Uint8Array(46 + name.length),
+      d = new DataView(central.buffer);
+    d.setUint32(0, 0x02014b50, true);
+    d.setUint16(4, 20, true);
+    central.set(local.subarray(4, 30), 6);
+    d.setUint32(42, offset, true);
+    central.set(name, 46);
+    parts.push(local, blob);
+    directory.push(central);
+    offset += local.length + blob.size;
+    directorySize += central.length;
+    if (offset + directorySize > 0xffffffff) fail("Archive too large. Download separate sheets.");
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, blobs.length, true);
+  end.setUint16(10, blobs.length, true);
+  end.setUint32(12, directorySize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...parts, ...directory, end.buffer], { type: "application/zip" });
+}
+
+export async function collageFile(items, plan, options, progress, singleSheet = null) {
   const out = canvas(plan.width, plan.height);
-  const ctx = prepare(out, plan.width, plan.height, 1, options.background);
+  const first = singleSheet ?? 0;
+  const last = singleSheet === null ? plan.sheets : first + 1;
+  const images = [];
+  const doc = options.format === "PDF" ? await (await pdfLibrary()).PDFDocument.create() : null;
   try {
-    for (let i = 0; i < items.length; i++) {
-      progress("Drawing panel " + (i + 1) + " of " + items.length + "…");
-      const p = plan.panels[i],
-        item = items[i];
-      const src = await original(item, Math.max(p.w, p.h));
-      try {
-        panel(ctx, src, item, i, p, options);
-      } finally {
-        src.close?.();
-        if (item.pdf) src.width = 0;
+    for (let sheet = first; sheet < last; sheet++) {
+      const ctx = prepare(out, plan.width, plan.height, 1, options.background);
+      const start = sheet * plan.capacity;
+      for (let i = start; i < Math.min(items.length, start + plan.capacity); i++) {
+        progress("Drawing panel " + (i + 1) + " of " + items.length + "…");
+        const p = plan.panels[i],
+          item = items[i];
+        const src = await original(item, Math.max(p.w, p.h));
+        try {
+          panel(ctx, src, item, i, p, options);
+        } finally {
+          src.close?.();
+          if (item.pdf) src.width = 0;
+        }
       }
+      const blob = await encode(out, options.format === "JPG" ? "image/jpeg" : "image/png");
+      if (doc) {
+        const w = (plan.width * 72) / options.ppi,
+          h = (plan.height * 72) / options.ppi;
+        const page = doc.addPage([w, h]),
+          image = await doc.embedPng(await blob.arrayBuffer());
+        page.drawImage(image, { x: 0, y: 0, width: w, height: h });
+      } else images.push(await withDensity(blob, options.ppi));
     }
-    const blob = await encode(out, options.format === "JPG" ? "image/jpeg" : "image/png");
-    if (options.format !== "PDF") return withDensity(blob, options.ppi);
-    progress("Creating PDF…");
-    const lib = await pdfLibrary(),
-      doc = await lib.PDFDocument.create();
-    const w = (plan.width * 72) / options.ppi,
-      h = (plan.height * 72) / options.ppi;
-    const page = doc.addPage([w, h]),
-      image = await doc.embedPng(await blob.arrayBuffer());
-    page.drawImage(image, { x: 0, y: 0, width: w, height: h });
-    return new Blob([await doc.save()], { type: "application/pdf" });
+    if (doc) {
+      progress("Creating PDF…");
+      return new Blob([await doc.save()], { type: "application/pdf" });
+    }
+    if (images.length === 1) return images[0];
+    progress("Packing " + images.length + " sheets…");
+    return await sheetArchive(images, options.format.toLowerCase());
   } finally {
     out.width = 0;
   }

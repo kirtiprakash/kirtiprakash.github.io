@@ -58,8 +58,10 @@ export function layout(items, options) {
   const target = size === "auto" ? 1.45 : presets[size][0] / presets[size][1];
   const caption = labels === "none" ? 0 : 0.135;
   const suggested = recommend(items, ppi, target, caption);
-  const cols = clamp(options.columns || suggested.columns, 1, n);
-  const rows = Math.ceil(n / cols);
+  const cols = options.four ? 2 : clamp(options.columns || suggested.columns, 1, n);
+  const rows = options.four ? 2 : Math.ceil(n / cols);
+  const capacity = cols * rows;
+  const sheets = Math.ceil(n / capacity);
   const gutter = spacing / 100;
   const gap = Math.min(suggested.w, suggested.h) * gutter;
   const cap = Math.min(suggested.w, suggested.h) * caption;
@@ -77,8 +79,8 @@ export function layout(items, options) {
   let enlarged = 0,
     maxScale = 1;
   const panels = items.map((item, i) => {
-    const row = Math.floor(i / cols);
-    const used = Math.min(cols, n - row * cols);
+    const row = Math.floor((i % capacity) / cols);
+    const used = options.four ? cols : Math.min(cols, n - row * cols);
     const x = g + ((i % cols) + (cols - used) / 2) * (cw + g);
     const y = g + row * (ch + line + g);
     const { w, h } = measure(item, ppi);
@@ -89,7 +91,7 @@ export function layout(items, options) {
     }
     return { x, y, cw, ch, line, w: w * factor, h: h * factor };
   });
-  return { cols, rows, width, height, panels, suggested, auto, enlarged, maxScale, unit };
+  return { cols, rows, capacity, sheets, width, height, panels, suggested, auto, enlarged, maxScale, unit };
 }
 
 export function imagePage(item, paper, margin) {

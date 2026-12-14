@@ -1,5 +1,5 @@
-import { clamp, layout, MAX_AREA, MAX_EDGE, pageRange } from "./layout.js";
-import { readFile, thumbnail, preview, collageFile, mergeFile, fileLabel } from "./media.js";
+import { clamp, layout, MAX_AREA, MAX_EDGE, pageRange } from "./layout.js?v=2";
+import { readFile, thumbnail, preview, collageFile, mergeFile, fileLabel } from "./media.js?v=2";
 import { illustration } from "./samples.js";
 
 const el = (id) => document.getElementById(id);
@@ -21,13 +21,19 @@ let items = [],
   grid = "auto",
   busy = false,
   dragging = null;
-let plan, options;
+let plan,
+  options,
+  modeChosen = false;
+const undoStack = [];
+const openPdfs = new Set();
+const sheetIndex = () => Math.floor(selected / plan.capacity);
 const examples = () => Boolean(items[0]?.sample);
 
 function settings() {
-  const columns = grid === "custom" ? number("columns") : grid === "auto" ? 0 : Number(grid);
+  const columns = grid === "custom" ? number("columns") : grid === "auto" || grid === "four" ? 0 : Number(grid);
   return {
     columns,
+    four: grid === "four",
     spacing: number("gap"),
     ppi: number("ppi"),
     size: val("size"),
@@ -48,17 +54,57 @@ function indicateBusy(value) {
   el("editor").setAttribute("aria-busy", String(value));
 }
 function replace(next, focus = 0) {
-  const live = new Set(next.map((item) => item.pdf));
-  for (const pdf of new Set(items.map((item) => item.pdf))) if (pdf && !live.has(pdf)) pdf.destroy().catch(() => {});
+  // Deleted pages stay available for Undo, including the last page of a PDF.
+  const live = new Set(next.filter((item) => item.pdf).map((item) => item.pdf));
+  for (const edit of undoStack) for (const { item } of edit.removed) if (item.pdf) live.add(item.pdf);
+  for (const pdf of openPdfs)
+    if (!live.has(pdf)) {
+      openPdfs.delete(pdf);
+      pdf.destroy().catch(() => {});
+    }
+  for (const pdf of live) openPdfs.add(pdf);
+  const lastEdit = undoStack.at(-1);
+  show("undoBar", !!lastEdit);
+  set("deletedText", lastEdit ? lastEdit.message : "");
   items = next;
   selected = clamp(focus, 0, Math.max(0, items.length - 1));
-  if (grid !== "custom") grid = "auto";
+  if (grid !== "custom" && grid !== "four") grid = "auto";
   el("columns").max = String(items.length || 1);
   el("columns").value = clamp(number("columns"), 1, items.length || 1);
   el("range").value = "";
   set("rangeError", "");
   buildStrip();
   render();
+}
+
+function deletePages(indices) {
+  if (busy || !indices.length) return;
+  const targets = new Set(indices);
+  const removed = [];
+  const next = items.filter((item, index) => {
+    if (!targets.has(index)) return true;
+    removed.push({ item, index });
+    return false;
+  });
+  if (!removed.length) return;
+  const first = removed[0].index;
+  const kind = merge || removed[0].item.pdf ? "Page " : "Image ";
+  const message = removed.length === 1 ? kind + (first + 1) + " deleted." : removed.length + " pages deleted.";
+  undoStack.push({ removed, focus: selected, message });
+  replace(next, first);
+}
+
+function undoDeletion() {
+  if (busy || !undoStack.length) return;
+  const { removed, focus, order } = undoStack.pop();
+  if (order) {
+    const existed = new Set(order);
+    replace([...order, ...items.filter((item) => !existed.has(item))], focus);
+    return;
+  }
+  const restored = items.slice();
+  for (const { item, index } of removed) restored.splice(index, 0, item);
+  replace(restored, focus);
 }
 
 async function addFiles(files) {
@@ -80,6 +126,10 @@ async function addFiles(files) {
     }
     if (incoming.length) {
       const base = examples() ? [] : items;
+      if (!base.length) {
+        undoStack.length = 0;
+        if (!modeChosen) merge = incoming.every((item) => item.pdf);
+      }
       replace([...base, ...incoming], base.length);
     }
   } finally {
@@ -107,8 +157,10 @@ function layoutButtons() {
     c = plan.suggested.columns,
     r = Math.ceil(n / c);
   const alt = c !== r ? r : n === 4 ? 4 : Math.min(n, Math.ceil(n / Math.max(1, r - 1)));
+  const suggestedFour = c === 2 && r === 2;
   const choices = [["auto", c]];
-  if (n > 1) choices.push([String(alt), alt]);
+  if (!suggestedFour) choices.push(["four", 2]);
+  if (n > 1 && !(alt === 2 && Math.ceil(n / alt) === 2)) choices.push([String(alt), alt]);
   choices.push(["custom", 0]);
   const key = [n, c, alt].join("/");
   if (el("layouts").dataset.key !== key) {
@@ -119,27 +171,31 @@ function layoutButtons() {
       button.type = "button";
       button.dataset.kind = kind;
       if (cols) {
-        const rows = Math.ceil(n / cols);
+        const rows = kind === "four" ? 2 : Math.ceil(n / cols);
+        const four = cols === 2 && rows === 2;
         if (kind === "auto") {
           const badge = document.createElement("small");
           badge.textContent = "Suggested";
           button.append(badge);
         }
-        button.append(miniGrid(cols, rows, n), cols + " × " + rows);
+        button.append(miniGrid(cols, rows, four ? 4 : n), cols + " × " + rows);
+        button.setAttribute("aria-label", cols + " × " + rows);
         button.title = countOf(cols, "column") + " × " + countOf(rows, "row");
       } else {
         button.innerHTML = '<svg aria-hidden="true"><use href="#icon-sliders"/></svg>Custom';
         button.title = "Set the number of columns";
       }
       button.onclick = () => {
-        if (kind === "custom" && grid !== "custom") el("columns").value = plan.cols;
-        grid = kind;
+        if (kind === "custom" && grid !== "custom") el("columns").value = Math.min(plan.cols, n);
+        modeChosen = true;
+        grid = kind === "auto" && suggestedFour ? "four" : kind;
         render();
       };
       el("layouts").append(button);
     }
   }
-  for (const button of el("layouts").children) press(button, button.dataset.kind === grid);
+  const active = grid === "four" && suggestedFour ? "auto" : grid;
+  for (const button of el("layouts").children) press(button, button.dataset.kind === active);
   show("columnRow", grid === "custom");
   show("strips", grid === "custom" && n > 1);
   set("rowCount", countOf(plan.rows, "row"));
@@ -156,12 +212,16 @@ function render() {
   show("arrange", n && !examples());
   show("preview", n);
   show("empty", !n);
-  show("pager", merge && n);
-  show("hint", !merge || !n);
+  const paging = n && (merge || (grid === "four" && n > 4));
+  show("pager", paging);
+  show("hint", !paging);
+  show("deletePage", merge && n);
+  show("remove", !merge);
+  set("removeLabel", items[selected]?.pdf ? "Delete page" : "Delete image");
   show("settings", n);
   el("editor").classList.toggle("blank", !n);
   el("enlarge").disabled = !n;
-  set("countText", examples() ? "6 sample images" : countOf(n, merge ? "page" : "item"));
+  set("countText", examples() ? countOf(n, "sample image") : countOf(n, merge ? "page" : "item"));
   set("hint", examples() ? "Drop PDF, PNG, JPG or other images here" : n ? "Drop or paste to add more" : "Add files to begin");
   if (!n) return;
   if (val("format") !== "PNG" && val("background") === "transparent") el("background").value = "#ffffff";
@@ -181,7 +241,7 @@ function render() {
     options.size = "auto";
   }
   plan = layout(items, options);
-  if (grid !== "auto" && grid !== "custom" && el("layouts").dataset.key?.split("/")[1] !== String(plan.suggested.columns)) {
+  if (grid !== "auto" && grid !== "custom" && grid !== "four" && el("layouts").dataset.key?.split("/")[1] !== String(plan.suggested.columns)) {
     grid = "auto";
     options.columns = 0;
     plan = layout(items, options);
@@ -190,7 +250,11 @@ function render() {
   const { width: w, height: h, auto, enlarged } = plan;
   el("size").options[0].textContent = options.size === "auto" ? "Suggested · " + pixels(...auto) : "Suggested";
   show("dimensions", val("size") === "custom");
-  show("marginRow", options.paper !== "original");
+  const hasImages = items.some((item) => !item.pdf);
+  show("paperRow", hasImages);
+  show("marginRow", hasImages && options.paper !== "original");
+  show("sheetsInfo", grid === "four" && plan.sheets > 1);
+  set("sheetsInfo", "Four per sheet · " + countOf(plan.sheets, "sheet") + " in total");
   set("gapValue", options.spacing + "%");
   set("marginValue", options.margin + " mm");
   const cm = (x) => ((x * 2.54) / options.ppi).toFixed(1);
@@ -199,17 +263,35 @@ function render() {
   show("shrink", enlarged && !error && Math.min(w, h) / plan.maxScale >= 32);
   el("shrink").textContent = "Use " + pixels(Math.floor(w / plan.maxScale), Math.floor(h / plan.maxScale)) + " to avoid enlargement";
   el("download").disabled = Boolean(error && !merge);
-  set("downloadText", "Download " + (merge ? "PDF" : options.format));
-  set("summary", merge ? countOf(n, "page") + " · one PDF" : pixels(w, h) + " · " + (examples() ? "Sample collage" : countOf(n, "panel")));
+  const multiple = !merge && plan.sheets > 1;
+  const zip = multiple && options.format !== "PDF";
+  set("downloadText", zip ? "Download " + options.format + " sheets (.zip)" : "Download " + (merge ? "PDF" : options.format));
+  show("oneSheet", zip && !error);
+  set(
+    "summary",
+    merge
+      ? countOf(n, "page") + " · one PDF"
+      : multiple
+        ? countOf(plan.sheets, "sheet") + " · " + pixels(w, h) + " each"
+        : pixels(w, h) + " · " + (examples() ? "Sample collage" : countOf(n, "panel"))
+  );
   updateSelection();
 }
 
 function updateSelection() {
   const item = items[selected];
   if (!item) return;
-  set("page", selected + 1 + " / " + items.length);
-  el("prev").disabled = el("earlier").disabled = selected === 0;
-  el("next").disabled = el("later").disabled = selected === items.length - 1;
+  const index = merge ? selected : sheetIndex();
+  const total = merge ? items.length : plan.sheets;
+  set("page", (merge ? "" : "Sheet ") + (index + 1) + " / " + total);
+  set("oneSheet", "Download sheet " + (index + 1) + " only");
+  set("removeLabel", item.pdf ? "Delete page" : "Delete image");
+  el("prev").setAttribute("aria-label", merge ? "Previous page" : "Previous sheet");
+  el("next").setAttribute("aria-label", merge ? "Next page" : "Next sheet");
+  el("prev").disabled = index === 0;
+  el("next").disabled = index === total - 1;
+  el("earlier").disabled = selected === 0;
+  el("later").disabled = selected === items.length - 1;
   const list = el("items");
   if (list.children.length) {
     const label = fileLabel(item);
@@ -227,7 +309,7 @@ function updateSelection() {
     "aria-label",
     merge
       ? "Page " + (selected + 1) + " of " + items.length
-      : "Collage of " + items.length + " panels in " + plan.cols + " columns and " + plan.rows + " rows"
+      : "Sheet " + (index + 1) + " of " + total + " with " + plan.cols + " columns and " + plan.rows + " rows"
   );
   preview(el("preview"), items, selected, plan, options, merge, 1600);
 }
@@ -293,18 +375,20 @@ function move(from, to) {
   render();
 }
 
-async function download() {
+async function download(singleSheet = null) {
   if (busy || !items.length || el("download").disabled) return;
   const progress = (text) => set("exportStatus", text);
   el("exportStatus").classList.remove("error");
   indicateBusy(true);
   progress("Preparing download…");
   try {
-    const blob = merge ? await mergeFile(items, options, progress) : await collageFile(items, plan, options, progress);
+    const blob = merge ? await mergeFile(items, options, progress) : await collageFile(items, plan, options, progress, singleSheet);
     const a = document.createElement("a");
     const url = URL.createObjectURL(blob);
     a.href = url;
-    a.download = (merge ? "merged" : "montage") + (examples() ? "-sample" : "") + "." + (merge ? "pdf" : options.format.toLowerCase());
+    const ext = blob.type === "application/zip" ? "zip" : merge ? "pdf" : options.format.toLowerCase();
+    const suffix = singleSheet === null ? "" : "-sheet-" + (singleSheet + 1);
+    a.download = (merge ? "merged" : "montage") + (examples() ? "-sample" : "") + suffix + "." + ext;
     document.body.append(a);
     a.click();
     a.remove();
@@ -337,10 +421,12 @@ el("files").onchange = (event) => {
   addFiles(files);
 };
 listen("collage", () => {
+  modeChosen = true;
   merge = false;
   render();
 });
 listen("merge", () => {
+  modeChosen = true;
   merge = true;
   render();
 });
@@ -354,27 +440,24 @@ el("zoom").onclose = () => {
   el("zoomCanvas").width = 0;
 };
 listen("prev", () => {
-  selected--;
+  selected = merge ? selected - 1 : (sheetIndex() - 1) * plan.capacity;
   updateSelection();
 });
 listen("next", () => {
-  selected++;
+  selected = merge ? selected + 1 : (sheetIndex() + 1) * plan.capacity;
   updateSelection();
 });
 listen("earlier", () => move(selected, selected - 1));
 listen("later", () => move(selected, selected + 1));
 listen("turn", () => {
   items[selected].turn = (items[selected].turn + 1) % 4;
-  if (grid !== "custom") grid = "auto";
+  if (grid !== "custom" && grid !== "four") grid = "auto";
   buildStrip();
   render();
 });
-listen("remove", () =>
-  replace(
-    items.filter((_, i) => i !== selected),
-    selected
-  )
-);
+listen("remove", () => deletePages([selected]));
+listen("deletePage", () => deletePages([selected]));
+listen("undo", undoDeletion);
 listen("sort", () => {
   const current = items[selected];
   items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || (a.number || 0) - (b.number || 0));
@@ -388,6 +471,7 @@ listen("clear", () => {
 });
 el("confirmClear").onclose = () => {
   if (el("confirmClear").returnValue === "clear") {
+    undoStack.length = 0;
     replace([]);
     set("problem", "");
   }
@@ -396,13 +480,26 @@ el("rangeForm").onsubmit = (event) => {
   event.preventDefault();
   try {
     const chosen = pageRange(val("range"), items.length);
-    replace(chosen.map((i) => items[i]));
+    if (event.submitter?.value === "delete") deletePages(chosen);
+    else {
+      const kept = new Set(chosen);
+      const removed = items.flatMap((item, index) => (kept.has(index) ? [] : [{ item, index }]));
+      if (removed.length || chosen.some((i, j) => i !== j))
+        undoStack.push({
+          removed,
+          order: items.slice(),
+          focus: selected,
+          message: removed.length ? countOf(removed.length, "page") + " removed." : "Pages reordered.",
+        });
+      replace(chosen.map((i) => items[i]));
+    }
     el("ranges").open = false;
   } catch (e) {
     set("rangeError", e.message);
   }
 };
 el("settings").oninput = (event) => {
+  modeChosen = true;
   if (event.target.id === "size" && val("size") === "custom") {
     el("width").value = plan.width;
     el("height").value = plan.height;
@@ -418,7 +515,7 @@ listen("down", () => {
   render();
 });
 listen("shrink", () => {
-  grid = "custom";
+  if (grid !== "four") grid = "custom";
   el("columns").value = plan.cols;
   el("size").value = "custom";
   el("width").value = Math.floor(plan.width / plan.maxScale);
@@ -431,7 +528,8 @@ listen("reset", () => {
   el("gap").value = "4";
   render();
 });
-listen("download", download);
+listen("download", () => download());
+listen("oneSheet", () => download(sheetIndex()));
 document.addEventListener("paste", (e) => {
   if (busy || e.target.tagName === "INPUT" || document.querySelector("dialog[open]")) return;
   const files = Array.from(e.clipboardData?.files || []);
