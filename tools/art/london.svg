@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280">
+  <defs>
+    <pattern id="windows" x="0" y="0" width="8" height="19" patternUnits="userSpaceOnUse"><path d="M2 18V5l2-4 2 4v13" fill="#6a5442"/></pattern>
+    <pattern id="arch" width="10" height="26" patternUnits="userSpaceOnUse"><path fill="#365565" d="M2 26V6l3-5 3 5v20z"/></pattern>
+    <g id="spire"><path fill="#9d6833" d="M-4 2V-17L0-31l4 14V2"/><path d="M-4-15H4M-5-11H5" stroke="#274459" stroke-width="2"/></g>
+    <g id="palace"><path fill="#536a76" d="M0 0v-45l5-22 5 22h32l5-22 5 22V0Z"/><path fill="#bf9058" d="M0 0v-41h52V0z"/><path fill="url(#arch)" d="M1 0v-38h50V0z"/><path d="M0-28h52M0-41h52" stroke="#d5a765" stroke-width="3"/></g>
+    <g id="wheel"><circle r="10" fill="#192f3d"/><circle r="5" fill="#dad1b8"/><circle r="2.5" fill="#374458"/></g>
+    <g id="bird"><path d="M0 0q6-2 10 5 3-7 10-6" stroke="#1c4053" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+  </defs>
+  <circle cx="131" cy="148" r="92" fill="#fff3cf"/>
+  <path fill="#ffffed" d="M24 106q4-11 15-8 6-19 28-5 13-3 18 10l13 4H22Zm122-10 9-5q8-15 20-10 8-20 27 0 11-3 16 9l15 6Z"/>
+  <use href="#bird" x="38" y="69"/><use href="#bird" transform="translate(62 51) scale(.72)"/><use href="#bird" transform="translate(207 118) scale(.8)"/>
+  <path fill="#84a8b2" d="M20 217v-42h9v-23h3v-10h4v10h3v30h18v-13h11v-14h14v6h18v-62h3v117zm106-42h13v-30l8-21 6 21v16h17v-18h16v9h21v-15h15v32h14v48H126Z"/>
+  <use href="#palace" x="143" y="193"/><use href="#palace" x="185" y="205"/>
+  <use href="#palace" x="27" y="198"/>
+  <g transform="translate(99 0)">
+    <path fill="#c59046" d="M-22 98h44v127h-44z"/>
+    <path fill="#ebbd6a" d="M-22 103h31v123h-31z"/>
+    <path fill="url(#windows)" d="M-19 136h38v79h-38z"/>
+    <path fill="#344858" d="M-22 99V88l6-9 5-21L0 24l11 34 5 20 6 10v11Z"/>
+    <path fill="#226262" d="M-20 91l9-38L0 25V90Z"/>
+    <path d="M0 16v24" stroke="#1f414e" stroke-width="2"/>
+    <circle cy="24" r="2.4" fill="#d88f39"/>
+    <path fill="#d69843" d="M-16 62h32v5h-32zm-1 13h34v5h-34zm-4 11h42v5h-42z"/>
+    <path d="M-14 60h28M-17 73h34m-37 9h40" stroke="#233e4d" stroke-width="3"/>
+    <path d="M-12 98V77m8 21V77m8 21V77m8 21V77" stroke="#edd18d" stroke-width="2"/>
+    <use href="#spire" x="-20" y="102"/><use href="#spire" x="20" y="102"/>
+    <rect x="-23" y="94" width="46" height="45" rx="1" fill="#945828"/>
+    <path d="M-26 94h52m-52 44h52m-50 9h48m-48 21h48m-48 19h48" stroke="#274857" stroke-width="3"/>
+    <path d="M-26 97h52m-52 38h52m-48 8h44m-44 22h44m-44 19h44" stroke="#edbd67" stroke-width="3"/>
+    <path stroke="#f3d38c" d="M-20 100v32m40-32v32M-13 140v72m8-72v72m10-72v72m8-72v72" stroke-width="2"/>
+    <circle cy="116" r="20" fill="#233b47"/>
+    <circle cy="116" r="17" fill="#fff5cc" stroke="#e9ae52" stroke-width="1.8"/>
+    <circle cy="116" r="14.5" stroke="#2a4353" stroke-dasharray="1.3 6.29" stroke-width="3" fill="none"/>
+    <path stroke="#142d43" stroke-linecap="round" stroke-width="2.5" fill="none" d="M-7 110l7 6 6-11"/>
+    <circle cy="116" r="2.5" fill="#142d43"/>
+  </g>
+  <path fill="#257779" d="M15 215h230v9H15z"/>
+  <path fill="#123f4a" d="M20 223h219v16h-8q-19-19-42 0h-12q-20-19-42 0h-12q-19-19-42 0H70q-20-19-42 0h-8Z"/>
+  <g stroke-linecap="round" stroke-width="3.2" fill="none"><path d="M33 243h58m11 1h30m13-1h81m-166 7h44m22 0h32m33-1h16m-121 7h50" stroke="#6da4b3"/><path d="M34 247h14m63 3h10m48-1h14m-29 7h31" stroke="#f8f4d7"/></g>
+  <g transform="translate(112 149)">
+    <path fill="#8a2c25" d="M-4 61V14Q-4 1 10 1h90q12 0 12 13v47q0 5-7 5H0Z"/>
+    <rect x="-5" width="115" height="62" rx="9" fill="#d53c2a"/>
+    <path d="M-5 29h115" stroke="#ffe6b7" stroke-width="3"/>
+    <path fill="#20394b" d="M2 23V9q0-3 5-3h76v17zm86-17h11q5 0 5 6v11H88zM2 36h81v15H2zm86 0h16v15H88Z"/>
+    <path stroke="#db4a33" stroke-width="3" d="M18 5v20M35 5v20M52 5v20M69 5v20M18 35v18M35 35v18M52 35v18M69 35v18"/>
+    <path fill="#628697" d="M3 9h10L3 19zm18 0h9l-9 9zm35 0h8l-8 9zm35 0h7l-7 8zm0 29h9l-9 9z"/>
+    <path stroke="#f9d9a9" stroke-width="3" stroke-linecap="round" d="M39 56h24m35 1h5"/>
+    <use href="#wheel" x="17" y="63"/><use href="#wheel" x="87" y="63"/>
+  </g>
+</svg>
