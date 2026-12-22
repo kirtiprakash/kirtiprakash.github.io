@@ -4,10 +4,9 @@
     - title: Senior Lecturer in Artificial Intelligence and Applications
       institution: Anglia Ruskin University, Cambridge, UK
       year: 2026 – present
-
-    - title: Data Scientist
-      institution: Medicines and Healthcare products Regulatory Agency (MHRA), UK
-      year: 2025 – 2026
+      description:
+        - Teach three Master's-level modules in semantic data technologies, advanced machine learning and deep learning at the ARU–CJLU Joint Institute.
+        - Research with Ian van der Linde on frontier AI governance (AI and Ethics, 2026) and scientific expertise in the age of AI (EMBO Reports, 2026).
 
     - title: Senior Research Fellow, TU Delft and University of Edinburgh, Netherlands and UK
       year: 2024 – 2025
@@ -51,6 +50,12 @@
         - Graduated with Distinction.
         - Master's research explored the histone code using Boolean models.
 
+    - title: Bachelor of Technology
+      institution: Uttar Pradesh Technical University, India
+      year: 2005 – 2009
+      description:
+        - First Division.
+
 - title: Honours and awards
   type: time_table
   contents:
@@ -85,6 +90,7 @@
       title: Anglia Ruskin University and China Jiliang University
       description:
         - Semantic Data Technologies, Advanced Machine Learning and Deep Learning
+        - Interactive open teaching laboratories for machine learning (MLTools) and microscopy (Micrographia)
     - year: Invited talks
       items:
         - University of Essex, Isaac Newton Institute, Durham University and University of Southampton
