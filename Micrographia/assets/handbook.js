@@ -2,7 +2,7 @@
 (function(MG){
 "use strict";
 const {labs,curriculum,sim}=MG, e=sim.escape;
-const q=(v,id)=>"index.html?view="+v+(id?"&id="+id:""), lab=id=>q("lab",id), get=id=>labs.find(x=>x.id===id);
+const q=(v,id)=>"./?view="+v+(id?"&id="+id:""), lab=id=>q("lab",id), get=id=>labs.find(x=>x.id===id);
 const cc="https://creativecommons.org/licenses/by/4.0/";
 const plates=[
 {id:"chromatin",title:"Chromatin architecture under stress",type:"Experimental microscopy",authors:"Kirmes, Szczurek, Prakash et al.",year:2015,journal:"Genome Biology 16, 246",figure:"Figure 1",doi:"10.1186/s13059-015-0802-2",src:"assets/figures/kirmes-2015-fig1.png",original:"https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs13059-015-0802-2/MediaObjects/13059_2015_802_Fig1_HTML.gif",context:"Two-colour SMLM and widefield views of HL-1 nuclei before and after oxygen and nutrient deprivation; the study also follows recovery.",prompt:"Compare the matched widefield and localisation views. Which features depend on optical section, labelling density or contrast rather than biological structure alone?",links:[43,9,67,69]},
