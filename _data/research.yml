@@ -34,8 +34,11 @@
   name: Intelligence, agency & society
   image: governance
   question: Which decisions should we entrust to AI, and who gets to decide?
-  description: I study how AI changes human decision-making and education. With Ian van der Linde, I developed the Four As framework for frontier AI governance. It asks what a system can do, who can use it, who gives it authority and how its benefits and risks are shared.
+  description: I study how AI changes human decision-making, scientific expertise and education. I develop open teaching laboratories that let students explore the mathematics and behaviour of models. With Ian van der Linde, I developed the Four As framework for frontier AI governance. It asks what a system can do, who can use it, who gives it authority and how its benefits and risks are shared.
   links:
     - [The Four As, "https://doi.org/10.1007/s43681-026-01449-w"]
     - [ARU coverage, "https://www.aru.ac.uk/news/new-four-as-framework-for-the-governance-of-ai"]
+    - [Scientific expertise in the age of AI, "https://doi.org/10.1038/s44319-026-00996-x"]
     - [Data ethics laboratory, /MLTools/data-ethics-privacy.html]
+    - [MLTools, /MLTools/]
+    - [Micrographia, /Micrographia/]

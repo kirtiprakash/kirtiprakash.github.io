@@ -4,7 +4,7 @@ title: home
 permalink: /
 eyebrow: AI for Science & Society
 description: Kirti Prakash, Senior Lecturer at Anglia Ruskin University in Cambridge. Research in microscopy, genome biology and AI, with interactive laboratories for students.
-introduction: I use microscopy and AI to study how DNA folds inside cells and how immune cells are distributed in tumours. I also build interactive teaching laboratories and research AI governance.
+introduction: I develop AI and quantitative methods for scientific discovery, from DNA organisation to immune cells in tumours. I also study responsible AI and scientific education, and build interactive teaching laboratories.
 ---
 
 <section class="kp-section" aria-labelledby="featured">

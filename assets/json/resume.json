@@ -3,9 +3,9 @@
     "name": "Kirti Prakash",
     "label": "Senior Lecturer in AI & Applications",
     "image": "",
-    "email": "first.last@aru.ac.uk",
-    "url": "",
-    "summary": "Interdisciplinary scientist working at the interface of AI/ML, super-resolution microscopy, and genome biology. Developing quantitative and spatial frameworks for understanding chromatin organisation, disease mechanisms, and drug safety using imaging and causal inference.",
+    "email": "kirti.prakash@aru.ac.uk",
+    "url": "https://kirtiprakash.github.io/",
+    "summary": "AI for Science and Society: interdisciplinary research connecting quantitative microscopy, genome biology, biomedical AI, scientific education and responsible AI governance.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -31,16 +31,19 @@
       }
     ]
   },
-
   "work": [
     {
       "name": "Anglia Ruskin University (ARU)",
-      "position": "Senior Lecturer",
+      "position": "Senior Lecturer in Artificial Intelligence and Applications",
       "url": "",
       "startDate": "2026-06-01",
       "endDate": "",
-      "summary": "Developing AI and causal inference pipelines for pharmacovigilance and drug safety.",
-      "highlights": ["Causal inference", "Real-world healthcare data with machine learning"]
+      "summary": "Master’s-level teaching at the ARU–CJLU Joint Institute and research on responsible AI and scientific education.",
+      "highlights": [
+        "Semantic Data Technologies, Advanced Machine Learning and Deep Learning",
+        "Four As framework for frontier AI governance (AI and Ethics, 2026)",
+        "Scientific expertise in the age of AI (EMBO Reports, 2026)"
+      ]
     },
     {
       "name": "TU Delft & University of Edinburgh",
@@ -72,7 +75,11 @@
       "startDate": "2020-01-01",
       "endDate": "2022-01-01",
       "summary": "Quantitative microscopy and open science.",
-      "highlights": ["Modelled MINFLUX data for structural biology", "Developed correlative imaging frameworks", "Promoted open microscopy standards"]
+      "highlights": [
+        "Modelled MINFLUX data for structural biology",
+        "Developed correlative imaging frameworks",
+        "Promoted open microscopy standards"
+      ]
     },
     {
       "name": "University of Cambridge",
@@ -80,10 +87,13 @@
       "startDate": "2018-01-01",
       "endDate": "2020-01-01",
       "summary": "Spatial transcriptomics and machine learning.",
-      "highlights": ["Built RNAscope-based single-cell pipelines", "Linked morphology to gene expression using ML", "Set up HPC infrastructure"]
+      "highlights": [
+        "Built RNAscope-based single-cell pipelines",
+        "Linked morphology to gene expression using ML",
+        "Set up HPC infrastructure"
+      ]
     }
   ],
-
   "education": [
     {
       "institution": "Heidelberg University, Germany",
@@ -92,7 +102,10 @@
       "startDate": "2013-01-01",
       "endDate": "2016-01-01",
       "score": "",
-      "courses": ["Chromatin architecture", "Super-resolution microscopy"]
+      "courses": [
+        "Chromatin architecture",
+        "Super-resolution microscopy"
+      ]
     },
     {
       "institution": "Aalto University & University of Helsinki, Finland",
@@ -101,10 +114,20 @@
       "startDate": "2009-01-01",
       "endDate": "2012-01-01",
       "score": "Distinction",
-      "courses": ["Machine learning", "Boolean modelling", "Bioinformatics"]
+      "courses": [
+        "Machine learning",
+        "Boolean modelling",
+        "Bioinformatics"
+      ]
+    },
+    {
+      "institution": "Uttar Pradesh Technical University, India",
+      "studyType": "Bachelor of Technology",
+      "startDate": "2005",
+      "endDate": "2009",
+      "score": "First Division"
     }
   ],
-
   "awards": [
     {
       "title": "Fellow of the Royal Microscopical Society (FRMS)",
@@ -119,7 +142,6 @@
       "summary": ""
     }
   ],
-
   "publications": [
     {
       "name": "Resolution in super-resolution microscopy",
@@ -141,53 +163,105 @@
       "releaseDate": "2022-01-01",
       "url": "",
       "summary": "Perspective on accessibility and reproducibility in microscopy."
+    },
+    {
+      "name": "Beyond the AI slowdown: the four As for governing frontier AI",
+      "publisher": "AI and Ethics",
+      "releaseDate": "2026",
+      "url": "https://doi.org/10.1007/s43681-026-01449-w"
+    },
+    {
+      "name": "Who will train the next expert? Training in the life sciences in the age of AI",
+      "publisher": "EMBO Reports",
+      "releaseDate": "2026",
+      "url": "https://doi.org/10.1038/s44319-026-00996-x"
     }
   ],
-
   "skills": [
     {
       "name": "AI / Machine Learning",
       "level": "Advanced",
-      "keywords": ["Deep Learning", "PyTorch", "TensorFlow", "Causal Inference"]
+      "keywords": [
+        "Deep Learning",
+        "PyTorch",
+        "TensorFlow",
+        "Causal Inference"
+      ]
     },
     {
       "name": "Imaging",
       "level": "Advanced",
-      "keywords": ["Super-resolution microscopy", "Spatial transcriptomics", "Correlative imaging"]
+      "keywords": [
+        "Super-resolution microscopy",
+        "Spatial transcriptomics",
+        "Correlative imaging"
+      ]
     },
     {
       "name": "Programming",
       "level": "Advanced",
-      "keywords": ["Python", "R", "MATLAB", "Unix"]
+      "keywords": [
+        "Python",
+        "R",
+        "MATLAB",
+        "Unix"
+      ]
     }
   ],
-
   "languages": [
     {
       "language": "English",
       "fluency": "Fluent"
     }
   ],
-
   "interests": [
     {
       "name": "Spatial Genome Biology",
-      "keywords": ["3D chromatin", "Epigenetics", "Genome organisation"]
+      "keywords": [
+        "3D chromatin",
+        "Epigenetics",
+        "Genome organisation"
+      ]
     },
     {
       "name": "AI in Biomedicine",
-      "keywords": ["Foundation models", "Causal inference", "Digital pathology"]
+      "keywords": [
+        "Foundation models",
+        "Causal inference",
+        "Digital pathology"
+      ]
+    },
+    {
+      "name": "Responsible AI and scientific education",
+      "keywords": [
+        "AI governance",
+        "Expertise",
+        "Interactive learning"
+      ]
     }
   ],
-
   "projects": [
     {
       "name": "Spatial Genome Project",
       "summary": "Developing a 3D reference genome integrating super-resolution imaging with AI models.",
-      "highlights": ["Integration with AlphaFold/AI models", "Applications in cancer and neurodegeneration", "Imaging-genomics fusion"],
+      "highlights": [
+        "Integration with AlphaFold/AI models",
+        "Applications in cancer and neurodegeneration",
+        "Imaging-genomics fusion"
+      ],
       "startDate": "2024-01-01",
       "endDate": "",
       "url": ""
+    },
+    {
+      "name": "MLTools",
+      "summary": "Interactive machine learning laboratories",
+      "url": "https://kirtiprakash.github.io/MLTools/"
+    },
+    {
+      "name": "Micrographia",
+      "summary": "Interactive microscopy laboratories",
+      "url": "https://kirtiprakash.github.io/Micrographia/"
     }
   ]
 }

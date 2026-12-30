@@ -11,7 +11,7 @@ nav_order: 1
   <section class="home-hero no-portrait" aria-labelledby="research-title">
     <p class="hero-eyebrow">AI for Science &amp; Society</p>
     <h1 id="research-title">Research</h1>
-    <p class="hero-intro">How much can we learn from an image? My research connects the physics of microscopy with the biology of chromosomes and the interpretation of AI models.</p>
+    <p class="hero-intro">My research connects measurement, inference and decision-making: from quantitative microscopy and genome biology to biomedical AI, scientific education and the governance of intelligent systems.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="{{ '/publications/' | relative_url }}">Publications →</a>
       <a class="button button-secondary" href="{{ '/' | relative_url }}#contact">Work with me →</a>
