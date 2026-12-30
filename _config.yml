@@ -314,6 +314,9 @@ jekyll-minifier:
       "Micrographia/assets/library.js",
       "Micrographia/assets/simulators.js",
       "Micrographia/assets/app.js",
+      "Micrographia/assets/data-atlas.js",
+      "Micrographia/assets/epfl-atlas.js",
+      "Micrographia/assets/handbook.js",
     ]
   uglifier_args:
     harmony: true
