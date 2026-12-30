@@ -1,7 +1,9 @@
 (function(MG){
 "use strict";
 const $=(el,s)=>el.querySelector(s), TAU=Math.PI*2;
-const fmt=v=>!Number.isFinite(v)?"undefined":Math.abs(v)>=10000||Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(3):Number(v.toPrecision(5)).toLocaleString("en-US",{maximumFractionDigits:6});
+const fmt=v=>!Number.isFinite(v)?"undefined":Math.abs(v)>=1e6||Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(3):Number(v.toPrecision(5)).toLocaleString("en-US",{maximumFractionDigits:6});
+const fmtResult=v=>!Number.isFinite(v)?"undefined":Math.abs(v)>=1e6||Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(2):Number(v.toPrecision(3)).toLocaleString("en-US",{maximumFractionDigits:6});
+function plotDomain(values){const finite=values.filter(Number.isFinite);if(!finite.length)return {low:0,high:1,ticks:[0,.25,.5,.75,1]};const mn=Math.min(...finite),mx=Math.max(...finite);let low=Math.min(0,mn),high=Math.max(0,mx);if(low===high)high=low+1;const raw=(high-low)/4,base=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(v=>v*base).find(v=>v>=raw)||10*base;low=mn>=0?0:Math.floor(low/step)*step;high=mx<=0&&mn<0?0:Math.ceil(high/step)*step;if(high<=low)high=low+step;const ticks=Array.from({length:Math.round((high-low)/step)+1},(_,i)=>Number((low+i*step).toPrecision(12)));return {low,high,ticks}}
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const xs=(lab,n=161)=>Array.from({length:n},(_,i)=>lab.x.min+(lab.x.max-lab.x.min)*i/(n-1));
@@ -9,14 +11,13 @@ const expr=lab=>lab.formula.toString().split("=>")[1].trim();
 function sample(lab,z){return xs(lab).map(x=>[x,lab.formula(x,z)]);}
 function svgPlot(lab,x,z,accent){
 const d=sample(lab,z).filter(p=>Number.isFinite(p[1])),v=lab.formula(x,z);if(!d.length)return "<p>No finite values in this domain.</p>";
-let low=Math.min(0,...d.map(p=>p[1]),v),high=Math.max(0,...d.map(p=>p[1]),v);
-if(high===low){high=low+1}const pad=(high-low)*.07;low-=pad;high+=pad;
+const {low,high,ticks}=plotDomain([...d.map(p=>p[1]),v]);
 const W=700,H=295,L=96,R=23,T=25,B=60,pw=W-L-R,ph=H-T-B;
 const xx=t=>L+(t-lab.x.min)/(lab.x.max-lab.x.min)*pw,yy=t=>T+(high-t)/(high-low)*ph;
-let g="";for(let i=0;i<=4;i++){const val=low+(high-low)*i/4,y=yy(val);g+='<path d="M'+L+' '+y+'H'+(W-R)+'" stroke="#e1e6e0"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end">'+escape(fmt(val))+'</text>'}
+let g="";for(const val of ticks){const y=yy(val);g+='<path d="M'+L+' '+y+'H'+(W-R)+'" stroke="#e1e6e0"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end">'+escape(fmtResult(val))+'</text>'}
 for(let i=0;i<=4;i++){const t=lab.x.min+(lab.x.max-lab.x.min)*i/4,j=xx(t);g+='<path d="M'+j+' '+T+'V'+(H-B)+'" stroke="#f0f0eb"/><text x="'+j+'" y="'+(H-B+19)+'" text-anchor="middle">'+escape(fmt(t))+'</text>'}
 const path=d.map((p,i)=>(i?"L":"M")+xx(p[0]).toFixed(2)+" "+yy(p[1]).toFixed(2)).join(" ");
-return '<svg class="plot" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escape(lab.output+" versus "+lab.x.label)+'"><g font-family="system-ui,sans-serif" font-size="11" fill="#52635b">'+g+'<path d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'" fill="none" stroke="#809288"/><path d="'+path+'" stroke="'+accent+'" stroke-width="2.6" fill="none"/><path d="M'+xx(x)+' '+T+'V'+(H-B)+'" stroke="#B68A42" stroke-dasharray="5 4"/><circle cx="'+xx(x)+'" cy="'+yy(v)+'" r="5" fill="#25473D" stroke="white" stroke-width="1.5"/><text x="'+(L+pw/2)+'" y="'+(H-9)+'" text-anchor="middle">'+escape(lab.x.label)+'</text><text x="16" y="'+(T+ph/2)+'" transform="rotate(-90 16 '+(T+ph/2)+')" text-anchor="middle">'+escape(lab.output)+'</text></g></svg>';
+return '<svg xmlns="http://www.w3.org/2000/svg" class="plot" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escape(lab.output+" versus "+lab.x.label)+'"><g font-family="system-ui,sans-serif" font-size="11" fill="#52635b">'+g+'<path d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'" fill="none" stroke="#809288"/><path d="'+path+'" stroke="'+accent+'" stroke-width="2.6" fill="none"/><path d="M'+xx(x)+' '+T+'V'+(H-B)+'" stroke="#B68A42" stroke-dasharray="5 4"/><circle cx="'+xx(x)+'" cy="'+yy(v)+'" r="5" fill="#25473D" stroke="white" stroke-width="1.5"/><text x="'+(L+pw/2)+'" y="'+(H-9)+'" text-anchor="middle">'+escape(lab.x.label)+'</text><text x="16" y="'+(T+ph/2)+'" transform="rotate(-90 16 '+(T+ph/2)+')" text-anchor="middle">'+escape(lab.output)+'</text></g></svg>';
 }
 function rng(seed=12345){return()=>{seed=(1664525*seed+1013904223)>>>0;return (seed+.5)/4294967296}}
 function gaussian(rand){return Math.sqrt(-2*Math.log(rand()))*Math.cos(TAU*rand())}
@@ -90,11 +91,13 @@ function mount(root,lab,accent){
 let x=lab.x.value,z=lab.z.value;
 const field=(key,p)=>'<div class="control"><label for="sim-'+key+'"><span>'+escape(p.label)+'</span><output id="out-'+key+'">'+fmt(p.value)+'</output></label><input id="sim-'+key+'" type="range" min="'+p.min+'" max="'+p.max+'" step="'+p.step+'" value="'+p.value+'"><div class="legend"><span>'+fmt(p.min)+'</span><span style="margin-left:auto">'+fmt(p.max)+'</span></div></div>';
 root.style.setProperty("--accent",accent);
-root.innerHTML='<div class="experiment"><div class="eyebrow">Interactive analytical model · synthetic / idealised</div><div class="controls">'+field("x",lab.x)+field("z",lab.z)+'</div><div class="measure"><span>'+escape(lab.output)+'</span><b id="result" aria-live="polite"></b></div><div id="curve"></div>'+(visualIds.has(lab.id)?'<div class="visual"><canvas width="700" height="285" id="visual" role="img" aria-label="Synthetic scientific illustration"></canvas><p id="visual-caption"></p></div>':'')+'<div class="actions"><button id="reset" type="button">Reset model</button><button id="csv" type="button">Export curve CSV</button><button id="notebook" type="button">Download Python notebook</button></div><p class="muted" style="font-size:.8rem;margin:12px 0 0">The curve varies the first parameter while holding the second fixed. The marker shows the selected settings. No experimental data are implied.</p></div>';
-const update=()=>{x=Number($(root,"#sim-x").value);z=Number($(root,"#sim-z").value);$(root,"#out-x").textContent=fmt(x);$(root,"#out-z").textContent=fmt(z);$(root,"#result").textContent=fmt(lab.formula(x,z));$(root,"#curve").innerHTML=svgPlot(lab,x,z,accent);if(visualIds.has(lab.id)){$(root,"#visual-caption").textContent=drawVisual($(root,"#visual"),lab,x,z)}};
+root.innerHTML='<div class="experiment"><div class="eyebrow">Interactive analytical model · synthetic / idealised</div><div class="controls">'+field("x",lab.x)+field("z",lab.z)+'</div><div class="measure"><span>'+escape(lab.output)+'</span><b id="result" aria-live="polite"></b></div><div class="mg-experiment-views"><div id="curve"></div>'+(visualIds.has(lab.id)?'<div class="visual"><canvas width="700" height="285" id="visual" role="img" aria-label="Synthetic scientific illustration"></canvas><p id="visual-caption"></p></div>':'')+'</div><div class="actions"><button id="reset" type="button">Reset model</button><button id="csv" type="button">Export CSV</button><button id="svg" type="button">Save plot SVG</button>'+(visualIds.has(lab.id)?'<button id="png" type="button">Save illustration PNG</button>':'')+'<button id="notebook" type="button">Download Python notebook</button></div><p class="muted" style="font-size:.8rem;margin:12px 0 0">The curve varies the first parameter while holding the second fixed. The marker shows the selected settings. No experimental data are implied.</p></div>';
+const update=()=>{x=Number($(root,"#sim-x").value);z=Number($(root,"#sim-z").value);$(root,"#out-x").textContent=fmt(x);$(root,"#out-z").textContent=fmt(z);$(root,"#result").textContent=fmtResult(lab.formula(x,z));$(root,"#curve").innerHTML=svgPlot(lab,x,z,accent);if(visualIds.has(lab.id)){$(root,"#visual-caption").textContent=drawVisual($(root,"#visual"),lab,x,z)}};
 $(root,"#sim-x").addEventListener("input",update);$(root,"#sim-z").addEventListener("input",update);$(root,"#reset").onclick=()=>{$(root,"#sim-x").value=lab.x.value;$(root,"#sim-z").value=lab.z.value;update()};
 $(root,"#csv").onclick=()=>download("micrographia-lab-"+lab.id+".csv","x,z,value\n"+sample(lab,z).map(p=>[p[0],z,p[1]].join(",")).join("\n"),"text/csv");
+$(root,"#svg").onclick=()=>download("micrographia-lab-"+lab.id+"-plot.svg",$(root,"#curve svg").outerHTML,"image/svg+xml");
+if(visualIds.has(lab.id))$(root,"#png").onclick=()=>{const a=document.createElement("a");a.download="micrographia-lab-"+lab.id+"-synthetic.png";a.href=$(root,"#visual").toDataURL("image/png");a.click()};
 $(root,"#notebook").onclick=()=>notebook(lab,x,z);update();
 }
-MG.sim={mount,expr,fmt,escape,visualIds};
+MG.sim={mount,expr,fmt,fmtResult,escape,visualIds,drawVisual,plotDomain,svgPlot};
 })(window.MG);
